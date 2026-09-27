@@ -1,0 +1,21 @@
+@'
+# Python and local app files
+__pycache__/
+*.py[cod]
+application/data/
+application/app-backup-*.py
+app-staging/
+
+# Terraform local files and state
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+
+# Local credentials
+.env
+*.pem
+*.key
+'@ | Set-Content '.\.gitignore' -Encoding ascii
