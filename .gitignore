@@ -1,21 +1,32 @@
-@'
-# Python and local app files
+# Python and local application data
 __pycache__/
 *.py[cod]
+.venv/
 application/data/
 application/app-backup-*.py
 app-staging/
+*.sqlite
+*.sqlite3
+*.db
 
-# Terraform local files and state
+# Terraform local working files, state and variable values
 .terraform/
 *.tfstate
 *.tfstate.*
 *.tfplan
 *.tfvars
 *.tfvars.json
+crash.log
+crash.*.log
+/terraform/app-access.auto.tfvars
 
 # Local credentials
 .env
+.env.*
+.aws/
 *.pem
 *.key
-'@ | Set-Content '.\.gitignore' -Encoding ascii
+kubeconfig
+kubeconfig.*
+
+# Keep .terraform.lock.hcl and synthetic JSON evidence in Git.

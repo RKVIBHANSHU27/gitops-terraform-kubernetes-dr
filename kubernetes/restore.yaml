@@ -1,0 +1,49 @@
+# Historical preparation manifest for the completed Week 3 restore.
+# Apply only during a restore into an unused destination PVC.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: dr-test-data-restored
+  namespace: thesis-dr
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dr-restore-helper
+  namespace: thesis-dr
+spec:
+  restartPolicy: Never
+  nodeSelector:
+    kubernetes.io/hostname: k3s-worker-1
+  imagePullSecrets:
+    - name: ghcr-pull
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    fsGroup: 10001
+  containers:
+    - name: restore
+      image: ghcr.io/rkvibhanshu27/dr-test-app@sha256:ddef342bb8acfabeca55dbc3f523a02885ad36ee629b1981b0241c81840428a8
+      command: ["python", "-c", "import time; time.sleep(3600)"]
+      resources:
+        requests:
+          cpu: 10m
+          memory: 32Mi
+        limits:
+          cpu: 200m
+          memory: 128Mi
+      volumeMounts:
+        - name: data
+          mountPath: /data
+  volumes:
+    - name: data
+      persistentVolumeClaim:
+        claimName: dr-test-data-restored

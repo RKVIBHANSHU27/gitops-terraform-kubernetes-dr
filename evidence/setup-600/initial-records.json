@@ -1,0 +1,18 @@
+{
+  "url": "http://3.250.192.88:30080",
+  "observed_at": "2026-10-05T22:59:15.466+00:00",
+  "records": [
+    {
+      "id": 1,
+      "client_ref": "setup-001",
+      "value": "Record 1",
+      "stored_at": "2026-10-05T22:14:08.369+00:00"
+    },
+    {
+      "id": 2,
+      "client_ref": "setup-002",
+      "value": "Record 2",
+      "stored_at": "2026-10-05T22:14:08.381+00:00"
+    }
+  ]
+}
