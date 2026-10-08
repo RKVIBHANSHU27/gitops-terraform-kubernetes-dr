@@ -30,3 +30,5 @@ kubeconfig
 kubeconfig.*
 
 # Keep .terraform.lock.hcl and synthetic JSON evidence in Git.
+
+/docs/week3-backup-restore.md
