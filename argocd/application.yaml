@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: dr-test-app
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/RKVIBHANSHU27/gitops-terraform-kubernetes-dr.git
+    targetRevision: main
+    path: kubernetes
+    directory:
+      include: app.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: thesis-dr
+  # Start with manual synchronization while validating the setup.
