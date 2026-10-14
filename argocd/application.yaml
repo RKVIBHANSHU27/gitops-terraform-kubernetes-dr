@@ -14,4 +14,9 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: thesis-dr
-  # Start with manual synchronization while validating the setup.
+ 
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: false
+      selfHeal: true
