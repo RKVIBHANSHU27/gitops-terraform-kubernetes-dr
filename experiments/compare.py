@@ -20,6 +20,11 @@ def compare(acknowledgements, recovered, failure):
     required = {"client_ref", "id", "stored_at", "ack_at"}
     if any(not required.issubset(row) for row in acknowledgements):
         raise ValueError("Acknowledgement log is missing required fields.")
+    check_values = bool(acknowledgements) and all("value" in row for row in acknowledgements)
+    if any("value" in row for row in acknowledgements) and not check_values:
+        raise ValueError("The value column must be present for every acknowledgement or none.")
+    if check_values and any(not isinstance(row["value"], str) for row in acknowledgements):
+        raise ValueError("Acknowledgement value fields must be strings.")
     refs = [row["client_ref"] for row in acknowledgements]
     if any(not isinstance(ref, str) or not ref for ref in refs):
         raise ValueError("Acknowledgement client_ref values must be non-empty strings.")
@@ -58,6 +63,8 @@ def compare(acknowledgements, recovered, failure):
         elif counts[ref] == 1:
             good = (str(actual["id"]) == str(row["id"])
                     and actual["stored_at"] == row["stored_at"])
+            if check_values:
+                good = good and actual.get("value") == row["value"]
             if good:
                 verified.append((row, when))
             else:
@@ -108,13 +115,14 @@ def compare(acknowledgements, recovered, failure):
         "latest_verified_ack_gap_seconds": gap(latest),
         "verified_prefix_end_ack_at": prefix_end[0]["ack_at"] if prefix_end else None,
         "verified_prefix_ack_gap_seconds": gap(prefix_end),
-        "fields_checked": ["client_ref", "id", "stored_at"],
+        "fields_checked": ["client_ref", "id", "stored_at"] + (["value"] if check_values else []),
         "measurement_notes": [
             "Gaps use client acknowledgement times, not database commit or backup snapshot times.",
             "A positive timestamp gap can occur with no lost records when writes were idle.",
             "Missing or changed earlier records cannot be summarized by the latest surviving timestamp.",
             "Null gaps mean no suitable logged recovery point was observed; they do not mean zero.",
-            "Only logged acknowledgements are evaluated; unacknowledged writes and record values are not verified.",
+            "Only logged acknowledgements are evaluated; unacknowledged attempts require separate journal analysis.",
+            "Record values were checked." if check_values else "Record values were not checked: the log has no value column or no records.",
             "Failure and acknowledgement timestamps must use the same client clock or verified synchronized clocks."
         ]
     }
