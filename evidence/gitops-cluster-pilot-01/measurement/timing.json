@@ -1,0 +1,25 @@
+{
+  "observer_started_at_utc": "2026-10-15T18:45:13.297+00:00",
+  "initial_url": "http://108.129.187.151:30080",
+  "backup_sha256": "a0349defa98018c6bbf4018b6e1bc6f47a66a6743b90b744050d0c6c382c4204",
+  "backup_records": 600,
+  "poll_interval_seconds": 2.0,
+  "request_timeout_seconds": 5.0,
+  "required_healthy_probes": 3,
+  "outcome": "recovered",
+  "failure_detected_at_utc": "2026-10-15T18:49:26.091+00:00",
+  "recovery_verified_at_utc": "2026-10-15T19:48:03.023+00:00",
+  "observed_recovery_seconds": 3516.932735,
+  "definition": "From completion of the first failed health probe to successful backup-record verification after consecutive healthy probes.",
+  "limitations": [
+    "This is an external observation, not the exact node-failure or fault-command timestamp.",
+    "Polling and request durations affect detection; probe timestamps are saved separately.",
+    "Updating the URL file and other manual recovery work are included in elapsed recovery time.",
+    "Completion checks HTTP health and reads of all backup records; it does not prove post-recovery write capability.",
+    "Failure and recovery are measured by one process using a monotonic clock; keep this PC awake."
+  ],
+  "failure_probe_started_at_utc": "2026-10-15T18:49:21.079+00:00",
+  "last_healthy_probe_finished_at_utc": "2026-10-15T18:49:19.077+00:00",
+  "final_url": "http://54.154.102.151:30080",
+  "observer_finished_at_utc": "2026-10-15T19:48:03.045+00:00"
+}
