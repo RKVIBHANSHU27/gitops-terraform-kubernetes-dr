@@ -1,0 +1,17 @@
+{
+  "backup_records": 640,
+  "application_records": 640,
+  "missing_client_refs": [],
+  "changed_client_refs": [],
+  "duplicate_client_refs": [],
+  "additional_records": 0,
+  "backup_records_verified": true,
+  "checked_at_utc": "2026-10-19T22:31:05.500+00:00",
+  "backup_sha256": "907313588f1bd70c84ff5d7f8d92831f3fd2f00c35458d52c8c445384c0d3e62",
+  "fields_checked": [
+    "id",
+    "client_ref",
+    "value",
+    "stored_at"
+  ]
+}
