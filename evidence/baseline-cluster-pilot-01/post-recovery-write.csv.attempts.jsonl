@@ -1,0 +1,4 @@
+{"event": "run_start", "at": "2026-10-19T20:38:04.633+00:00", "url": "http://172.31.47.126:30080", "count": 1, "interval": 1.0, "timeout": 5.0}
+{"event": "attempt", "client_ref": "20e77ca8-f604-4f73-9cfa-a778ade9f410", "value": "write-1", "at": "2026-10-19T20:38:04.637+00:00"}
+{"event": "ack", "client_ref": "20e77ca8-f604-4f73-9cfa-a778ade9f410", "id": 621, "stored_at": "2026-10-19T20:38:04.670+00:00", "ack_at": "2026-10-19T20:38:04.683+00:00", "value": "write-1", "http_status": 201, "elapsed_seconds": 0.04313}
+{"event": "run_end", "at": "2026-10-19T20:38:04.689+00:00", "acknowledged": 1, "unacknowledged": 0}

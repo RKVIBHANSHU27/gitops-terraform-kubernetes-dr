@@ -1,0 +1,42 @@
+{"event": "run_start", "at": "2026-10-19T15:07:26.268+00:00", "url": "http://172.31.45.125:30080", "count": 20, "interval": 1.0, "timeout": 5.0}
+{"event": "attempt", "client_ref": "0920245a-1e55-480c-8668-4b71ef3c4273", "value": "write-1", "at": "2026-10-19T15:07:26.272+00:00"}
+{"event": "ack", "client_ref": "0920245a-1e55-480c-8668-4b71ef3c4273", "id": 601, "stored_at": "2026-10-19T15:07:26.309+00:00", "ack_at": "2026-10-19T15:07:26.316+00:00", "value": "write-1", "http_status": 201, "elapsed_seconds": 0.041301}
+{"event": "attempt", "client_ref": "5505c768-fad8-4ccc-9caf-c6d3f27d57ae", "value": "write-2", "at": "2026-10-19T15:07:27.324+00:00"}
+{"event": "ack", "client_ref": "5505c768-fad8-4ccc-9caf-c6d3f27d57ae", "id": 602, "stored_at": "2026-10-19T15:07:27.329+00:00", "ack_at": "2026-10-19T15:07:27.335+00:00", "value": "write-2", "http_status": 201, "elapsed_seconds": 0.008446}
+{"event": "attempt", "client_ref": "9ba1a9b9-dcab-4e32-9de1-95826e9d21d9", "value": "write-3", "at": "2026-10-19T15:07:28.342+00:00"}
+{"event": "ack", "client_ref": "9ba1a9b9-dcab-4e32-9de1-95826e9d21d9", "id": 603, "stored_at": "2026-10-19T15:07:28.346+00:00", "ack_at": "2026-10-19T15:07:28.353+00:00", "value": "write-3", "http_status": 201, "elapsed_seconds": 0.007964}
+{"event": "attempt", "client_ref": "fb82adf3-d2fd-4407-b530-a9a2454fb1d5", "value": "write-4", "at": "2026-10-19T15:07:29.359+00:00"}
+{"event": "ack", "client_ref": "fb82adf3-d2fd-4407-b530-a9a2454fb1d5", "id": 604, "stored_at": "2026-10-19T15:07:29.364+00:00", "ack_at": "2026-10-19T15:07:29.371+00:00", "value": "write-4", "http_status": 201, "elapsed_seconds": 0.008184}
+{"event": "attempt", "client_ref": "66cfcafc-bd05-4417-8a07-cbe8cd20516c", "value": "write-5", "at": "2026-10-19T15:07:30.377+00:00"}
+{"event": "ack", "client_ref": "66cfcafc-bd05-4417-8a07-cbe8cd20516c", "id": 605, "stored_at": "2026-10-19T15:07:30.382+00:00", "ack_at": "2026-10-19T15:07:30.388+00:00", "value": "write-5", "http_status": 201, "elapsed_seconds": 0.007977}
+{"event": "attempt", "client_ref": "790a3a95-c9c1-470a-b6a2-358608cfa932", "value": "write-6", "at": "2026-10-19T15:07:31.395+00:00"}
+{"event": "ack", "client_ref": "790a3a95-c9c1-470a-b6a2-358608cfa932", "id": 606, "stored_at": "2026-10-19T15:07:31.399+00:00", "ack_at": "2026-10-19T15:07:31.406+00:00", "value": "write-6", "http_status": 201, "elapsed_seconds": 0.008852}
+{"event": "attempt", "client_ref": "8a606684-1f27-44e2-b37f-e3fc8b9efb5b", "value": "write-7", "at": "2026-10-19T15:07:32.413+00:00"}
+{"event": "ack", "client_ref": "8a606684-1f27-44e2-b37f-e3fc8b9efb5b", "id": 607, "stored_at": "2026-10-19T15:07:32.417+00:00", "ack_at": "2026-10-19T15:07:32.424+00:00", "value": "write-7", "http_status": 201, "elapsed_seconds": 0.008033}
+{"event": "attempt", "client_ref": "9d47c42b-5f7a-4e5f-b78e-0ccfd6bc1971", "value": "write-8", "at": "2026-10-19T15:07:33.430+00:00"}
+{"event": "ack", "client_ref": "9d47c42b-5f7a-4e5f-b78e-0ccfd6bc1971", "id": 608, "stored_at": "2026-10-19T15:07:33.434+00:00", "ack_at": "2026-10-19T15:07:33.441+00:00", "value": "write-8", "http_status": 201, "elapsed_seconds": 0.007924}
+{"event": "attempt", "client_ref": "cdeba155-5a52-4ed2-aceb-8627f78e4ba9", "value": "write-9", "at": "2026-10-19T15:07:34.447+00:00"}
+{"event": "ack", "client_ref": "cdeba155-5a52-4ed2-aceb-8627f78e4ba9", "id": 609, "stored_at": "2026-10-19T15:07:34.452+00:00", "ack_at": "2026-10-19T15:07:34.459+00:00", "value": "write-9", "http_status": 201, "elapsed_seconds": 0.008502}
+{"event": "attempt", "client_ref": "2f02b37e-357e-4327-ad45-78cd91a6e44b", "value": "write-10", "at": "2026-10-19T15:07:35.465+00:00"}
+{"event": "ack", "client_ref": "2f02b37e-357e-4327-ad45-78cd91a6e44b", "id": 610, "stored_at": "2026-10-19T15:07:35.470+00:00", "ack_at": "2026-10-19T15:07:35.476+00:00", "value": "write-10", "http_status": 201, "elapsed_seconds": 0.008089}
+{"event": "attempt", "client_ref": "a88edfc3-bd42-4915-8835-8928968dc190", "value": "write-11", "at": "2026-10-19T15:07:36.483+00:00"}
+{"event": "ack", "client_ref": "a88edfc3-bd42-4915-8835-8928968dc190", "id": 611, "stored_at": "2026-10-19T15:07:36.487+00:00", "ack_at": "2026-10-19T15:07:36.494+00:00", "value": "write-11", "http_status": 201, "elapsed_seconds": 0.008402}
+{"event": "attempt", "client_ref": "12738d11-ecec-4868-8c18-5c12495e3c94", "value": "write-12", "at": "2026-10-19T15:07:37.500+00:00"}
+{"event": "ack", "client_ref": "12738d11-ecec-4868-8c18-5c12495e3c94", "id": 612, "stored_at": "2026-10-19T15:07:37.505+00:00", "ack_at": "2026-10-19T15:07:37.512+00:00", "value": "write-12", "http_status": 201, "elapsed_seconds": 0.00807}
+{"event": "attempt", "client_ref": "55c37a58-f5d1-4b4f-a0a5-3ebe98446a39", "value": "write-13", "at": "2026-10-19T15:07:38.518+00:00"}
+{"event": "ack", "client_ref": "55c37a58-f5d1-4b4f-a0a5-3ebe98446a39", "id": 613, "stored_at": "2026-10-19T15:07:38.523+00:00", "ack_at": "2026-10-19T15:07:38.529+00:00", "value": "write-13", "http_status": 201, "elapsed_seconds": 0.008027}
+{"event": "attempt", "client_ref": "2d5f6738-eef3-4722-a86b-3c4fc40bd720", "value": "write-14", "at": "2026-10-19T15:07:39.536+00:00"}
+{"event": "ack", "client_ref": "2d5f6738-eef3-4722-a86b-3c4fc40bd720", "id": 614, "stored_at": "2026-10-19T15:07:39.540+00:00", "ack_at": "2026-10-19T15:07:39.547+00:00", "value": "write-14", "http_status": 201, "elapsed_seconds": 0.008195}
+{"event": "attempt", "client_ref": "61450b11-ca7c-417e-9cf4-466d0b5e54a0", "value": "write-15", "at": "2026-10-19T15:07:40.553+00:00"}
+{"event": "ack", "client_ref": "61450b11-ca7c-417e-9cf4-466d0b5e54a0", "id": 615, "stored_at": "2026-10-19T15:07:40.557+00:00", "ack_at": "2026-10-19T15:07:40.564+00:00", "value": "write-15", "http_status": 201, "elapsed_seconds": 0.008153}
+{"event": "attempt", "client_ref": "165e128c-b284-4ee3-9a34-cf0df8498612", "value": "write-16", "at": "2026-10-19T15:07:41.570+00:00"}
+{"event": "ack", "client_ref": "165e128c-b284-4ee3-9a34-cf0df8498612", "id": 616, "stored_at": "2026-10-19T15:07:41.575+00:00", "ack_at": "2026-10-19T15:07:41.582+00:00", "value": "write-16", "http_status": 201, "elapsed_seconds": 0.008866}
+{"event": "attempt", "client_ref": "7a4b639e-6fda-4b16-8307-ce32ec8bbb1d", "value": "write-17", "at": "2026-10-19T15:07:42.589+00:00"}
+{"event": "ack", "client_ref": "7a4b639e-6fda-4b16-8307-ce32ec8bbb1d", "id": 617, "stored_at": "2026-10-19T15:07:42.593+00:00", "ack_at": "2026-10-19T15:07:42.600+00:00", "value": "write-17", "http_status": 201, "elapsed_seconds": 0.008453}
+{"event": "attempt", "client_ref": "6f11eca8-1c18-4597-ac55-48abfc56676e", "value": "write-18", "at": "2026-10-19T15:07:43.607+00:00"}
+{"event": "ack", "client_ref": "6f11eca8-1c18-4597-ac55-48abfc56676e", "id": 618, "stored_at": "2026-10-19T15:07:43.611+00:00", "ack_at": "2026-10-19T15:07:43.618+00:00", "value": "write-18", "http_status": 201, "elapsed_seconds": 0.008333}
+{"event": "attempt", "client_ref": "032b2eeb-6e68-4bba-8680-6595d1c1bd55", "value": "write-19", "at": "2026-10-19T15:07:44.624+00:00"}
+{"event": "ack", "client_ref": "032b2eeb-6e68-4bba-8680-6595d1c1bd55", "id": 619, "stored_at": "2026-10-19T15:07:44.628+00:00", "ack_at": "2026-10-19T15:07:44.635+00:00", "value": "write-19", "http_status": 201, "elapsed_seconds": 0.007901}
+{"event": "attempt", "client_ref": "81f299d5-84a2-4034-a885-d54121802836", "value": "write-20", "at": "2026-10-19T15:07:45.641+00:00"}
+{"event": "ack", "client_ref": "81f299d5-84a2-4034-a885-d54121802836", "id": 620, "stored_at": "2026-10-19T15:07:45.646+00:00", "ack_at": "2026-10-19T15:07:45.653+00:00", "value": "write-20", "http_status": 201, "elapsed_seconds": 0.008409}
+{"event": "run_end", "at": "2026-10-19T15:07:45.659+00:00", "acknowledged": 20, "unacknowledged": 0}
