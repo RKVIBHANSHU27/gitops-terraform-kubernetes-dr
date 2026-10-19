@@ -1,0 +1,16 @@
+[Unit]
+Description=Discover the experiment worker address
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=exec
+User=ubuntu
+WorkingDirectory=/home/ubuntu/gitops-terraform-kubernetes-dr
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 -u /home/ubuntu/gitops-terraform-kubernetes-dr/experiments/update_app_url.py --url-file /home/ubuntu/recovery-control/app-url.txt --interval 5
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
