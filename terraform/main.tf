@@ -65,6 +65,15 @@ resource "aws_security_group" "server" {
     cidr_blocks = [var.application_client_cidr]
   }
 
+
+  # Application access from the independent experiment observer.
+  ingress {
+    from_port       = 30080
+    to_port         = 30080
+    protocol        = "tcp"
+    security_groups = [aws_security_group.observer.id]
+  }
+
   # Outbound access for downloads and updates.
   egress {
     from_port   = 0
