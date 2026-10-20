@@ -1,20 +1,19 @@
 """Observe an outage and verified recovery from a client outside the cluster."""
 
 import argparse
-import hashlib
 import json
 import math
 import os
 import sqlite3
 import time
-from contextlib import closing
 from datetime import datetime, timezone
 from http.client import HTTPException
 from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import urlopen
 
-from verify_backup import FIELDS, compare_records
+from verify_backup import FIELDS, check_backup, verify_url
+from record_io import sha256_file
 
 
 def utc_now():
@@ -42,11 +41,6 @@ def check_health(url, timeout):
         raise ValueError("Health endpoint did not report status ok.")
 
 
-def verify(url, expected, timeout):
-    recovered = fetch(url, "/records", timeout)["records"]
-    return compare_records(expected, recovered), recovered
-
-
 def save_json(path, value):
     with path.open("x", encoding="utf-8") as file:
         json.dump(value, file, indent=2)
@@ -55,12 +49,12 @@ def save_json(path, value):
         os.fsync(file.fileno())
 
 
-def observe(args, expected, backup_hash):
+def observe(args, backup, backup_count, backup_hash):
     # Do not interpret an unreachable initial endpoint as the injected outage.
     url = read_url(args.url_file)
     check_health(url, args.timeout)
     initial_health_at = utc_now()
-    initial, _ = verify(url, expected, args.timeout)
+    initial = verify_url(backup, url, args.timeout)
     if not initial["backup_records_verified"]:
         raise ValueError("Initial application does not contain the verified backup records.")
 
@@ -70,7 +64,8 @@ def observe(args, expected, backup_hash):
         "observer_started_at_utc": utc_now(),
         "initial_url": url,
         "backup_sha256": backup_hash,
-        "backup_records": len(expected),
+        "backup_records": backup_count,
+        "verification_method": "streamed-json-disk-index-v1",
         "poll_interval_seconds": args.interval,
         "request_timeout_seconds": args.timeout,
         "required_healthy_probes": args.successes,
@@ -84,7 +79,9 @@ def observe(args, expected, backup_hash):
             "Polling and request durations affect detection; probe timestamps are saved separately.",
             "Updating the URL file and other manual recovery work are included in elapsed recovery time.",
             "Completion checks HTTP health and reads of all backup records; it does not prove post-recovery write capability.",
-            "Failure and recovery are measured by one process using a monotonic clock; keep this PC awake."
+            "Failure and recovery are measured by one process using a monotonic clock; keep the observer running.",
+            "Full export, disk indexing and evidence capture are included in verification time; use this same verifier for both approaches.",
+            "The request timeout limits individual blocking reads, not the total export duration; max-seconds is checked between probes."
         ]
     }
     failed_at = None
@@ -146,7 +143,9 @@ def observe(args, expected, backup_hash):
                         healthy_streak += 1
                         if healthy_streak >= args.successes:
                             try:
-                                verification, recovered = verify(url, expected, args.timeout)
+                                pending = args.output_dir / "recovered-records.partial.json"
+                                pending.unlink(missing_ok=True)
+                                verification = verify_url(backup, url, args.timeout, pending)
                             except (OSError, HTTPException, ValueError, KeyError, TypeError) as exc:
                                 event("verification_error", url=url, error_type=type(exc).__name__)
                                 healthy_streak = 0
@@ -159,14 +158,14 @@ def observe(args, expected, backup_hash):
                                                   observed_recovery_seconds=round(completed_clock - failed_at, 6))
                                     verification.update(checked_at_utc=completed_at,
                                                         backup_sha256=backup_hash, fields_checked=list(FIELDS))
-                                    save_json(args.output_dir / "recovered-records.json", {"records": recovered})
+                                    pending.rename(args.output_dir / "recovered-records.json")
                                     save_json(args.output_dir / "verification.json", verification)
                                     event("recovery_verified", url=url)
                                     break
                                 event("backup_records_not_verified", url=url,
-                                      missing=len(verification["missing_client_refs"]),
-                                      changed=len(verification["changed_client_refs"]),
-                                      duplicates=len(verification["duplicate_client_refs"]))
+                                      missing=verification["missing_records"],
+                                      changed=verification["changed_records"],
+                                      duplicates=verification["duplicate_reference_count"])
                                 healthy_streak = 0
                 time.sleep(args.interval)
             else:
@@ -208,16 +207,11 @@ def main():
 
     try:
         backup = args.backup.resolve()
-        backup_hash = hashlib.sha256(backup.read_bytes()).hexdigest()
+        backup_hash = sha256_file(backup)
         if backup_hash != args.sha256.lower():
             raise ValueError("Backup SHA-256 does not match.")
-        with closing(sqlite3.connect(backup.as_uri() + "?mode=ro", uri=True)) as db:
-            if db.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
-                raise ValueError("Backup integrity check failed.")
-            db.row_factory = sqlite3.Row
-            expected = [dict(row) for row in db.execute(
-                "SELECT id, client_ref, value, stored_at FROM records ORDER BY id")]
-        return observe(args, expected, backup_hash)
+        backup_count = check_backup(backup)
+        return observe(args, backup, backup_count, backup_hash)
     except (OSError, HTTPException, ValueError, KeyError, TypeError, sqlite3.Error) as exc:
         parser.exit(2, f"Observer failed: {exc}\n")
 

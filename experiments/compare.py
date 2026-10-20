@@ -3,10 +3,12 @@
 import argparse
 import csv
 import json
-from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.request import urlopen
+from http.client import HTTPException
+import sqlite3
+
+from record_io import RecordIndex, SAMPLE_LIMIT, records_from_file, records_from_url
 
 
 def timestamp(value):
@@ -39,28 +41,18 @@ def compare(acknowledgements, recovered, failure):
             raise ValueError("Acknowledgement ID or stored_at is empty.")
         timestamp(row["stored_at"])
 
-    if not isinstance(recovered, list):
-        raise ValueError("Recovered records must be a JSON list.")
-    for row in recovered:
-        if not isinstance(row, dict) or not {"client_ref", "id", "stored_at"}.issubset(row):
-            raise ValueError("Recovered record is missing required fields.")
-        if not isinstance(row["client_ref"], str) or not row["client_ref"]:
-            raise ValueError("Recovered client_ref values must be non-empty strings.")
-
-    counts = Counter(row["client_ref"] for row in recovered)
-    duplicates = sorted(ref for ref, count in counts.items() if count > 1)
-    records = {row["client_ref"]: row for row in recovered}
+    duplicates, duplicate_count = recovered.duplicates()
     before = [(row, when) for row, when in zip(acknowledgements, times) if when <= failure]
     missing, changed, verified = [], [], []
     matched = []
 
     for row, when in before:
         ref = row["client_ref"]
-        actual = records.get(ref)
+        actual, occurrences = recovered.lookup(ref)
         good = False
         if actual is None:
             missing.append(ref)
-        elif counts[ref] == 1:
+        elif occurrences == 1:
             good = (str(actual["id"]) == str(row["id"])
                     and actual["stored_at"] == row["stored_at"])
             if check_values:
@@ -86,7 +78,7 @@ def compare(acknowledgements, recovered, failure):
 
     if not before:
         outcome = "no_pre_failure_acknowledgements"
-    elif changed or duplicates:
+    elif changed or duplicate_count:
         outcome = "integrity_issue"
     elif not missing:
         outcome = "no_observed_loss"
@@ -103,12 +95,14 @@ def compare(acknowledgements, recovered, failure):
         "outcome": outcome,
         "acknowledged_before_failure": len(before),
         "acknowledged_after_failure_excluded": len(acknowledgements) - len(before),
-        "recovered_records_total": len(recovered),
+        "recovered_records_total": recovered.total,
         "verified_pre_failure_records": len(verified),
         "missing_records": len(missing),
         "missing_client_refs": missing,
         "changed_client_refs": changed,
         "duplicate_recovered_client_refs": duplicates,
+        "duplicate_reference_count": duplicate_count,
+        "duplicate_reference_list_truncated": duplicate_count > SAMPLE_LIMIT,
         "has_gaps_before_later_verified_records": has_holes,
         "verified_prefix_records": prefix_length,
         "latest_verified_ack_at": latest[0]["ack_at"] if latest else None,
@@ -147,20 +141,18 @@ def main():
             if not {"client_ref", "id", "stored_at", "ack_at"}.issubset(reader.fieldnames or []):
                 raise ValueError("Acknowledgement CSV is missing required columns.")
             acknowledgements = list(reader)
-        if args.records:
-            payload = json.loads(Path(args.records).read_text(encoding="utf-8-sig"))
-        else:
-            url = (args.url or "http://localhost:8080").rstrip("/")
-            with urlopen(url + "/records", timeout=30) as response:
-                payload = json.load(response)
-        recovered = payload["records"] if isinstance(payload, dict) else payload
-        result = compare(acknowledgements, recovered, failure)
+        source = (records_from_file(args.records) if args.records else
+                  records_from_url(args.url or "http://localhost:8080", timeout=30))
+        with RecordIndex() as recovered:
+            with source as records:
+                recovered.load(records, require_value=False)
+            result = compare(acknowledgements, recovered, failure)
         text = json.dumps(result, indent=2)
         if args.output:
             with open(args.output, "x", encoding="utf-8") as file:
                 file.write(text + "\n")
         print(text)
-    except (OSError, ValueError, KeyError, TypeError) as exc:
+    except (OSError, HTTPException, ValueError, KeyError, TypeError, sqlite3.Error) as exc:
         parser.exit(2, f"Comparison failed: {exc}\n")
 
 

@@ -42,9 +42,9 @@ def initialize():
 
 # A plain HTML page: Python builds the table from the saved records.
 
-def make_page(records):
+def make_page(records, total):
     rows = ""
-    for record in reversed(records):
+    for record in records:
         rows += (
             f"<tr><td>{record['id']}</td>"
             f"<td>{escape(record['client_ref'])}</td>"
@@ -75,7 +75,7 @@ def make_page(records):
         <input type="hidden" name="client_ref" value="web-{uuid4()}">
         <button type="submit">Save record</button>
     </form>
-    <h2>Saved records ({len(records)})</h2>
+    <h2>Latest {len(records)} of {total} saved records</h2>
     <p><a href="/">Refresh records</a></p>
     <div style="overflow-x: auto">
         <table>
@@ -100,16 +100,58 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def do_GET(self):
-        path = urlsplit(self.path).path
+    def stream_records(self):
+        # This application only appends records. Fix the ID boundary so writes
+        # arriving during an export are left for the next export.
         try:
             with connect() as db:
-                if path in ("/", "/index.html", "/records"):
-                    rows = db.execute("SELECT * FROM records ORDER BY id").fetchall()
-                    records = [dict(row) for row in rows]
-                    if path == "/records":
-                        return self.respond(200, {"records": records})
-                    return self.respond(200, make_page(records), "text/html")
+                total, upper_id = db.execute("SELECT COUNT(*), MAX(id) FROM records").fetchone()
+        except sqlite3.Error:
+            return self.respond(503, {"error": "database unavailable"})
+
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        # HTTP/1.0 closes the connection to delimit this streamed response.
+        self.send_header("Connection", "close")
+        self.end_headers()
+        self.close_connection = True
+        try:
+            self.wfile.write(b'{"records":[\n')
+            last_id, sent = 0, 0
+            while upper_id is not None and last_id < upper_id:
+                with connect() as db:
+                    rows = db.execute(
+                        "SELECT * FROM records WHERE id>? AND id<=? ORDER BY id LIMIT 256",
+                        (last_id, upper_id),
+                    ).fetchall()
+                # Release the database read lock before sending a batch.
+                if not rows:
+                    raise ValueError("Database changed during export")
+                batch = []
+                for row in rows:
+                    batch.append((",\n" if sent else "") + json.dumps(dict(row)))
+                    sent += 1
+                self.wfile.write("".join(batch).encode("utf-8"))
+                last_id = rows[-1]["id"]
+            if sent != total:
+                raise ValueError("Database changed during export")
+            self.wfile.write(b'\n]}\n')
+        except (OSError, sqlite3.Error, ValueError):
+            # Never append an error response to a partial JSON document.
+            # The verification reader rejects a truncated export.
+            self.log_error("Record export interrupted before completion")
+
+    def do_GET(self):
+        path = urlsplit(self.path).path
+        if path == "/records":
+            return self.stream_records()
+        try:
+            with connect() as db:
+                if path in ("/", "/index.html"):
+                    total = db.execute("SELECT COUNT(*) FROM records").fetchone()[0]
+                    rows = db.execute("SELECT * FROM records ORDER BY id DESC LIMIT 100").fetchall()
+                    return self.respond(200, make_page([dict(row) for row in rows], total), "text/html")
                 if path == "/latest":
                     row = db.execute("SELECT * FROM records ORDER BY id DESC LIMIT 1").fetchone()
                     return self.respond(200, {"record": dict(row) if row else None})

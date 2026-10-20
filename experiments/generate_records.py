@@ -7,6 +7,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+from record_io import RecordIndex, records_from_url, write_records
+
 
 def now():
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
@@ -20,25 +22,23 @@ def request(base_url, path, item=None):
         return response.status, json.load(response)
 
 
-def save_json(path, data):
-    with path.open("w", encoding="utf-8") as handle:
-        json.dump(data, handle, indent=2)
-        handle.write("\n")
-        handle.flush()
-        os.fsync(handle.fileno())
+def validate_record(record, count):
+    number = record["id"]
+    if type(number) is not int or not 1 <= number <= count:
+        raise ValueError("Unexpected setup record ID")
+    if record["client_ref"] != f"setup-{number:03d}" or record["value"] != f"Record {number}":
+        raise ValueError(f"Record does not match the setup dataset: {record['client_ref']}")
 
 
-def validate_records(records, expected):
-    seen = set()
-    for record in records:
-        ref = record["client_ref"]
-        if ref not in expected or ref in seen:
-            raise ValueError(f"Unexpected or duplicate reference: {ref}")
-        number = expected[ref]
-        if record["id"] != number or record["value"] != f"Record {number}":
-            raise ValueError(f"Record does not match the setup dataset: {ref}")
-        seen.add(ref)
-    return seen
+def load_setup(index, url, count):
+    with records_from_url(url, timeout=30) as records:
+        def checked():
+            for record in records:
+                validate_record(record, count)
+                yield record
+        index.load(checked())
+    if index.duplicates()[1]:
+        raise ValueError("Duplicate setup references")
 
 
 def main():
@@ -53,22 +53,33 @@ def main():
     base_url = args.url.rstrip("/")
     output = Path(args.out_dir)
     output.mkdir(parents=True, exist_ok=True)
-    expected = {f"setup-{number:03d}": number
-                for number in range(1, args.count + 1)}
+    if (output / "verified-records.json").exists():
+        parser.error("Completed setup evidence exists; choose a new output directory.")
+    with RecordIndex() as existing:
+        load_setup(existing, base_url, args.count)
+        initial = output / "initial-records.json"
+        if not initial.exists():
+            write_records(initial, existing.rows(), {"url": base_url, "observed_at": now()})
+        print(f"Existing records verified: {existing.total}", flush=True)
+        create_missing(args, base_url, output, existing)
 
-    _, data = request(base_url, "/records")
-    existing = validate_records(data["records"], expected)
-    initial = output / "initial-records.json"
-    if not initial.exists():
-        save_json(initial, {"url": base_url, "observed_at": now(),
-                            "records": data["records"]})
-    print(f"Existing records verified: {len(existing)}", flush=True)
+    with RecordIndex() as final:
+        load_setup(final, base_url, args.count)
+        if final.total != args.count:
+            raise ValueError(f"Dataset incomplete: {final.total} of {args.count}")
+        write_records(output / "verified-records.json", final.rows(),
+                      {"url": base_url, "verified_at": now()})
+        print(f"Verified total: {final.total} records; IDs, references and values checked.")
+    print(f"Evidence saved in: {output.resolve()}")
 
+
+def create_missing(args, base_url, output, existing):
     created = 0
     with (output / "acknowledged-writes.jsonl").open(
             "a", encoding="utf-8") as ledger:
-        for ref, number in expected.items():
-            if ref in existing:
+        for number in range(1, args.count + 1):
+            ref = f"setup-{number:03d}"
+            if existing.lookup(ref)[0] is not None:
                 continue
             item = {"client_ref": ref, "value": f"Record {number}"}
             started = now()
@@ -82,22 +93,14 @@ def main():
             ledger.write(json.dumps(event) + "\n")
             ledger.flush()
             os.fsync(ledger.fileno())
-            validate_records([record], expected)
+            validate_record(record, args.count)
             if record["client_ref"] != ref:
                 raise ValueError(f"Response reference differs from request: {ref}")
             created += 1
             if number % 100 == 0:
                 print(f"Reached record {number}", flush=True)
 
-    _, final = request(base_url, "/records")
-    actual = validate_records(final["records"], expected)
-    if actual != set(expected):
-        raise ValueError(f"Dataset incomplete: {len(actual)} of {args.count}")
-    save_json(output / "verified-records.json",
-              {"url": base_url, "verified_at": now(), "records": final["records"]})
     print(f"New acknowledged writes: {created}")
-    print(f"Verified total: {len(actual)} records; IDs, references and values checked.")
-    print(f"Evidence saved in: {output.resolve()}")
 
 
 if __name__ == "__main__":
