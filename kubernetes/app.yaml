@@ -41,7 +41,7 @@ spec:
         fsGroup: 10001
       containers:
         - name: app
-          image: ghcr.io/rkvibhanshu27/dr-test-app@sha256:ddef342bb8acfabeca55dbc3f523a02885ad36ee629b1981b0241c81840428a8
+          image: ghcr.io/rkvibhanshu27/dr-test-app@sha256:60bab2acc98f0a5139040e92df79c7e7d7a30496bd86dfe7bd7574f81b92ad44
           ports:
             - name: http
               containerPort: 8080
