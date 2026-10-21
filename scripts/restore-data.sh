@@ -68,7 +68,12 @@ from contextlib import closing
 from pathlib import Path
 
 path = Path("/data/records.sqlite3")
-if hashlib.sha256(path.read_bytes()).hexdigest() != sys.argv[1]:
+digest = hashlib.sha256()
+with path.open("rb") as backup_file:
+    for block in iter(lambda: backup_file.read(1024 * 1024), b""):
+        digest.update(block)
+
+if digest.hexdigest() != sys.argv[1]:
     raise RuntimeError("Restored database checksum mismatch")
 
 with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
