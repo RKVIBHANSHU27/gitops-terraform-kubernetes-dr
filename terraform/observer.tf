@@ -17,6 +17,14 @@ resource "aws_security_group" "observer" {
     prefix_list_ids = [data.aws_ec2_managed_prefix_list.browser_ssh.id]
   }
 
+  # Laptop SSH access for the Grafana tunnel.
+  ingress {
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = ["146.70.227.53/32"]
+  }
+
   # Application probes, AWS APIs, Git and installation downloads.
   egress {
     from_port   = 0

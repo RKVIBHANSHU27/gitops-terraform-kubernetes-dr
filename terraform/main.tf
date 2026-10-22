@@ -74,6 +74,14 @@ resource "aws_security_group" "server" {
     security_groups = [aws_security_group.observer.id]
   }
 
+  # Node metrics from the independent observer.
+  ingress {
+    from_port       = 9100
+    to_port         = 9100
+    protocol        = "tcp"
+    security_groups = [aws_security_group.observer.id]
+  }
+
   # Outbound access for downloads and updates.
   egress {
     from_port   = 0

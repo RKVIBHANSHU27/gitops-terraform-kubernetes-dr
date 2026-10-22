@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh node monitoring targets
+
+[Timer]
+OnBootSec=15s
+OnUnitActiveSec=15s
+AccuracySec=1s
+Unit=thesis-node-targets.service
+
+[Install]
+WantedBy=timers.target

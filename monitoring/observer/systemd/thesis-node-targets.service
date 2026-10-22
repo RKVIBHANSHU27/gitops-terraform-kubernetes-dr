@@ -1,0 +1,9 @@
+[Unit]
+Description=Discover Kubernetes nodes for Prometheus
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+ExecStart=/usr/bin/python3 /home/ubuntu/thesis-monitoring/update-node-targets.py

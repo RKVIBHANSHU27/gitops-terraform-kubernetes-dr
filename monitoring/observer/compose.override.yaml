@@ -1,0 +1,26 @@
+services:
+  prometheus:
+    volumes:
+      - ./targets:/etc/prometheus/targets:ro
+
+  blackbox:
+    image: ${BLACKBOX_IMAGE}
+    restart: unless-stopped
+    mem_limit: 128m
+    memswap_limit: 128m
+    cpus: 0.25
+    command:
+      - --config.file=/config/blackbox.yml
+    ports:
+      - "127.0.0.1:9115:9115"
+    volumes:
+      - ./blackbox.yml:/config/blackbox.yml:ro
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  grafana:
+    mem_limit: 384m
+    memswap_limit: 384m

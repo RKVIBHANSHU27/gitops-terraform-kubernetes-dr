@@ -1,0 +1,7 @@
+[Unit]
+Description=Update Prometheus application target
+
+[Service]
+Type=oneshot
+User=ubuntu
+ExecStart=/usr/bin/python3 /home/ubuntu/thesis-monitoring/update-target.py

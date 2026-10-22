@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh application monitoring target every five seconds
+
+[Timer]
+OnBootSec=10s
+OnUnitActiveSec=5s
+AccuracySec=1s
+Unit=thesis-monitoring-target.service
+
+[Install]
+WantedBy=timers.target
