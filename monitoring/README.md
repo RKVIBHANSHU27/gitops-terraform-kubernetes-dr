@@ -3,20 +3,20 @@
 Prometheus, Grafana and Blackbox Exporter run on the independent
 observer EC2 instance. Node Exporter runs once per Kubernetes node.
 
-The observer's Python experiment scripts remain the source of
+The observers Python experiment scripts remain the source of
 acknowledgement logs, recovery verification and record-loss results.
 Monitoring provides supporting availability and host-resource evidence.
 
 ## Components
 
-- Prometheus: node metrics every 15 seconds; application probes every 10 seconds.
+- Prometheus: node metrics every 15 seconds, application probes every 10 seconds.
 - Grafana: six-panel dashboard using UTC timestamps.
-- Blackbox Exporter: HTTP 200 check of the application's /healthz endpoint.
+- Blackbox Exporter: HTTP 200 check of the applications /healthz endpoint.
 - Node Exporter: server and worker CPU, memory, disk and network metrics.
 - Discovery services: update targets when EC2 private addresses change.
 
 Node metrics describe the whole host, including Kubernetes and other
-processes; they are not application-container-only measurements.
+processes, they are not application-container-only measurements.
 
 ## Requirements
 
