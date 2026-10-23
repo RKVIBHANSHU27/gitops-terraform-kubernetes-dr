@@ -5,6 +5,7 @@ import csv
 import json
 import math
 import os
+import signal
 import time
 import uuid
 from datetime import datetime, timezone
@@ -12,6 +13,7 @@ from http.client import HTTPException
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from urllib.parse import urlsplit
 
 
 def utc_now():
@@ -28,24 +30,69 @@ def save_event(file, event):
     flush(file)
 
 
+def application_url(args):
+    url = (args.url_file.read_text(encoding="utf-8-sig").strip()
+           if args.url_file else args.url or "http://localhost:8080").rstrip("/")
+    parsed = urlsplit(url)
+    if (parsed.scheme not in ("http", "https") or not parsed.hostname
+            or parsed.username or parsed.password or parsed.query or parsed.fragment):
+        raise ValueError("Use an HTTP application URL without credentials, query or fragment")
+    return url
+
+
+def validate_response(status, result, ref, value):
+    if status != 201 or not isinstance(result, dict):
+        raise ValueError("Expected HTTP 201 and a record")
+    if type(result["id"]) is not int or result["id"] < 1:
+        raise ValueError("Invalid record ID")
+    stored = datetime.fromisoformat(result["stored_at"])
+    if stored.tzinfo is None:
+        raise ValueError("Missing stored_at timezone")
+    if result.get("client_ref") != ref or result.get("value") != value:
+        raise ValueError("Response does not match the submitted record")
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--url", default="http://localhost:8080")
+    address = parser.add_mutually_exclusive_group()
+    address.add_argument("--url", help="Fixed application URL; default http://localhost:8080")
+    address.add_argument("--url-file", type=Path, help="Read the current URL before every attempt")
     parser.add_argument("--log", required=True, help="New acknowledgement CSV outside the cluster")
     parser.add_argument("--interval", type=float, default=1.0,
                         help="Pause in seconds after each completed attempt")
-    parser.add_argument("--count", type=int, default=60, help="Number of attempts")
+    length = parser.add_mutually_exclusive_group()
+    length.add_argument("--count", type=int, help="Number of attempts; default 60")
+    length.add_argument("--duration", type=float, help="Run for this many seconds, checked between attempts")
+    parser.add_argument("--stop-file", type=Path, help="Stop between attempts when this file appears")
     parser.add_argument("--timeout", type=float, default=5.0)
     args = parser.parse_args()
-    if not math.isfinite(args.interval) or args.interval < 0 or args.count < 1:
+    if args.duration is None and args.count is None:
+        args.count = 60
+    if args.duration is not None and (not math.isfinite(args.duration) or args.duration <= 0):
+        parser.error("duration must be finite and positive")
+    if (not math.isfinite(args.interval) or args.interval < 0
+            or (args.count is not None and args.count < 1)):
         parser.error("interval must be finite and nonnegative; count must be positive")
     if not math.isfinite(args.timeout) or args.timeout <= 0:
         parser.error("timeout must be finite and positive")
     log_path = Path(args.log)
     attempts_path = Path(str(log_path) + ".attempts.jsonl")
-    if log_path.exists() or attempts_path.exists():
+    start_path = Path(str(log_path) + ".start.json")
+    if args.stop_file and args.stop_file.exists():
+        parser.error("Stop file already exists; choose a new trial path")
+    if log_path.exists() or attempts_path.exists() or start_path.exists():
         parser.error("a log already exists; choose a new file for this trial")
 
+    # Reject an invalid initial URL before creating evidence; later read errors are logged.
+    initial_url = application_url(args)
+    stopping = False
+
+    def stop(signum, frame):
+        nonlocal stopping
+        stopping = True  # Finish the in-flight attempt so its outcome can be journalled.
+
+    signal.signal(signal.SIGINT, stop)
+    signal.signal(signal.SIGTERM, stop)
     acknowledged = 0
     unacknowledged = 0
     with log_path.open("x", newline="", encoding="utf-8") as file, \
@@ -53,16 +100,25 @@ def main():
         writer = csv.DictWriter(file, fieldnames=["client_ref", "id", "stored_at", "ack_at", "value"])
         writer.writeheader()
         flush(file)
-        save_event(attempts, {"event": "run_start", "at": utc_now(), "url": args.url,
-                              "count": args.count, "interval": args.interval,
-                              "timeout": args.timeout})
-
-        for index in range(args.count):
+        started = time.monotonic()
+        started_at = utc_now()
+        start_info = {"event": "run_start", "at": started_at, "url": initial_url,
+                      "url_file": str(args.url_file) if args.url_file else None,
+                      "count": args.count, "duration_seconds": args.duration,
+                      "interval": args.interval, "timeout": args.timeout}
+        save_event(attempts, start_info)
+        with start_path.open("x", encoding="utf-8") as start_file:
+            json.dump(start_info, start_file, indent=2)
+            start_file.write("\n")
+            flush(start_file)
+        index = 0
+        while args.count is None or index < args.count:
+            if stopping or (args.stop_file and args.stop_file.exists()):
+                break
+            if args.duration is not None and time.monotonic() - started >= args.duration:
+                break
             ref = str(uuid.uuid4())
             value = f"write-{index + 1}"
-            request = Request(args.url.rstrip("/") + "/records",
-                              data=json.dumps({"client_ref": ref, "value": value}).encode(),
-                              headers={"Content-Type": "application/json"})
 
             # Persist intent first. An attempt without an outcome remains uncertain.
             save_event(attempts, {"event": "attempt", "client_ref": ref,
@@ -70,20 +126,17 @@ def main():
             start = time.perf_counter()
             status = None
             error = None
+            url = None
             try:
+                url = application_url(args)
+                request = Request(url + "/records",
+                                  data=json.dumps({"client_ref": ref, "value": value}).encode(),
+                                  headers={"Content-Type": "application/json"})
                 with urlopen(request, timeout=args.timeout) as response:
                     status = response.status
                     result = json.load(response)
                 ack_at = utc_now()
-                if not isinstance(result, dict):
-                    raise ValueError("Response is not a record")
-                if type(result["id"]) is not int or result["id"] < 1:
-                    raise ValueError("Invalid record ID")
-                stored = datetime.fromisoformat(result["stored_at"])
-                if stored.tzinfo is None:
-                    raise ValueError("Missing stored_at timezone")
-                if result.get("client_ref", ref) != ref or result.get("value", value) != value:
-                    raise ValueError("Response does not match the submitted record")
+                validate_response(status, result, ref, value)
             except HTTPError as exc:
                 status = exc.code
                 error = "HTTPError"
@@ -97,7 +150,7 @@ def main():
                 row = {"client_ref": ref, "id": result["id"], "stored_at": result["stored_at"],
                        "ack_at": ack_at, "value": value}
                 save_event(attempts, {"event": "ack", **row, "http_status": status,
-                                      "elapsed_seconds": elapsed})
+                                      "elapsed_seconds": elapsed, "url": url})
                 writer.writerow(row)
                 flush(file)
                 acknowledged += 1
@@ -106,14 +159,21 @@ def main():
                 unacknowledged += 1
                 save_event(attempts, {"event": "unacknowledged", "client_ref": ref,
                                       "at": utc_now(), "error_type": error,
-                                      "http_status": status, "elapsed_seconds": elapsed})
+                                      "http_status": status, "elapsed_seconds": elapsed, "url": url})
                 print(f"unacknowledged {ref}: {error}; commit outcome is unconfirmed", flush=True)
 
-            if index + 1 < args.count:
-                time.sleep(args.interval)
+            index += 1
+            pause_end = time.monotonic() + args.interval
+            if args.duration is not None:
+                pause_end = min(pause_end, started + args.duration)
+            while (args.count is None or index < args.count) and time.monotonic() < pause_end:
+                if stopping or (args.stop_file and args.stop_file.exists()):
+                    break
+                time.sleep(min(0.2, max(0, pause_end - time.monotonic())))
 
         save_event(attempts, {"event": "run_end", "at": utc_now(),
-                              "acknowledged": acknowledged, "unacknowledged": unacknowledged})
+                              "acknowledged": acknowledged, "unacknowledged": unacknowledged,
+                              "stop_requested": stopping or bool(args.stop_file and args.stop_file.exists())})
     print(f"Acknowledged: {acknowledged}; unacknowledged: {unacknowledged}")
     print(f"Acknowledgements: {log_path}")
     print(f"Attempt journal: {attempts_path}")

@@ -5,6 +5,7 @@ import json
 import math
 import os
 import sqlite3
+import signal
 import time
 from datetime import datetime, timezone
 from http.client import HTTPException
@@ -97,6 +98,11 @@ def observe(args, backup, backup_count, backup_hash):
             os.fsync(journal.fileno())
 
         event("initial_verification_passed", url=url)
+        save_json(args.output_dir / "ready.json", {
+            "ready_at_utc": utc_now(), "pid": os.getpid(), "url": url,
+            "backup_sha256": backup_hash, "backup_records": backup_count,
+            "note": "Startup verification passed; check live service and recent probes before a fault."
+        })
         print("Initial health and backup records verified.", flush=True)
         print("Observer ready. Waiting for an outage; no failure is injected by this script.", flush=True)
         try:
@@ -197,6 +203,10 @@ def main():
     parser.add_argument("--successes", type=int, default=3)
     parser.add_argument("--max-seconds", type=float, default=7200.0)
     args = parser.parse_args()
+    # A normal systemd stop should retain an interrupted outcome, not lose timing.json.
+    def stop(signum, frame):
+        raise KeyboardInterrupt
+    signal.signal(signal.SIGTERM, stop)
     for value in (args.interval, args.timeout, args.max_seconds):
         if not math.isfinite(value) or value <= 0:
             parser.error("interval, timeout and max-seconds must be finite and positive")
