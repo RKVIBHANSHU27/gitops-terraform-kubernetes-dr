@@ -1,0 +1,21 @@
+{
+    "end_at_utc":  "2026-10-23T00:00:14Z",
+    "start_at_utc":  "2026-10-22T23:30:14Z",
+    "region":  "eu-west-1",
+    "purpose":  "Monitoring setup validation; not a formal recovery trial",
+    "period_seconds":  300,
+    "instances":  [
+                      {
+                          "Id":  "i-0b937c3a7be6be04e",
+                          "Role":  "server"
+                      },
+                      {
+                          "Id":  "i-025c4489ba96e9414",
+                          "Role":  "worker"
+                      },
+                      {
+                          "Id":  "i-0884796b907b875b2",
+                          "Role":  "observer"
+                      }
+                  ]
+}
