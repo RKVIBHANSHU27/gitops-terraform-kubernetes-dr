@@ -7,7 +7,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/RKVIBHANSHU27/gitops-terraform-kubernetes-dr.git
-    targetRevision: main
+    targetRevision: 855a3412883f48306c9cdc10e1be07bf7ced99fa
     path: kubernetes
     directory:
       include: app.yaml
