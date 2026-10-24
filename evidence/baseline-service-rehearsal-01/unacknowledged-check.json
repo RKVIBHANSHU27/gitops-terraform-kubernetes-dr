@@ -1,0 +1,14 @@
+{
+  "checked_at_utc": "2026-10-24T21:44:32.116571+00:00",
+  "unacknowledged_references": 6,
+  "present_in_recovery_export": [],
+  "absent_from_recovery_export": [
+    "026ca534-8508-4da7-a352-9dd70329b6a3",
+    "4016ddcf-98ca-4411-a533-740e5922bef1",
+    "6003d6bd-6566-4eeb-95aa-3b1c7815e8cb",
+    "8a0e14dd-65ad-4bb1-99ea-17f6f5eb37dc",
+    "a9650ae8-2ee2-4838-9e8b-ac43f4e05940",
+    "dca61466-3792-4f57-b1fc-03f6ff0a70e1"
+  ],
+  "note": "Absence from this export does not establish whether an attempt ever committed."
+}
