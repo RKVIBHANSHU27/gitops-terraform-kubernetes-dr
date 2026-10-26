@@ -5,6 +5,7 @@ from pathlib import Path
 folder = Path(__file__).resolve().parent
 target = folder / "targets/nodes.json"
 
+# Discover running cluster nodes using their experiment tags.
 result = subprocess.run([
     "/usr/local/bin/aws", "ec2", "describe-instances",
     "--region", "eu-west-1",
@@ -16,15 +17,18 @@ result = subprocess.run([
     "--cli-connect-timeout", "5", "--cli-read-timeout", "5"
 ], check=True, capture_output=True, text=True, timeout=30)
 
+# Flatten the EC2 response into a list of candidate nodes
 instances = [
     instance
     for reservation in json.loads(result.stdout)["Reservations"]
     for instance in reservation["Instances"]
 ]
 
+# Keep previous targets if discovery cannot identify a unique node.
 previous = json.loads(target.read_text()) if target.exists() else []
 groups = {group["labels"]["role"]: group for group in previous}
 
+# Match each node role and attach its exporter address and instance ID.
 for role, name in [
     ("server", "thesis-dr-k3s"),
     ("worker", "thesis-dr-k3s-worker")
@@ -47,6 +51,7 @@ for role, name in [
         print(f"{role}: no unique running instance; previous target retained.")
 
 content = json.dumps(list(groups.values()), sort_keys=True)
+# Write only changed target data, replacing the complete file
 if not target.exists() or target.read_text() != content:
     temporary = target.with_suffix(".tmp")
     temporary.write_text(content)

@@ -35,6 +35,7 @@ def now():
     return datetime.now(timezone.utc)
 
 
+# Convert evidence timestamps to UTC
 def parse_time(value):
     value = datetime.fromisoformat(value.replace("Z", "+00:00"))
     if value.tzinfo is None:
@@ -42,12 +43,14 @@ def parse_time(value):
     return value.astimezone(timezone.utc)
 
 
+# Create each control record once without overwriting it.
 def save(name, value):
     with (CONTROL / name).open("x", encoding="utf-8") as file:
         json.dump(value, file, indent=2)
         file.write("\n")
 
 
+# Run a command with a timeout and check its exit status
 def command(arguments, timeout=30):
     result = subprocess.run(arguments, capture_output=True, text=True, timeout=timeout)
     if result.returncode:
@@ -55,12 +58,14 @@ def command(arguments, timeout=30):
     return result.stdout
 
 
+# Use the same Kubernetes command options for every request.
 def kubectl(*arguments):
     return command(KUBE + list(arguments))
 
 
+# Fetch trial metadata from S3 and retain its download receipt.
 def remote_json(key, filename):
-    # Unique trial keys, with S3 version metadata retained at each critical step.
+    # Unique trial keys with S3 version metadata retained at each critical step.
     target = CONTROL / filename
     result = subprocess.run([
         "aws", "s3api", "get-object", "--bucket", BUCKET, "--key", key,
@@ -75,6 +80,7 @@ def remote_json(key, filename):
     return json.loads(target.read_text())
 
 
+# Require the correct trial backup, checksum and verification results.
 def validate_backup(metadata):
     expected_uri = f"s3://{BUCKET}/backups/{TRIAL_ID}/records-backup.sqlite3"
     if metadata.get("backup_uri") != expected_uri:
@@ -88,6 +94,7 @@ def validate_backup(metadata):
     return parse_time(metadata["snapshot_finished_at_utc"]) + timedelta(seconds=300)
 
 
+# Require recent observer activity for this trial and backup.
 def ready_reason(state, metadata, current):
     if not state or state.get("trial_id") != TRIAL_ID:
         return "no matching observer status"
@@ -111,14 +118,17 @@ def ready_reason(state, metadata, current):
     return None
 
 
+# Read the current Service identity and selector.
 def service():
     return json.loads(kubectl("-n", "thesis-dr", "get", "service", "dr-test-app", "-o", "json"))
 
 
+# Read ArgoCD configuration and reconciliation status.
 def application():
     return json.loads(kubectl("-n", "argocd", "get", "application", "dr-test-app", "-o", "json"))
 
 
+# Require the pinned revision and intended GitOps settings.
 def validate_application(app):
     spec = app["spec"]
     policy = spec.get("syncPolicy", {}).get("automated", {})
@@ -143,6 +153,7 @@ def validate_application(app):
         raise RuntimeError("An ArgoCD operation is already in progress")
 
 
+# Check clock synchronization and ready ArgoCD components.
 def gitops_preflight():
     if command(["timedatectl", "show", "--property=NTPSynchronized", "--value"]).strip() != "yes":
         raise RuntimeError("Server clock is not synchronized")
@@ -151,6 +162,7 @@ def gitops_preflight():
     validate_application(app)
     resources = json.loads(kubectl("-n", "argocd", "get", "deployments,statefulsets", "-o", "json"))
     save("argocd-resources-before.json", resources)
+    # Check the expected ArgoCD components before a GitOps fault.
     names = {"argocd-applicationset-controller", "argocd-dex-server",
              "argocd-notifications-controller", "argocd-redis",
              "argocd-repo-server", "argocd-server", "argocd-application-controller"}
@@ -165,6 +177,7 @@ def gitops_preflight():
             raise RuntimeError(f"ArgoCD component is not ready: {name}")
 
 
+# Require ArgoCD automation and its controllers to be stopped.
 def baseline_preflight():
     if command(["timedatectl", "show", "--property=NTPSynchronized", "--value"]).strip() != "yes":
         raise RuntimeError("Server clock is not synchronized")
@@ -176,6 +189,7 @@ def baseline_preflight():
     policy = app["spec"].get("syncPolicy", {}).get("automated", {})
     if policy.get("enabled") is not False or policy.get("selfHeal") is not False:
         raise RuntimeError("ArgoCD automation is not explicitly disabled")
+    # Require every baseline ArgoCD controller to have zero replicas.
     controllers = [item for item in resources["items"] if item["kind"] in ("Deployment", "StatefulSet")]
     if any(item["spec"].get("replicas", 1) != 0 for item in controllers):
         raise RuntimeError("An ArgoCD component has nonzero desired replicas")
@@ -185,6 +199,7 @@ def baseline_preflight():
     save("argocd-resources-before.json", resources)
 
 
+# Apply the saved Service configuration and verify its selector
 def restore(original_uid, trigger):
     current = service()
     if current["metadata"]["uid"] != original_uid:
@@ -202,11 +217,14 @@ def restore(original_uid, trigger):
     print(f"Service selector restored. Trigger: {trigger}. Observer verification is separate.", flush=True)
 
 
+# Wait for a valid observer failure signal before baseline repair
 def wait_and_repair(uid, timeout=120):
     """Use only a fresh failure signal for this trial and this backup."""
+    # Use this trial's actual fault request as the repair-signal cutoff.
     fault_at = parse_time(json.loads((CONTROL / "fault-requested.json").read_text())["at_utc"])
     metadata = json.loads((CONTROL / "backup-metadata.json").read_text())
     deadline = time.monotonic() + timeout
+    # Wait within a bounded window for the required state.
     while time.monotonic() < deadline:
         state = remote_json(STATE_KEY, "state-latest.json")
         if repair_signal_valid(state, metadata, fault_at, now()):
@@ -217,6 +235,7 @@ def wait_and_repair(uid, timeout=120):
     raise RuntimeError("No valid observer failure received within 120 seconds. Inspect Service; no fallback repair or fault retry performed.")
 
 
+# Reject stale signals or failures from another trial or backup.
 def repair_signal_valid(state, metadata, fault_at, current):
     try:
         if state["trial_id"] != TRIAL_ID or state["ready"]["backup_sha256"] != metadata["backup_sha256"]:
@@ -230,6 +249,7 @@ def repair_signal_valid(state, metadata, fault_at, current):
         return False
 
 
+# Require fresh verification of the common starting dataset.
 def check_seed_evidence():
     """Require the full seed verification copied into this new trial folder."""
     proof = json.loads((TRIAL / "seed-verification.json").read_text())
@@ -246,6 +266,7 @@ def check_seed_evidence():
         raise RuntimeError("Seed proof predates this trial preparation or has a future timestamp")
 
 
+# Watch ArgoCD repair the Service without issuing a repair command.
 def observe_reconciliation(uid, timeout=180):
     deadline = time.monotonic() + timeout
     selector_seen = False
@@ -262,6 +283,7 @@ def observe_reconciliation(uid, timeout=180):
                    "health": app.get("status", {}).get("health", {})}
             journal.write(json.dumps(row) + "\n")
             journal.flush()
+            # Confirm the selector and ArgoCD state separately from HTTP recovery.
             if selector == GOOD_SELECTOR:
                 if not selector_seen:
                     save("service-after-reconciliation.json", current)
@@ -289,12 +311,14 @@ def observe_reconciliation(uid, timeout=180):
     raise RuntimeError("Reconciliation was not verified within 180 seconds. Inspect the Service; no automatic cleanup or fault retry performed.")
 
 
+# Inject one guarded selector change and follow the chosen recovery method.
 def inject_and_observe():
     def interrupted(signum, frame):
         raise RuntimeError("Controller interrupted; inspect Service state. No automatic repair performed.")
     signal.signal(signal.SIGTERM, interrupted)
     metadata = json.loads((CONTROL / "backup-metadata.json").read_text())
     due = validate_backup(metadata)
+    # Use the checks and recovery behaviour for the selected approach.
     if APPROACH == "baseline":
         baseline_preflight()
     else:
@@ -307,11 +331,13 @@ def inject_and_observe():
     reason = ready_reason(state, metadata, now())
     if reason:
         raise RuntimeError("No fault injected: " + reason)
+    # Enforce the final deadline immediately before requesting the patch.
     requested_at = now()
     lateness = (requested_at - due).total_seconds()
     if not 0 <= lateness <= 5:
         raise RuntimeError(f"Outside permitted fault deadline: {lateness:.3f}s; no fault injected")
     uid = before["metadata"]["uid"]
+    # Test the Service UID and original selector before changing it.
     patch = [
         {"op": "test", "path": "/metadata/uid", "value": uid},
         {"op": "test", "path": "/spec/selector", "value": GOOD_SELECTOR},
@@ -319,6 +345,7 @@ def inject_and_observe():
     ]
     save("fault-requested.json", {"at_utc": requested_at.isoformat(),
          "scheduled_at_utc": due.isoformat(), "lateness_seconds": lateness, "patch": patch})
+    # Send the guarded fault patch once and retain its response
     changed = json.loads(kubectl("-n", "thesis-dr", "patch", "service", "dr-test-app",
                                 "--type=json", "-p", json.dumps(patch), "-o", "json"))
     save("service-after-fault.json", changed)
@@ -326,6 +353,7 @@ def inject_and_observe():
         raise RuntimeError("Fault selector was not confirmed; no fault retry performed")
     save("fault-confirmed.json", {"response_received_at_utc": now().isoformat(),
          "note": "API patch response confirmed the wrong selector; this is not proof of an HTTP outage."})
+    # Use the checks and recovery behaviour for the selected approach.
     if APPROACH == "baseline":
         print("Service selector changed once; waiting for observer failure via S3.", flush=True)
         wait_and_repair(uid)
@@ -334,9 +362,11 @@ def inject_and_observe():
         observe_reconciliation(uid)
 
 
+# Prepare the pinned manifest and wait for the backup and observer.
 def arm():
     check_seed_evidence()
     CONTROL.mkdir(exist_ok=False)
+    # Read the application manifest from the pinned Git revision.
     desired = command(["git", "-C", str(REPO), "show", REVISION + ":kubernetes/app.yaml"])
     (CONTROL / "desired.yaml").write_text(desired)
     rendered = kubectl("create", "--dry-run=client", "--validate=false", "-f", str(CONTROL / "desired.yaml"), "-o", "json")
@@ -350,6 +380,7 @@ def arm():
     print("Controller armed: waiting for the backup and a ready observer. No fault injected yet.", flush=True)
     deadline = time.monotonic() + 1800
     metadata = None
+    # Wait within a bounded window for the required state.
     while time.monotonic() < deadline:
         if metadata is None:
             metadata = remote_json(BACKUP_KEY, "backup-metadata.json")
@@ -359,6 +390,7 @@ def arm():
                 raise RuntimeError("Observer not armed before the fault deadline; no fault injected")
             state = remote_json(STATE_KEY, "state-when-armed.json")
             if ready_reason(state, metadata, now()) is None:
+                # Hand the fixed deadline to the existing scheduler.
                 arguments = [sys.executable, str(REPO / "experiments/run_scheduled_step.py"),
                              "--reference-json", str(CONTROL / "backup-metadata.json"),
                              "--time-field", "snapshot_finished_at_utc", "--delay", "300",
@@ -373,6 +405,7 @@ def arm():
     raise RuntimeError("No complete prerequisites received within 30 minutes; no fault injected")
 
 
+# Keep trial IDs safe for filenames, S3 keys and service names.
 def configure(trial_id, approach):
     global TRIAL_ID, APPROACH, TRIAL, CONTROL, BACKUP_KEY, STATE_KEY
     if not re.fullmatch(re.escape(approach) + r"-service-1m-[0-9]{2,3}(?:-attempt[0-9]{2})?", trial_id):
@@ -384,7 +417,9 @@ def configure(trial_id, approach):
     STATE_KEY = f"backups/observer/{TRIAL_ID}/control-state.json"
 
 
+# Select the trial and reserve a single controller execution.
 def main():
+    # Read command-line options for this operation.
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--trial-id", required=True)
     parser.add_argument("--approach", choices=("baseline", "gitops"), required=True)
@@ -396,6 +431,7 @@ def main():
         configure(args.trial_id, args.approach)
     except ValueError as exc:
         parser.error(str(exc))
+    # Default to preview so inspection cannot start a fault
     if not args.arm and not args.inject:
         print(f"PREVIEW: {TRIAL_ID}; approach={APPROACH}; seed={SEED_RECORDS}; fault=snapshot finish + 300s; maximum lateness=5s. No command run.")
         return 0

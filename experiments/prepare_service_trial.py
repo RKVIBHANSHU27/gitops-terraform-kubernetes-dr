@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import service_trial_control as control
 
+# Template: wait for the writer timestamp, then schedule the backup.
 WAIT_AND_BACKUP_SH = r'''#!/usr/bin/env bash
 set -euo pipefail
 
@@ -57,6 +58,7 @@ python3 experiments/run_scheduled_step.py \
     "$trial_dir/backup"
 '''
 
+# Template: fetch the verified backup and start the observer.
 WAIT_AND_MEASURE_SH = r'''#!/usr/bin/env bash
 set -euo pipefail
 
@@ -137,6 +139,7 @@ python3 -u experiments/measure_recovery.py \
     --max-seconds 900
 '''
 
+# Template: relay observer status through S3 and stop the completed writer.
 RELAY_STATUS_PY = r'''import csv
 import io
 import json
@@ -228,16 +231,19 @@ else:
     raise SystemExit("Relay deadline reached; writer stop requested.")
 '''
 
+# Build the command for a separate systemd unit.
 def unit_start(trial_id, role, command):
     return (f'sudo systemd-run --unit=thesis-{trial_id}-{role} '
             f'--uid=ubuntu --property=Type=exec {command}\n')
 
 
+# Build scripts for this trial and host role; do not execute them.
 def scripts(trial_id, role):
     control.configure(trial_id, trial_id.split("-", 1)[0])
     trial = control.TRIAL
     repo = control.REPO
     result = {}
+    # Prepare only the scripts needed on this host.
     if role == "server":
         result["wait-and-backup.sh"] = WAIT_AND_BACKUP_SH
         controller = (f'/usr/bin/python3 -u {repo}/experiments/service_trial_control.py '
@@ -258,6 +264,7 @@ def scripts(trial_id, role):
     return {name: text.replace("@@TRIAL@@", trial_id) for name, text in result.items()}
 
 
+# Template: start continuous writes and publish their start timestamp.
 WRITER_SH = r'''#!/usr/bin/env bash
 set -euo pipefail
 trial_dir=/home/ubuntu/recovery-evidence/@@TRIAL@@
@@ -304,7 +311,9 @@ cat "$trial_dir/writer-start.json"
 '''
 
 
+# Preview or create the files for one trial and host role.
 def main():
+    # Read command-line options for this operation.
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--trial-id", required=True)
     parser.add_argument("--approach", choices=("baseline", "gitops"), required=True)
@@ -316,6 +325,7 @@ def main():
     except ValueError as exc:
         parser.error(str(exc))
     prepared = scripts(args.trial_id, args.role)
+    # Record the shared seed, timing settings and generated filenames.
     plan = {
         "trial_id": args.trial_id, "approach": args.approach, "role": args.role,
         "seed_records": control.SEED_RECORDS, "seed_sha256": control.SEED_SHA256,
@@ -329,13 +339,16 @@ def main():
         "prepared_at_utc": datetime.now(timezone.utc).isoformat(),
         "note": "Preparation only. Seed reset/verification and live preflight must precede start scripts."
     }
+    # Show the planned files without creating or running them.
     if not args.prepare:
         print("PREVIEW only: no files created, no services started, no fault injected.")
         print(json.dumps(plan, indent=2))
         return 0
+    # Refuse an existing folder to protect earlier trial evidence.
     control.TRIAL.mkdir(parents=True, exist_ok=False)
     with (control.TRIAL / "trial.json").open("x") as file:
         json.dump(plan, file, indent=2)
+    # Create each generated script without overwriting an existing file.
     for name, text in prepared.items():
         with (control.TRIAL / name).open("x", encoding="utf-8", newline="\n") as file:
             file.write(text)

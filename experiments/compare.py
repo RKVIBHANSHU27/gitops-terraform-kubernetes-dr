@@ -11,6 +11,7 @@ import sqlite3
 from record_io import RecordIndex, SAMPLE_LIMIT, records_from_file, records_from_url
 
 
+# Require timezone information before comparing acknowledgement times.
 def timestamp(value):
     result = datetime.fromisoformat(value)
     if result.tzinfo is None or result.utcoffset() is None:
@@ -18,7 +19,9 @@ def timestamp(value):
     return result.astimezone(timezone.utc)
 
 
+# Compare logged writes against the recovered record index
 def compare(acknowledgements, recovered, failure):
+    # Validate required acknowledgement fields.
     required = {"client_ref", "id", "stored_at", "ack_at"}
     if any(not required.issubset(row) for row in acknowledgements):
         raise ValueError("Acknowledgement log is missing required fields.")
@@ -33,6 +36,7 @@ def compare(acknowledgements, recovered, failure):
     if len(refs) != len(set(refs)):
         raise ValueError("Acknowledgement log contains duplicate client_ref values.")
 
+    # Check timestamp order before applying the fault cutoff.
     times = [timestamp(row["ack_at"]) for row in acknowledgements]
     if any(later < earlier for earlier, later in zip(times, times[1:])):
         raise ValueError("Acknowledgement times go backwards. Check the client clock/log.")
@@ -42,10 +46,12 @@ def compare(acknowledgements, recovered, failure):
         timestamp(row["stored_at"])
 
     duplicates, duplicate_count = recovered.duplicates()
+    # Evaluate only writes acknowledged before the supplied fault cutoff.
     before = [(row, when) for row, when in zip(acknowledgements, times) if when <= failure]
     missing, changed, verified = [], [], []
     matched = []
 
+    # Match each acknowledged write by its unique reference.
     for row, when in before:
         ref = row["client_ref"]
         actual, occurrences = recovered.lookup(ref)
@@ -63,6 +69,7 @@ def compare(acknowledgements, recovered, failure):
                 changed.append(ref)
         matched.append(good)
 
+    # Find the surviving prefix so earlier gaps are not hidden.
     prefix_length = 0
     for good in matched:
         if not good:
@@ -73,9 +80,11 @@ def compare(acknowledgements, recovered, failure):
     latest = verified[-1] if verified else None
     prefix_end = before[prefix_length - 1] if prefix_length else None
 
+    # Calculate the acknowledgement gap only when a recovery point exists.
     def gap(record):
         return round((failure - record[1]).total_seconds(), 3) if record else None
 
+    # Classify the observed loss and integrity outcome.
     if not before:
         outcome = "no_pre_failure_acknowledgements"
     elif changed or duplicate_count:
@@ -89,6 +98,7 @@ def compare(acknowledgements, recovered, failure):
     else:
         outcome = "trailing_records_lost"
 
+    # Return counts, reference lists and recovery-point gaps.
     return {
         "checked_at_utc": datetime.now(timezone.utc).isoformat(),
         "failure_at_utc": failure.isoformat(),
@@ -122,7 +132,9 @@ def compare(acknowledgements, recovered, failure):
     }
 
 
+# Read comparison inputs and save a new result file.
 def main():
+    # Read command-line options for this operation
     parser = argparse.ArgumentParser()
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--url", help="Recovered application URL; default http://localhost:8080")
@@ -143,6 +155,7 @@ def main():
             acknowledgements = list(reader)
         source = (records_from_file(args.records) if args.records else
                   records_from_url(args.url or "http://localhost:8080", timeout=30))
+        # Index recovered records on disk for comparison.
         with RecordIndex() as recovered:
             with source as records:
                 recovered.load(records, require_value=False)

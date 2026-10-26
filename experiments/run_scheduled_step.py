@@ -11,6 +11,7 @@ import time
 from datetime import datetime, timedelta, timezone
 
 
+# Require a timezone aware deadline.
 def timestamp(value):
     result = datetime.fromisoformat(value.replace("Z", "+00:00"))
     if result.tzinfo is None:
@@ -22,7 +23,9 @@ def now():
     return datetime.now(timezone.utc)
 
 
+# Prepare one scheduled command; execution must be requested explicitly.
 def main():
+    # Read command-line options for this operation.
     parser = argparse.ArgumentParser(description=__doc__)
     when = parser.add_mutually_exclusive_group(required=True)
     when.add_argument("--at", help="Timezone-aware scheduled UTC timestamp")
@@ -41,6 +44,7 @@ def main():
         parser.error("delay and max-lateness must be finite and nonnegative")
     if bool(args.reference_json) != bool(args.time_field):
         parser.error("reference-json and time-field must be used together")
+    # Derive the deadline from a timestamp or prior evidence.
     reference = None
     if args.reference_json:
         reference = json.loads(args.reference_json.read_text(encoding="utf-8-sig"))
@@ -54,6 +58,7 @@ def main():
             "reference": reference, "time_field": args.time_field, "delay_seconds": args.delay,
             "note": "Command start is a request timestamp, not proof of fault onset or recovery."}
     print(json.dumps(plan, indent=2), flush=True)
+    # Preview the command without reserving files or executing it.
     if not args.execute:
         print("PREVIEW ONLY. No command run and no output directory created.")
         return 0
@@ -64,10 +69,12 @@ def main():
         json.dump(plan, file, indent=2)
     cancelled = False
 
+    # Record a cancellation request for the scheduling loop.
     def stop(signum, frame):
         nonlocal cancelled
         cancelled = True
 
+    # Handle interruption while waiting or running the command.
     signal.signal(signal.SIGINT, stop)
     signal.signal(signal.SIGTERM, stop)
     result = {"outcome": "waiting", "scheduled_at_utc": due.isoformat(),
@@ -81,6 +88,7 @@ def main():
                 result["outcome"] = "cancelled_before_start"
                 return 1
             current = now()
+            # Stop if a clock adjustment makes the schedule unreliable.
             drift = (current - origin_wall).total_seconds() - (time.monotonic() - origin_clock)
             if abs(drift) > 1:
                 result.update(outcome="clock_changed_before_start", clock_change_seconds=drift)
@@ -91,6 +99,7 @@ def main():
             time.sleep(min(0.2, remaining))
         lateness = (now() - due).total_seconds()
         result["lateness_seconds"] = lateness
+        # A missed deadline must not launch a late fault
         if lateness > args.max_lateness:
             result["outcome"] = "missed_deadline_not_run"
             return 1
@@ -116,6 +125,7 @@ def main():
                         child.wait()
                     break
                 time.sleep(0.2)
+            # Record completion separately from verified application recovery.
             result.update(exit_code=child.returncode, command_finished_at_utc=now().isoformat(),
                           outcome="interrupted_command_outcome_uncertain" if cancelled else
                           "command_succeeded" if child.returncode == 0 else "command_failed")
@@ -126,6 +136,7 @@ def main():
     except OSError as exc:
         result.update(outcome="command_launch_error", error=str(exc))
         return 1
+    # Keep the final scheduler outcome on every exit path
     finally:
         result["finished_at_utc"] = now().isoformat()
         with (args.output_dir / "result.json").open("x", encoding="utf-8") as file:

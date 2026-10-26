@@ -16,6 +16,7 @@ SAMPLE_LIMIT = 1000
 
 def sha256_file(path):
     digest = hashlib.sha256()
+    # Hash in chunks rather than loading the entire backup into memory.
     with Path(path).open("rb") as file:
         for block in iter(lambda: file.read(1024 * 1024), b""):
             digest.update(block)
@@ -31,6 +32,7 @@ class JSONReader:
         self.eof = False
         self.decoder = json.JSONDecoder(object_pairs_hook=self.unique_object)
 
+    # Reject duplicate JSON keys instead of silently replacing values
     @staticmethod
     def unique_object(pairs):
         result = {}
@@ -40,11 +42,13 @@ class JSONReader:
             result[key] = value
         return result
 
+    # Read another chunk into the parser buffer.
     def fill(self):
         part = self.file.read(8192)
         self.buffer += part
         self.eof = not part
 
+    # Skip whitespace and return the next available character
     def peek(self):
         while True:
             self.buffer = self.buffer.lstrip(" \t\r\n")
@@ -52,11 +56,13 @@ class JSONReader:
                 return self.buffer[:1]
             self.fill()
 
+    # Consume the expected JSON delimiter.
     def take(self, character):
         if self.peek() != character:
             raise ValueError(f"Incomplete or invalid records JSON: expected {character!r}")
         self.buffer = self.buffer[1:]
 
+    # Decode a complete value, reading more data when needed
     def value(self):
         self.peek()
         while True:
@@ -78,6 +84,7 @@ class JSONReader:
                     raise ValueError("Invalid, truncated, or oversized JSON item") from None
                 self.fill()
 
+    # Yield one record at a time from the JSON array.
     def array(self):
         self.take("[")
         if self.peek() != "]":
@@ -91,6 +98,7 @@ class JSONReader:
                 self.take(",")
         self.take("]")
 
+    # Accept a records array directly or inside a JSON object.
     def records(self):
         if self.peek() == "[":
             yield from self.array()
@@ -118,6 +126,7 @@ class JSONReader:
             raise ValueError("Unexpected content after records JSON")
 
 
+# Stream the application export without loading one large list.
 @contextmanager
 def records_from_url(url, timeout=30):
     with urlopen(url.rstrip("/") + "/records", timeout=timeout) as response:
@@ -125,6 +134,7 @@ def records_from_url(url, timeout=30):
             yield JSONReader(text).records()
 
 
+# Read saved exports through the same streaming parser.
 @contextmanager
 def records_from_file(path):
     with Path(path).open(encoding="utf-8-sig") as file:
@@ -154,6 +164,7 @@ def write_records(path, records, metadata=None):
 class RecordIndex:
     """Temporary SQLite index; memory use does not scale with the recovered dataset."""
 
+    # Create a temporary disk index with a limited SQLite cache.
     def __enter__(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="dr-records-")
         try:
@@ -170,10 +181,12 @@ class RecordIndex:
             self.temporary.cleanup()
             raise
 
+    # Close the index before removing its temporary files.
     def __exit__(self, *args):
         self.db.close()
         self.temporary.cleanup()
 
+    # Validate incoming records and index them by client reference.
     def load(self, records, require_value=True, evidence_path=None):
         def ingest():
             for row in records:
@@ -188,6 +201,7 @@ class RecordIndex:
                     raise ValueError("Recovered stored_at must be a string")
                 if "value" in row and not isinstance(row["value"], str):
                     raise ValueError("Recovered value must be a string")
+                # Count repeated references while retaining their record details.
                 self.db.execute("""INSERT INTO recovered VALUES (?, ?, ?, ?, 1)
                     ON CONFLICT(client_ref) DO UPDATE SET id=excluded.id,
                     value=excluded.value, stored_at=excluded.stored_at,
@@ -195,6 +209,7 @@ class RecordIndex:
                     (row["client_ref"], row["id"], row.get("value"), row["stored_at"]))
                 self.total += 1
                 yield row
+        # Commit the index and optionally retain the streamed export.
         with self.db:
             if evidence_path is not None:
                 write_records(evidence_path, ingest())
@@ -202,11 +217,13 @@ class RecordIndex:
                 for _ in ingest():
                     pass
 
+    # Return a matching record and its occurrence count.
     def lookup(self, ref):
         row = self.db.execute("SELECT id, client_ref, value, stored_at, occurrences "
                               "FROM recovered WHERE client_ref=?", (ref,)).fetchone()
         return (dict(zip(FIELDS, row[:4])), row[4]) if row else (None, 0)
 
+    # Count all matches but retain only a limited list of examples.
     def sample(self, query):
         cursor = self.db.execute(query)
         examples, count = [], 0
@@ -216,9 +233,11 @@ class RecordIndex:
                 examples.append(row[0])
         return examples, count
 
+    # Find references that appeared more than once.
     def duplicates(self):
         return self.sample("SELECT client_ref FROM recovered WHERE occurrences>1 ORDER BY client_ref")
 
+    # Read indexed records in ID order, retaining duplicate occurrences.
     def rows(self):
         for row in self.db.execute("SELECT id, client_ref, value, stored_at, occurrences FROM recovered ORDER BY id"):
             for _ in range(row[4]):

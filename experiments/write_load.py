@@ -20,16 +20,19 @@ def utc_now():
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
 
 
+# Flush buffered evidence and request a disk sync
 def flush(file):
     file.flush()
     os.fsync(file.fileno())
 
 
+# Append one event to the durable attempt journal.
 def save_event(file, event):
     file.write(json.dumps(event) + "\n")
     flush(file)
 
 
+# Read the current worker address when a URL file is supplied
 def application_url(args):
     url = (args.url_file.read_text(encoding="utf-8-sig").strip()
            if args.url_file else args.url or "http://localhost:8080").rstrip("/")
@@ -40,6 +43,7 @@ def application_url(args):
     return url
 
 
+# Accept only a successful creation response matching the submitted write
 def validate_response(status, result, ref, value):
     if status != 201 or not isinstance(result, dict):
         raise ValueError("Expected HTTP 201 and a record")
@@ -52,7 +56,9 @@ def validate_response(status, result, ref, value):
         raise ValueError("Response does not match the submitted record")
 
 
+# Run the workload and keep successful and uncertain outcomes separate
 def main():
+    # Read commandline options for this operation.
     parser = argparse.ArgumentParser()
     address = parser.add_mutually_exclusive_group()
     address.add_argument("--url", help="Fixed application URL; default http://localhost:8080")
@@ -65,6 +71,7 @@ def main():
     length.add_argument("--duration", type=float, help="Run for this many seconds, checked between attempts")
     parser.add_argument("--stop-file", type=Path, help="Stop between attempts when this file appears")
     parser.add_argument("--timeout", type=float, default=5.0)
+    # Validate workload limits before starting requests.
     args = parser.parse_args()
     if args.duration is None and args.count is None:
         args.count = 60
@@ -75,6 +82,7 @@ def main():
         parser.error("interval must be finite and nonnegative; count must be positive")
     if not math.isfinite(args.timeout) or args.timeout <= 0:
         parser.error("timeout must be finite and positive")
+    # Reserve separate files for acknowledgements, attempts and start time.
     log_path = Path(args.log)
     attempts_path = Path(str(log_path) + ".attempts.jsonl")
     start_path = Path(str(log_path) + ".start.json")
@@ -87,6 +95,7 @@ def main():
     initial_url = application_url(args)
     stopping = False
 
+    # Request shutdown after the current attempt finishes.
     def stop(signum, frame):
         nonlocal stopping
         stopping = True  # Finish the in-flight attempt so its outcome can be journalled.
@@ -95,6 +104,7 @@ def main():
     signal.signal(signal.SIGTERM, stop)
     acknowledged = 0
     unacknowledged = 0
+    # Create the evidence files and record the workload start.
     with log_path.open("x", newline="", encoding="utf-8") as file, \
             attempts_path.open("x", encoding="utf-8") as attempts:
         writer = csv.DictWriter(file, fieldnames=["client_ref", "id", "stored_at", "ack_at", "value"])
@@ -112,6 +122,7 @@ def main():
             start_file.write("\n")
             flush(start_file)
         index = 0
+        # Attempt writes until the count, duration or stop condition is reached.
         while args.count is None or index < args.count:
             if stopping or (args.stop_file and args.stop_file.exists()):
                 break
@@ -128,6 +139,7 @@ def main():
             error = None
             url = None
             try:
+                # Use the latest discovered endpoint for each write attempt.
                 url = application_url(args)
                 request = Request(url + "/records",
                                   data=json.dumps({"client_ref": ref, "value": value}).encode(),
@@ -156,6 +168,7 @@ def main():
                 acknowledged += 1
                 print(f"ack {result['id']} {ref} {ack_at}", flush=True)
             else:
+                # Keep uncertain writes separate from successful acknowledgements.
                 unacknowledged += 1
                 save_event(attempts, {"event": "unacknowledged", "client_ref": ref,
                                       "at": utc_now(), "error_type": error,
@@ -163,6 +176,7 @@ def main():
                 print(f"unacknowledged {ref}: {error}; commit outcome is unconfirmed", flush=True)
 
             index += 1
+            # Pause after each attempt while still checking stop requests.
             pause_end = time.monotonic() + args.interval
             if args.duration is not None:
                 pause_end = min(pause_end, started + args.duration)
@@ -171,6 +185,7 @@ def main():
                     break
                 time.sleep(min(0.2, max(0, pause_end - time.monotonic())))
 
+        # Save final totals and the reason for stopping.
         save_event(attempts, {"event": "run_end", "at": utc_now(),
                               "acknowledged": acknowledged, "unacknowledged": unacknowledged,
                               "stop_requested": stopping or bool(args.stop_file and args.stop_file.exists())})

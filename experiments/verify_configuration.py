@@ -21,6 +21,7 @@ REQUIRED = {
 }
 
 
+# Read Kubernetes Lists or consecutive JSON documents.
 def objects(text):
     decoder = json.JSONDecoder()
     text = text.lstrip()
@@ -37,6 +38,7 @@ def objects(text):
     return result
 
 
+# Identify resources by kind, namespace and name.
 def index(items):
     result = {}
     for item in items:
@@ -48,6 +50,7 @@ def index(items):
     return result
 
 
+# Convert Kubernetes resource quantities to comparable numbers.
 def quantity(value):
     match = re.fullmatch(r"([+-]?(?:\d+(?:\.\d*)?|\.\d+))([eE][+-]?\d+|[numkKMGTEP]|[KMGTPE]i)?", str(value))
     if not match:
@@ -62,7 +65,9 @@ def quantity(value):
     return Decimal(number) * factor
 
 
+# Compare declared fields while allowing generated API defaults.
 def compare(expected, actual, path, checks, differences):
+    # Compare required fields and detect missing keys.
     if isinstance(expected, dict):
         if not isinstance(actual, dict):
             differences.append({"field": path, "expected": expected, "actual": actual})
@@ -83,6 +88,7 @@ def compare(expected, actual, path, checks, differences):
                 differences.append({"field": child, "expected": value, "actual_missing": True})
             else:
                 compare(value, actual[key], child, checks, differences)
+    # Compare list contents while handling named entries separately.
     elif isinstance(expected, list):
         if not isinstance(actual, list):
             differences.append({"field": path, "expected": expected, "actual": actual})
@@ -90,6 +96,7 @@ def compare(expected, actual, path, checks, differences):
         if len(expected) != len(actual):
             differences.append({"field": path + "/length", "expected": len(expected), "actual": len(actual)})
         named = all(isinstance(item, dict) and "name" in item for item in expected + actual)
+        # Match named entries by name rather than their list position.
         if named:
             wanted = {item["name"]: item for item in expected}
             found = {item["name"]: item for item in actual}
@@ -107,6 +114,7 @@ def compare(expected, actual, path, checks, differences):
         checks.append(path)
         equal = type(expected) is type(actual) and expected == actual
         if "/resources/" in path and path.endswith(("/cpu", "/memory", "/storage")):
+            # Compare equivalent CPU, memory and storage units numerically.
             left, right = quantity(expected), quantity(actual)
             if left is not None and right is not None:
                 equal = left == right
@@ -114,11 +122,13 @@ def compare(expected, actual, path, checks, differences):
             differences.append({"field": path, "expected": expected, "actual": actual})
 
 
+# Check the expected Deployment, Service and PVC.
 def evaluate(expected_items, actual_items):
     expected, actual = index(expected_items), index(actual_items)
     if set(expected) != REQUIRED:
         raise ValueError("Expected manifest must contain exactly the thesis application Deployment, Service and PVC")
     checks, differences = [], []
+    # Check resource identity before comparing its declared settings.
     for key, wanted in expected.items():
         label = "/".join(key)
         if not wanted.get("spec"):
@@ -135,7 +145,9 @@ def evaluate(expected_items, actual_items):
     return checks, differences
 
 
+# Compare saved snapshots and record their hashes with the result.
 def main():
+    # Read command-line options for this operation.
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--expected", required=True, type=Path)
     parser.add_argument("--actual", required=True, type=Path)
@@ -156,6 +168,7 @@ def main():
                        "Snapshots are not an atomic view of all three resources; unrelated cluster resources are not audited."],
     }
     try:
+        # Hash the exact input snapshots for traceability.
         wanted, found = args.expected.read_bytes(), args.actual.read_bytes()
         result["expected_json_sha256"] = hashlib.sha256(wanted).hexdigest()
         result["actual_json_sha256"] = hashlib.sha256(found).hexdigest()
@@ -167,6 +180,7 @@ def main():
         result.update(outcome="error", error=str(exc))
         exit_code = 2
     args.output.parent.mkdir(parents=True, exist_ok=True)
+    # Save the comparison result without replacing earlier evidenc
     with args.output.open("x", encoding="utf-8") as output:
         json.dump(result, output, indent=2)
         output.write("\n")

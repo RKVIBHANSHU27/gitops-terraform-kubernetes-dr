@@ -22,6 +22,7 @@ PROM_QUERIES = {
 }
 
 
+# Convert the requested window to UTC
 def timestamp(value):
     result = datetime.fromisoformat(value.replace("Z", "+00:00"))
     if result.tzinfo is None:
@@ -29,15 +30,18 @@ def timestamp(value):
     return result.astimezone(timezone.utc)
 
 
+# Create evidence files without replacing earlier results
 def save(path, value):
     with path.open("x", encoding="utf-8") as file:
         json.dump(value, file, indent=2)
         file.write("\n")
 
 
+# Build EC2 metric queries for each supplied instance.
 def cloudwatch_queries(instances):
     queries = []
     seen = set()
+    # Associate each metric with an explicit EC2 instance.
     for specification in instances:
         label, instance = specification.split("=", 1)
         if not re.fullmatch(r"[A-Za-z0-9_-]+", label) or not re.fullmatch(r"i-[0-9a-f]+", instance):
@@ -59,6 +63,7 @@ def cloudwatch_queries(instances):
     return queries
 
 
+# Download each Prometheus series for the trial window
 def export_prometheus(args):
     issues = []
     save(args.output_dir / "queries.json", PROM_QUERIES)
@@ -67,6 +72,7 @@ def export_prometheus(args):
                             "end": args.end.isoformat(), "step": args.step, "timeout": "30s"})
         with urlopen(args.url.rstrip("/") + "/api/v1/query_range?" + params, timeout=40) as response:
             data = json.load(response)
+        # Keep the raw response, including empty results and warnings.
         save(args.output_dir / f"{name}.json", data)
         if data.get("status") != "success":
             issues.append(f"{name}: API error")
@@ -79,6 +85,7 @@ def export_prometheus(args):
     return issues
 
 
+# Request CloudWatch samples and retain AWS errors
 def export_cloudwatch(args):
     queries = cloudwatch_queries(args.instance)
     query_path = args.output_dir / "queries.json"
@@ -91,7 +98,7 @@ def export_cloudwatch(args):
                "--cli-read-timeout", "60"]
     if args.profile:
         command += ["--profile", args.profile]
-    # CLI pagination remains enabled. Retain all instance IDs, including replaced nodes.
+    # CLI pagination remains enabled. Retain all instance IDs including replaced nodes.
     completed = subprocess.run(command, capture_output=True, text=True, timeout=180)
     (args.output_dir / "aws-stderr.txt").write_text(completed.stderr, encoding="utf-8")
     if completed.returncode:
@@ -100,6 +107,7 @@ def export_cloudwatch(args):
     save(args.output_dir / "metrics.json", data)
     issues = []
     returned = data.get("MetricDataResults", [])
+    # Report missing metrics instead of treating them as zero.
     for query in queries:
         rows = [row for row in returned if row.get("Id") == query["Id"]]
         if not rows or not any(row.get("Values") for row in rows):
@@ -116,7 +124,9 @@ def export_cloudwatch(args):
     return issues
 
 
+# Validate the export window and select the monitoring source.
 def main():
+    # Read command-line options for this operation.
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", choices=["prometheus", "cloudwatch"])
     parser.add_argument("--start", required=True, type=timestamp)
@@ -127,6 +137,7 @@ def main():
     parser.add_argument("--instance", action="append", help="CloudWatch role=i-ID; repeat for old and new nodes")
     parser.add_argument("--region", default="eu-west-1")
     parser.add_argument("--profile", help="AWS CLI profile; use thesis-dr on Windows")
+    # Validate the requested time window and source options.
     args = parser.parse_args()
     if not 0 < (args.end - args.start).total_seconds() <= 86400:
         parser.error("Export window must be positive and at most 24 hours")
@@ -140,6 +151,7 @@ def main():
         url = urlsplit(args.url)
         if url.scheme not in ("http", "https") or not url.hostname or url.username or url.password:
             parser.error("Use a Prometheus HTTP URL without embedded credentials")
+    # Reserve a new evidence directory for this export
     args.output_dir.mkdir(parents=True, exist_ok=False)
     metadata = {"source": args.source, "start_utc": args.start.isoformat(),
                 "end_utc": args.end.isoformat(), "step_seconds": args.step if args.source == "prometheus" else 300,
@@ -150,10 +162,12 @@ def main():
                           "Missing series or samples are not zero. Inspect coverage across the fault and both old/new nodes.",
                           "CloudWatch end is exclusive; publication delay and five-minute buckets limit timing precision."]}
     try:
+        # Keep export issues alongside the raw measurements.
         metadata["issues"] = export_prometheus(args) if args.source == "prometheus" else export_cloudwatch(args)
         metadata["outcome"] = "exported_with_issues" if metadata["issues"] else "exported"
     except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as exc:
         metadata["issues"].append(str(exc))
+    # Save metadata even when the export fails.
     finally:
         metadata["exported_at_utc"] = datetime.now(timezone.utc).isoformat()
         save(args.output_dir / "metadata.json", metadata)

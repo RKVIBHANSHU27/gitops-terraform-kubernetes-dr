@@ -17,6 +17,7 @@ DB_PATH = os.environ.get("DB_PATH", "data/records.sqlite3")
 
 @contextmanager
 def connect():
+    # Close each connection after its transaction.
     db = sqlite3.connect(DB_PATH, timeout=10)
     try:
         db.row_factory = sqlite3.Row
@@ -27,6 +28,7 @@ def connect():
         db.close()
 
 
+# Create the database table if it does not exist.
 def initialize():
     os.makedirs(os.path.dirname(DB_PATH) or ".", exist_ok=True)
     with connect() as db:
@@ -43,6 +45,7 @@ def initialize():
 # A plain HTML page: Python builds the table from the saved records.
 
 def make_page(records, total):
+    # Build escaped table rows for the browser page.
     rows = ""
     for record in records:
         rows += (
@@ -90,6 +93,7 @@ def make_page(records, total):
 # HTTP requests: the page and experiment scripts use the same database.
 
 class Handler(BaseHTTPRequestHandler):
+    # Send a JSON or HTML response with its HTTP headers.
     def respond(self, status, data, content_type="application/json"):
         text = json.dumps(data) if content_type == "application/json" else data
         body = text.encode("utf-8")
@@ -100,6 +104,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    # Export records in small batches to limit memory use.
     def stream_records(self):
         # This application only appends records. Fix the ID boundary so writes
         # arriving during an export are left for the next export.
@@ -109,6 +114,7 @@ class Handler(BaseHTTPRequestHandler):
         except sqlite3.Error:
             return self.respond(503, {"error": "database unavailable"})
 
+        # Start the streamed export response.
         self.send_response(200)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
@@ -119,6 +125,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             self.wfile.write(b'{"records":[\n')
             last_id, sent = 0, 0
+            # Read only records within the fixed export boundary.
             while upper_id is not None and last_id < upper_id:
                 with connect() as db:
                     rows = db.execute(
@@ -139,25 +146,30 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(b'\n]}\n')
         except (OSError, sqlite3.Error, ValueError):
             # Never append an error response to a partial JSON document.
-            # The verification reader rejects a truncated export.
+            # The verification reader rejects a truncated export
             self.log_error("Record export interrupted before completion")
 
+    # Route read requests to the page, records or health endpoints.
     def do_GET(self):
         path = urlsplit(self.path).path
         if path == "/records":
             return self.stream_records()
         try:
             with connect() as db:
+                # Show the latest 100 records on the browser page.
                 if path in ("/", "/index.html"):
                     total = db.execute("SELECT COUNT(*) FROM records").fetchone()[0]
                     rows = db.execute("SELECT * FROM records ORDER BY id DESC LIMIT 100").fetchall()
                     return self.respond(200, make_page([dict(row) for row in rows], total), "text/html")
+                # Return the newest saved record
                 if path == "/latest":
                     row = db.execute("SELECT * FROM records ORDER BY id DESC LIMIT 1").fetchone()
                     return self.respond(200, {"record": dict(row) if row else None})
+                # Return the record count and highest ID.
                 if path == "/status":
                     row = db.execute("SELECT COUNT(*) AS count, MAX(id) AS latest_id FROM records").fetchone()
                     return self.respond(200, dict(row))
+                # Check that the application can query SQLite.
                 if path == "/healthz":
                     db.execute("SELECT 1")
                     return self.respond(200, {"status": "ok"})
@@ -165,15 +177,18 @@ class Handler(BaseHTTPRequestHandler):
             return self.respond(503, {"error": "database unavailable"})
         self.respond(404, {"error": "not found"})
 
+    # Validate each write before saving it to SQLite.
     def do_POST(self):
         if urlsplit(self.path).path != "/records":
             return self.respond(404, {"error": "not found"})
         is_form = self.headers.get_content_type() == "application/x-www-form-urlencoded"
         try:
+            # Reject empty or oversized request bodies.
             length = int(self.headers.get("Content-Length", "0"))
             if not 0 < length <= 16384:
                 return self.respond(413, {"error": "request too large or empty"})
             body = self.rfile.read(length).decode("utf-8")
+            # Accept either browser form data or JSON.
             if is_form:
                 form = parse_qs(body)
                 item = {key: values[0] for key, values in form.items()}
@@ -187,6 +202,7 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError, KeyError, TypeError):
             return self.respond(400, {"error": "provide a valid client_ref and value"})
 
+        # Timestamp and save the validated record
         stored_at = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
         try:
             with connect() as db:
@@ -195,10 +211,12 @@ class Handler(BaseHTTPRequestHandler):
                     (ref, value, stored_at),
                 )
                 record_id = result.lastrowid
+        # A repeated client reference must not create another row.
         except sqlite3.IntegrityError:
             return self.respond(409, {"error": "client_ref already exists"})
         except sqlite3.Error:
             return self.respond(503, {"error": "database unavailable"})
+        # Redirect browser writes; return record details to API clients.
         if is_form:
             self.send_response(303)
             self.send_header("Location", "/")
