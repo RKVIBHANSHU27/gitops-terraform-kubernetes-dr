@@ -1,0 +1,4 @@
+
+aws: [ERROR]: Error when retrieving credentials from custom-process: 
+
+aws: [ERROR]: Your session has expired. Please reauthenticate using 'aws login'.

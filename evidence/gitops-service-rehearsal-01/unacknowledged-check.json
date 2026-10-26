@@ -1,0 +1,9 @@
+{
+  "checked_at_utc": "2026-10-26T12:08:09.054840+00:00",
+  "unacknowledged_references": 1,
+  "present_in_recovery_export": [],
+  "absent_from_recovery_export": [
+    "15749c10-362e-424b-9686-b57006e923dc"
+  ],
+  "note": "Absence from this export does not establish whether an attempt ever committed."
+}

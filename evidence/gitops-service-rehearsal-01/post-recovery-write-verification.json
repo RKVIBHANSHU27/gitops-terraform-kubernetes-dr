@@ -1,0 +1,10 @@
+{
+  "post_recovery_write_read_verified": true,
+  "checked_at_utc": "2026-10-26T00:12:15.117395+00:00",
+  "record": {
+    "id": 1000960,
+    "client_ref": "4368088d-be7c-4643-acf6-1e2c9bf460e7",
+    "value": "write-1",
+    "stored_at": "2026-10-26T00:12:14.975+00:00"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "trial_id": "gitops-service-rehearsal-01",
+  "published_at_utc": "2026-10-26T00:03:09.106817+00:00",
+  "observer_active": true,
+  "writer_active": true,
+  "ready": {
+    "ready_at_utc": "2026-10-25T23:58:47.047+00:00",
+    "pid": 18685,
+    "url": "http://172.31.37.253:30080",
+    "backup_sha256": "0373fd4a7524da92b0b603133dbbdbd940efebec8359334c3546b34cdb1a0f44",
+    "backup_records": 1000629,
+    "note": "Startup verification passed; check live service and recent probes before a fault."
+  },
+  "last_probe": {
+    "event": "healthy",
+    "at_utc": "2026-10-26T00:03:08.166+00:00",
+    "observer_elapsed_seconds": 261.122693,
+    "url": "http://172.31.37.253:30080",
+    "started_at_utc": "2026-10-26T00:03:08.163+00:00",
+    "finished_at_utc": "2026-10-26T00:03:08.166+00:00",
+    "duration_seconds": 0.003274
+  },
+  "first_failure": null,
+  "latest_ack_at": "2026-10-26T00:03:08.898+00:00",
+  "timing": null
+}
