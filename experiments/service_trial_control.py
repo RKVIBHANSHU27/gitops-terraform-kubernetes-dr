@@ -1,7 +1,6 @@
 """Guarded Service-selector trial for baseline or GitOps. Preview by default.
-
 Run as ubuntu on the k3s server. Reuses the tested 60/300-second workflow.
-Baseline repair follows the observer failure signal through S3; GitOps only
+Baseline repair follows the observer failure signal through S3 GitOps only
 observes ArgoCD. Failed/uncertain faults are never retried automatically.
 Dataset reset and application/configuration preflight must finish before arming.
 """

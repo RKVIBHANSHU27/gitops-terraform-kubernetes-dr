@@ -1,6 +1,6 @@
 """Prepare new per-trial Service workflow files; never start units or inject faults.
 
-Preview is the default. Run --prepare independently on server and observer.
+Preview is the default. Run prepare independently on server and observer.
 The generated scripts require a verified seed and preflight before starting.
 """
 import argparse
