@@ -44,7 +44,7 @@ class ControllerTest(unittest.TestCase):
 
     # Check that preview mode makes no external calls.
     def test_preview_never_calls_external_commands(self):
-        with patch.object(c, 'configure'), patch('sys.argv',['control','--trial-id','gitops-service-1m-01','--approach','gitops']), patch.object(c,'command',side_effect=AssertionError), patch.object(c.subprocess,'run',side_effect=AssertionError):
+        with patch.object(c, 'configure'), patch('sys.argv',['control','--trial-id','gitops-service-selector-fault-1m-01','--approach','gitops']), patch.object(c,'command',side_effect=AssertionError), patch.object(c.subprocess,'run',side_effect=AssertionError):
             self.assertEqual(c.main(),0)
 
     # Reject an unexpected revision or unsuitable ArgoCD state.
@@ -61,7 +61,7 @@ class ControllerTest(unittest.TestCase):
     # Reject stale readiness or status belonging to another trial.
     def test_stale_or_wrong_observer_state_rejected(self):
         self.assertIsNone(c.ready_reason(self.state,self.metadata,self.at))
-        for field,value in [('trial_id','baseline-service-1m-01'),('writer_active',False),('published_at_utc',(self.at-timedelta(seconds=60)).isoformat()),('first_failure',{'event':'unhealthy'})]:
+        for field,value in [('trial_id','baseline-service-selector-fault-1m-01'),('writer_active',False),('published_at_utc',(self.at-timedelta(seconds=60)).isoformat()),('first_failure',{'event':'unhealthy'})]:
             state={**self.state,field:value}
             self.assertIsNotNone(c.ready_reason(state,self.metadata,self.at))
 
@@ -158,7 +158,7 @@ class ControllerTest(unittest.TestCase):
     # Repeating a trial command must not inject another fault.
     def test_duplicate_execution_cannot_inject_again(self):
         with patch.object(c,'TRIAL',c.CONTROL), patch.object(c,'configure'), \
-             patch('sys.argv',['control','--trial-id','gitops-service-1m-01','--approach','gitops','--inject']), \
+             patch('sys.argv',['control','--trial-id','gitops-service-selector-fault-1m-01','--approach','gitops','--inject']), \
              patch.object(c,'inject_and_observe') as inject:
             self.assertEqual(c.main(),0)
             self.assertEqual(c.main(),1)
@@ -196,7 +196,7 @@ class PreparationTest(unittest.TestCase):
     def test_preview_has_no_files_or_external_calls(self):
         import sys
         with tempfile.TemporaryDirectory() as d, patch.object(Path,'home',return_value=Path(d)), \
-             patch.object(sys,'argv',['prepare','--trial-id','baseline-service-1m-01','--approach','baseline','--role','server']), \
+             patch.object(sys,'argv',['prepare','--trial-id','baseline-service-selector-fault-1m-01','--approach','baseline','--role','server']), \
              patch.object(c.subprocess,'run',side_effect=AssertionError):
             self.assertEqual(self.prep.main(),0)
             self.assertEqual(list(Path(d).iterdir()),[])
@@ -206,9 +206,9 @@ class PreparationTest(unittest.TestCase):
         import sys, subprocess, shutil, ast
         for role in ('server','observer'):
             with tempfile.TemporaryDirectory() as d, patch.object(Path,'home',return_value=Path(d)), \
-                 patch.object(sys,'argv',['prepare','--trial-id','baseline-service-1m-01','--approach','baseline','--role',role,'--prepare']):
+                 patch.object(sys,'argv',['prepare','--trial-id','baseline-service-selector-fault-1m-01','--approach','baseline','--role',role,'--prepare']):
                 self.assertEqual(self.prep.main(),0)
-                trial=Path(d)/'recovery-evidence/baseline-service-1m-01'
+                trial=Path(d)/'recovery-evidence/baseline-service-selector-fault-1m-01'
                 for path in trial.iterdir():
                     text=path.read_text()
                     self.assertNotIn('@@TRIAL@@',text)
@@ -222,9 +222,25 @@ class PreparationTest(unittest.TestCase):
 
     # Reject unsafe trial paths or mismatched approach names.
     def test_trial_identity_rejects_path_traversal_and_wrong_approach(self):
-        for trial in ('../baseline-service-1m-01','gitops-service-1m-01','baseline-service-1m-01;echo bad'):
+        for trial in ('../baseline-service-selector-fault-1m-01','gitops-service-selector-fault-1m-01','baseline-service-selector-fault-1m-01;echo bad'):
             with self.assertRaises(ValueError):self.prep.control.configure(trial,'baseline')
-        self.prep.control.configure('baseline-service-1m-01-attempt02','baseline')
+        self.prep.control.configure('baseline-service-selector-fault-1m-01-attempt02','baseline')
+
+
+    # Keep older trial names readable without renaming existing evidence.
+    def test_previous_trial_names_remain_accepted(self):
+        for approach in ('baseline', 'gitops'):
+            self.prep.control.configure(f'{approach}-service-1m-01', approach)
+            self.assertEqual(self.prep.control.TRIAL_ID, f'{approach}-service-1m-01')
+
+    # Carry the scenario name into paths and S3 keys for either approach.
+    def test_descriptive_name_sets_all_trial_paths(self):
+        for approach in ('baseline', 'gitops'):
+            trial = f'{approach}-service-selector-fault-1m-01'
+            self.prep.control.configure(trial, approach)
+            self.assertEqual(self.prep.control.TRIAL.name, trial)
+            self.assertEqual(self.prep.control.BACKUP_KEY, f'backups/{trial}/backup-metadata.json')
+            self.assertEqual(self.prep.control.STATE_KEY, f'backups/observer/{trial}/control-state.json')
 
 
 if __name__ == '__main__': unittest.main()

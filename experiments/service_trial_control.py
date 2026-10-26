@@ -17,7 +17,7 @@ from pathlib import Path
 
 REPO = Path("/home/ubuntu/gitops-terraform-kubernetes-dr")
 APPROACH = "gitops"
-TRIAL_ID = "gitops-service-1m-01"
+TRIAL_ID = "gitops-service-selector-fault-1m-01"
 SEED_RECORDS = 1_000_000
 SEED_SHA256 = "cd395385b7a27a14c48fdffbf42669e7426973f0ab0bb2ad69e6c0eb8de0b617"
 TRIAL = Path("/home/ubuntu/recovery-evidence") / TRIAL_ID
@@ -408,8 +408,8 @@ def arm():
 # Keep trial IDs safe for filenames, S3 keys and service names.
 def configure(trial_id, approach):
     global TRIAL_ID, APPROACH, TRIAL, CONTROL, BACKUP_KEY, STATE_KEY
-    if not re.fullmatch(re.escape(approach) + r"-service-1m-[0-9]{2,3}(?:-attempt[0-9]{2})?", trial_id):
-        raise ValueError("Use an ID such as baseline-service-1m-01 or gitops-service-1m-01; use -attempt02 for a separately retained retry.")
+    if not re.fullmatch(re.escape(approach) + r"-service-(?:selector-fault-)?1m-[0-9]{2,3}(?:-attempt[0-9]{2})?", trial_id):
+        raise ValueError("Use an ID such as baseline-service-selector-fault-1m-01 or gitops-service-selector-fault-1m-01; use -attempt02 for a separately retained retry.")
     TRIAL_ID, APPROACH = trial_id, approach
     TRIAL = Path.home() / "recovery-evidence" / TRIAL_ID
     CONTROL = TRIAL / "fault-control"
