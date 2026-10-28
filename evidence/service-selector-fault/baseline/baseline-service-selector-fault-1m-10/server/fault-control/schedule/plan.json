@@ -1,0 +1,35 @@
+{
+  "scheduled_at_utc": "2026-10-28T23:42:58.794548+00:00",
+  "command": [
+    "/usr/bin/python3",
+    "/home/ubuntu/gitops-terraform-kubernetes-dr/experiments/service_trial_control.py",
+    "--trial-id",
+    "baseline-service-selector-fault-1m-10",
+    "--approach",
+    "baseline",
+    "--inject"
+  ],
+  "working_directory": "/",
+  "max_lateness_seconds": 5.0,
+  "reference_file": "/home/ubuntu/recovery-evidence/baseline-service-selector-fault-1m-10/fault-control/backup-metadata.json",
+  "reference": {
+    "snapshot_started_at_utc": "2026-10-28T23:37:58.472378+00:00",
+    "snapshot_finished_at_utc": "2026-10-28T23:37:58.794548+00:00",
+    "snapshot_clock": "application pod UTC wall clock",
+    "backup_records": 1000060,
+    "latest_id": 1000060,
+    "latest_record_stored_at": "2026-10-28T23:37:57.894+00:00",
+    "backup_sha256": "5d731e9d5b4de26f79eb2a76715f688b12a7638368daa9f1f8b7ee9ada67e683",
+    "backup_bytes": 89014272,
+    "sqlite_integrity_verified": true,
+    "measurement_note": "Snapshot start/end bound the backup operation; neither is an exact database commit timestamp or measured RPO.",
+    "backup_uri": "s3://thesis-dr-backups-853377042744-eu-west-1/backups/baseline-service-selector-fault-1m-10/records-backup.sqlite3",
+    "s3_version_id": "Hnf1NRlRUTyXnVNfZuweIVh1rr_gTDUD",
+    "source_pod": "dr-test-app-6994464d9d-6fmxx",
+    "s3_download_verified": true,
+    "download_verified_at_utc": "2026-10-28T23:38:05.057330+00:00"
+  },
+  "time_field": "snapshot_finished_at_utc",
+  "delay_seconds": 300.0,
+  "note": "Command start is a request timestamp, not proof of fault onset or recovery."
+}
