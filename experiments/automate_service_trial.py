@@ -15,27 +15,27 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import urlopen
 
-# Shared, pinned paths and values used by the existing Service trial scripts.
+# Shared pinned paths and values used by the existing Service trial scripts
 REPO = Path('/home/ubuntu/gitops-terraform-kubernetes-dr')
 BUCKET = 'thesis-dr-backups-853377042744-eu-west-1'
 REGION = 'eu-west-1'
 SEED_HASH = 'cd395385b7a27a14c48fdffbf42669e7426973f0ab0bb2ad69e6c0eb8de0b617'
 
 
-# Run a local trial command and stop immediately if that command fails.
+# Run a local trial command and stop immediately if that command fails
 def run(*args, capture=False):
     result = subprocess.run(args, cwd=REPO, check=True, text=True,
                             stdout=subprocess.PIPE if capture else None)
     return result.stdout.strip() if capture else None
 
 
-# Check an existing transient unit without changing its state.
+# Check an existing transient unit without changing its state
 def unit_active(trial, role):
     return subprocess.run(['systemctl', 'is-active', '--quiet',
                            f'thesis-{trial}-{role}.service'], check=False).returncode == 0
 
 
-# Keep coordination markers separate from backup and measurement evidence.
+# Keep coordination markers separate from backup and measurement evidences
 def s3_key(trial, name):
     return f'backups/observer/{trial}/automation/{name}.json'
 
@@ -53,7 +53,7 @@ def require_unused_key(key):
 
 # Publish a one-time local marker and require S3 to reject an overwrite.
 def publish(trial, name):
-    # Exclusive file creation also prevents a duplicate local invocation.
+    # Exclusive file creation also prevents a duplicate local invocation
     body = Path.home() / 'recovery-evidence' / trial / f'automation-{name}.json'
     with body.open('x') as file:
         json.dump({'trial_id': trial, 'phase': name,
@@ -63,7 +63,7 @@ def publish(trial, name):
         '--if-none-match', '*', '--region', REGION)
 
 
-# Wait for the other host's marker, then reject wrong, stale or future handoffs.
+# Wait for the other hosts marker, then reject wrong, stale or future handoffs
 def wait_marker(trial, name, timeout=1800):
     destination = Path.home() / 'recovery-evidence' / trial / f'automation-{name}.json'
     deadline = time.monotonic() + timeout
@@ -87,14 +87,14 @@ def wait_marker(trial, name, timeout=1800):
                 raise RuntimeError(f'Stale or future {name} marker; stop and inspect')
             partial.replace(destination)
             return
-        # Only an absent marker is a normal reason to keep waiting.
+        # only an absent marker is a normal reason to keep waiting.
         if 'NoSuchKey' not in result.stderr and '404' not in result.stderr:
             raise RuntimeError(f'S3 {name} lookup failed: {result.stderr.strip()}')
         time.sleep(2)
     raise RuntimeError(f'Timed out waiting for {name}; do not restart this trial blindly')
 
 
-# Require the complete one-million-record proof from the reset workflow.
+# Require the complete 1 million record proof from the reset workflow.
 def check_seed(path):
     proof = json.loads(path.read_text())
     if not (proof.get('backup_sha256') == SEED_HASH
@@ -146,7 +146,7 @@ def prepare(trial, role):
     return directory
 
 
-# Prepare and reset the server, then arm the existing backup/fault controller.
+# Prepare and reset the server then arm the existing backup/fault controller.
 def server(trial):
     # Stop before a destructive reset if this trial already has S3 evidence.
     require_unused_key(f'backups/{trial}/seed-verification.json')
@@ -177,7 +177,7 @@ def server(trial):
     raise RuntimeError('Server did not arm within 60 seconds; inspect units before any restart')
 
 
-# Prepare the observer, wait for seed proof, and start the writer last.
+# Prepare the observer, wait for seed proof and start the writer last.
 def observer(trial):
     require_unused_key(s3_key(trial, 'observer-started'))
     directory = prepare(trial, 'observer')
@@ -238,7 +238,7 @@ def observer(trial):
     raise RuntimeError('No timing result within 25 minutes; inspect services and keep all evidence')
 
 
-# Keep preview as the default and confine the pilot to baseline Service IDs.
+# Keep preview as the default and confine the pilot to baseline Service IDs
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--trial-id', required=True)
@@ -253,7 +253,7 @@ def main():
         print('Observer: prepare -> wait seed -> start observer/relay -> wait server -> start writer -> report timing.')
         print('Run both roles in separate terminals; complete post-run checks and evidence archival afterward.')
         return 0
-    # Execute one host role; preserve all partial evidence if it stops.
+    # Execute one host role, preserve all partial evidence if it stops.
     try:
         (server if args.role == 'server' else observer)(args.trial_id)
         return 0

@@ -27,7 +27,7 @@ class SafetyChecks(unittest.TestCase):
             self.assertEqual(runner.main(), 0)
             self.assertIn('PREVIEW', output.getvalue())
 
-    # Limit this first pilot to new baseline Service trial IDs.
+    # Limit this first pilot to new baseline Service trial IDs
     def test_rejects_gitops_and_attempt_id_in_pilot(self):
         for trial in ('gitops-service-selector-fault-1m-04',
                       'baseline-service-selector-fault-1m-04-attempt02'):
@@ -35,7 +35,7 @@ class SafetyChecks(unittest.TestCase):
                 with self.assertRaises(SystemExit):
                     runner.main()
 
-    # A wrong application count cannot be accepted as the common seed.
+    # A wrong application count cannot be accepted as the common seed
     def test_rejects_incorrect_seed_without_starting_services(self):
         with tempfile.TemporaryDirectory() as folder:
             proof = Path(folder) / 'seed-verification.json'
