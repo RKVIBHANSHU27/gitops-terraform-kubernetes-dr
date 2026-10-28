@@ -10,6 +10,7 @@ from pathlib import Path
 from subprocess import CompletedProcess
 from unittest.mock import patch
 
+# Load the runner directly from experiments, matching the repository test layout.
 spec = importlib.util.spec_from_file_location(
     'automate_service_trial', Path(__file__).resolve().parents[1] / 'automate_service_trial.py')
 runner = importlib.util.module_from_spec(spec)
@@ -17,6 +18,7 @@ spec.loader.exec_module(runner)
 
 
 class SafetyChecks(unittest.TestCase):
+    # Preview must have no AWS, Kubernetes, file creation or service side effects.
     def test_preview_never_runs_commands_or_creates_trial(self):
         with patch('sys.argv', ['runner', '--trial-id', 'baseline-service-selector-fault-1m-04',
                                 '--role', 'server']), patch.object(runner, 'run', side_effect=AssertionError), \
@@ -25,6 +27,7 @@ class SafetyChecks(unittest.TestCase):
             self.assertEqual(runner.main(), 0)
             self.assertIn('PREVIEW', output.getvalue())
 
+    # Limit this first pilot to new baseline Service trial IDs.
     def test_rejects_gitops_and_attempt_id_in_pilot(self):
         for trial in ('gitops-service-selector-fault-1m-04',
                       'baseline-service-selector-fault-1m-04-attempt02'):
@@ -32,6 +35,7 @@ class SafetyChecks(unittest.TestCase):
                 with self.assertRaises(SystemExit):
                     runner.main()
 
+    # A wrong application count cannot be accepted as the common seed.
     def test_rejects_incorrect_seed_without_starting_services(self):
         with tempfile.TemporaryDirectory() as folder:
             proof = Path(folder) / 'seed-verification.json'
@@ -43,6 +47,7 @@ class SafetyChecks(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 runner.check_seed(proof)
 
+    # Never overwrite an earlier attempt or its partial evidence.
     def test_existing_trial_folder_is_preserved(self):
         with tempfile.TemporaryDirectory() as folder, \
              patch.object(Path, 'home', return_value=Path(folder)), \
@@ -51,6 +56,7 @@ class SafetyChecks(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'exists'):
                 runner.prepare('baseline-service-selector-fault-1m-04', 'server')
 
+    # A marker from before this host's preparation cannot start its next phase.
     def test_stale_handoff_marker_is_rejected(self):
         trial = 'baseline-service-selector-fault-1m-04'
         with tempfile.TemporaryDirectory() as folder, patch.object(Path, 'home', return_value=Path(folder)):
