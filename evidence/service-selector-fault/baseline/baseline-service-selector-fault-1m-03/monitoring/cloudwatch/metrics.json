@@ -1,0 +1,193 @@
+{
+  "MetricDataResults": [
+    {
+      "Id": "m0",
+      "Label": "server/CPUUtilization",
+      "Timestamps": [
+        "2026-10-28T02:42:00+00:00",
+        "2026-10-28T02:47:00+00:00"
+      ],
+      "Values": [
+        6.170241231953872,
+        4.270248735702149
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m1",
+      "Label": "server/NetworkIn",
+      "Timestamps": [
+        "2026-10-28T02:42:00+00:00",
+        "2026-10-28T02:47:00+00:00"
+      ],
+      "Values": [
+        240851.0,
+        107300.0
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m2",
+      "Label": "server/NetworkOut",
+      "Timestamps": [
+        "2026-10-28T02:42:00+00:00",
+        "2026-10-28T02:47:00+00:00"
+      ],
+      "Values": [
+        381344.0,
+        320586.0
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m3",
+      "Label": "server/StatusCheckFailed",
+      "Timestamps": [
+        "2026-10-28T02:42:00+00:00",
+        "2026-10-28T02:47:00+00:00",
+        "2026-10-28T02:52:00+00:00"
+      ],
+      "Values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m4",
+      "Label": "worker/CPUUtilization",
+      "Timestamps": [
+        "2026-10-28T02:42:00+00:00",
+        "2026-10-28T02:47:00+00:00"
+      ],
+      "Values": [
+        3.708039855835158,
+        4.212891159504412
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m5",
+      "Label": "worker/NetworkIn",
+      "Timestamps": [
+        "2026-10-28T02:42:00+00:00",
+        "2026-10-28T02:47:00+00:00"
+      ],
+      "Values": [
+        840642.0,
+        8613491.0
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m6",
+      "Label": "worker/NetworkOut",
+      "Timestamps": [
+        "2026-10-28T02:42:00+00:00",
+        "2026-10-28T02:47:00+00:00"
+      ],
+      "Values": [
+        119242077.0,
+        299683.0
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m7",
+      "Label": "worker/StatusCheckFailed",
+      "Timestamps": [
+        "2026-10-28T02:42:00+00:00",
+        "2026-10-28T02:47:00+00:00",
+        "2026-10-28T02:52:00+00:00"
+      ],
+      "Values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m8",
+      "Label": "worker/CPUCreditBalance",
+      "Timestamps": [
+        "2026-10-28T02:42:00+00:00",
+        "2026-10-28T02:47:00+00:00"
+      ],
+      "Values": [
+        576.0,
+        576.0
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m9",
+      "Label": "observer/CPUUtilization",
+      "Timestamps": [
+        "2026-10-28T02:42:00+00:00",
+        "2026-10-28T02:47:00+00:00"
+      ],
+      "Values": [
+        29.242910130243637,
+        22.204216711471652
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m10",
+      "Label": "observer/NetworkIn",
+      "Timestamps": [
+        "2026-10-28T02:42:00+00:00",
+        "2026-10-28T02:47:00+00:00"
+      ],
+      "Values": [
+        210748989.0,
+        120144350.0
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m11",
+      "Label": "observer/NetworkOut",
+      "Timestamps": [
+        "2026-10-28T02:42:00+00:00",
+        "2026-10-28T02:47:00+00:00"
+      ],
+      "Values": [
+        1568860.0,
+        909116.0
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m12",
+      "Label": "observer/StatusCheckFailed",
+      "Timestamps": [
+        "2026-10-28T02:42:00+00:00",
+        "2026-10-28T02:47:00+00:00",
+        "2026-10-28T02:52:00+00:00"
+      ],
+      "Values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m13",
+      "Label": "observer/CPUCreditBalance",
+      "Timestamps": [
+        "2026-10-28T02:42:00+00:00",
+        "2026-10-28T02:47:00+00:00"
+      ],
+      "Values": [
+        571.6917967166667,
+        570.9681036166667
+      ],
+      "StatusCode": "Complete"
+    }
+  ],
+  "Messages": []
+}
