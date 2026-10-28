@@ -1,5 +1,6 @@
 """Safety checks for the two-host Service pilot runner."""
 import contextlib
+import importlib.util
 import io
 import json
 import tempfile
@@ -9,7 +10,10 @@ from pathlib import Path
 from subprocess import CompletedProcess
 from unittest.mock import patch
 
-import automate_service_trial as runner
+spec = importlib.util.spec_from_file_location(
+    'automate_service_trial', Path(__file__).resolve().parents[1] / 'automate_service_trial.py')
+runner = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(runner)
 
 
 class SafetyChecks(unittest.TestCase):
