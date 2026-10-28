@@ -29,7 +29,7 @@ class FinalizerChecks(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 f.main()
 
-    # An earlier upload must be preserved instead of being overwritten.
+    # An earlier upload must be preserved instead of being overwritten
     def test_archives_refuse_existing_prefix(self):
         with patch.object(f, 'run', return_value='1'):
             with self.assertRaisesRegex(RuntimeError, 'already contains'):
@@ -50,7 +50,7 @@ class FinalizerChecks(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, 'repair proof incomplete'):
                     f.server(trial)
 
-    # A missing writer end event leaves the attempt count uncertain.
+    # A missing writer end event leaves the attempt count uncertain
     def test_observer_waits_for_writer_end(self):
         trial = 'baseline-service-selector-fault-1m-06'
         with tempfile.TemporaryDirectory() as tmp, patch.object(Path, 'home', return_value=Path(tmp)):

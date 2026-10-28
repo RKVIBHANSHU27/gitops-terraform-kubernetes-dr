@@ -59,7 +59,7 @@ def unused_prefix(trial, side, root=False):
         raise RuntimeError(f'Archive prefix already contains objects: {prefix}')
 
 
-# Upload the trial's small evidence files after the checks have passed.
+# Upload the trials small evidence files after the checks have passed.
 def archive(trial, side, directory, root=False):
     # Keep archives away from the live handoff keys; never overwrite a prior archive.
     unused_prefix(trial, side, root)
@@ -77,7 +77,7 @@ def save_revision(directory):
     path.write_text(run('git', 'rev-parse', 'HEAD', capture=True) + '\n')
 
 
-# Keep the relevant service logs with this trial's other evidence.
+# Keep the relevant service logs with this trials other evidence.
 def save_journal(trial, directory, side):
     path = directory / f'{side}-services.log'
     fresh(path)
@@ -102,7 +102,7 @@ def server(trial):
             or repair.get('selector_restored') is not True
             or requested.get('lateness_seconds', 99) > 5):
         raise RuntimeError('Fault, schedule, or repair proof incomplete')
-    # A restored selector alone is insufficient if the controller exited with an error.
+    # A restored selector alone is insufficient if the controller exited with an error
     unit = f'thesis-{trial}-control.service'
     result = run('systemctl', 'show', unit, '-p', 'Result', capture=True)
     if result != 'Result=success':
@@ -122,14 +122,14 @@ def server(trial):
         '--revision', REVISION, '--output', str(output))
     if read(output).get('configuration_matches') is not True:
         raise RuntimeError('Configuration mismatch; preserve evidence')
-    # Archive only after the server checks have completed successfully.
+    # Archive only after the server checks have completed successfully
     save_journal(trial, directory, 'server')
     save_revision(directory)
     archive(trial, 'server', directory, root=True)
     print('Server checks passed and evidence archived; run observer finalizer.')
 
 
-# Check recovered data and client writes from outside the cluster.
+# Check recovered data and client writes from outside the clusters
 def observer(trial):
     directory = Path.home() / 'recovery-evidence' / trial
     timing = read(directory / 'measurement/timing.json')
@@ -141,7 +141,7 @@ def observer(trial):
     end = json.loads(attempts.read_text().splitlines()[-1])
     if end.get('event') != 'run_end':
         raise RuntimeError('Writer has not finished; wait for the attempt journal')
-    # Use the server's recorded fault request as the same comparison cutoff.
+    # Use the servers recorded fault request as the same comparison cutoff.
     fault_path = directory / 'fault-requested.json'
     fresh(fault_path)
     run('aws', 's3', 'cp', s3(trial, 'server') + 'fault-control/fault-requested.json',
@@ -156,7 +156,7 @@ def observer(trial):
     if read(loss).get('outcome') != 'no_observed_loss':
         raise RuntimeError('Write comparison found a deviation; preserve evidence')
 
-    # This new write/read checks usability after recovery; it does not alter RTO.
+    # This new write/read checks usability after recovery, it does not alter RTO.
     logfile = directory / 'post-recovery-write.csv'
     readfile = directory / 'post-recovery-read.json'
     fresh(logfile)
@@ -179,7 +179,7 @@ def observer(trial):
                for key in ('client_ref', 'id', 'stored_at', 'value')):
         raise RuntimeError('Post-recovery read did not match the write')
 
-    # Export a window around the whole fault, including before and after samples.
+    # Export a window around the whole fault including before and after samples.
     start = datetime.fromisoformat(read(directory / 'writer-start.json')['at']) - timedelta(seconds=60)
     finish = datetime.fromisoformat(timing['recovery_verified_at_utc']) + timedelta(seconds=60)
     # The finalizer starts after measurement, so a short monitoring tail may
@@ -192,15 +192,15 @@ def observer(trial):
         '--start', start.isoformat(), '--end', finish.isoformat(), '--step', '10',
         '--output-dir', str(output))
     if read(output / 'metadata.json').get('outcome') != 'exported':
-        raise RuntimeError('Prometheus export has issues; preserve its output')
+        raise RuntimeError('Prometheus export has issues, preserve its output')
     # The observer archive includes the raw attempts and measured recovery result.
     save_journal(trial, directory, 'observer')
     save_revision(directory)
     archive(trial, 'observer', directory)
-    print('Observer checks passed and evidence archived; run laptop finalizer.')
+    print('Observer checks passed and evidence archived, download the evidence manually on Windows.')
 
 
-# Preview first; execution requires an explicit flag on each host.
+# Preview first, execution requires an explicit flag on each host.
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--trial-id', required=True)
