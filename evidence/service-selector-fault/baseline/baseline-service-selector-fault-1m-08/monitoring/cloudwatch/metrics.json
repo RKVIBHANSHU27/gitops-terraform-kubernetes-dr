@@ -1,0 +1,187 @@
+{
+  "MetricDataResults": [
+    {
+      "Id": "m0",
+      "Label": "server/CPUUtilization",
+      "Timestamps": [
+        "2026-10-28T22:59:00+00:00",
+        "2026-10-28T23:04:00+00:00"
+      ],
+      "Values": [
+        11.561140212657408,
+        4.795688849367103
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m1",
+      "Label": "server/NetworkIn",
+      "Timestamps": [
+        "2026-10-28T22:59:00+00:00",
+        "2026-10-28T23:04:00+00:00"
+      ],
+      "Values": [
+        391733977.0,
+        256338.0
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m2",
+      "Label": "server/NetworkOut",
+      "Timestamps": [
+        "2026-10-28T22:59:00+00:00",
+        "2026-10-28T23:04:00+00:00"
+      ],
+      "Values": [
+        183212653.0,
+        1294280.0
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m3",
+      "Label": "server/StatusCheckFailed",
+      "Timestamps": [
+        "2026-10-28T22:59:00+00:00",
+        "2026-10-28T23:04:00+00:00"
+      ],
+      "Values": [
+        0.0,
+        0.0
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m4",
+      "Label": "worker/CPUUtilization",
+      "Timestamps": [
+        "2026-10-28T22:59:00+00:00",
+        "2026-10-28T23:04:00+00:00"
+      ],
+      "Values": [
+        5.24571423994955,
+        3.22473758317363
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m5",
+      "Label": "worker/NetworkIn",
+      "Timestamps": [
+        "2026-10-28T22:59:00+00:00",
+        "2026-10-28T23:04:00+00:00"
+      ],
+      "Values": [
+        1563991.0,
+        432672.0
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m6",
+      "Label": "worker/NetworkOut",
+      "Timestamps": [
+        "2026-10-28T22:59:00+00:00",
+        "2026-10-28T23:04:00+00:00"
+      ],
+      "Values": [
+        329533426.0,
+        119025061.0
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m7",
+      "Label": "worker/StatusCheckFailed",
+      "Timestamps": [
+        "2026-10-28T22:59:00+00:00",
+        "2026-10-28T23:04:00+00:00"
+      ],
+      "Values": [
+        0.0,
+        0.0
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m8",
+      "Label": "worker/CPUCreditBalance",
+      "Timestamps": [
+        "2026-10-28T22:59:00+00:00",
+        "2026-10-28T23:04:00+00:00"
+      ],
+      "Values": [
+        576.0,
+        576.0
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m9",
+      "Label": "observer/CPUUtilization",
+      "Timestamps": [
+        "2026-10-28T22:59:00+00:00",
+        "2026-10-28T23:04:00+00:00"
+      ],
+      "Values": [
+        31.917293877084113,
+        24.215327025829392
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m10",
+      "Label": "observer/NetworkIn",
+      "Timestamps": [
+        "2026-10-28T22:59:00+00:00",
+        "2026-10-28T23:04:00+00:00"
+      ],
+      "Values": [
+        213524520.0,
+        120393324.0
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m11",
+      "Label": "observer/NetworkOut",
+      "Timestamps": [
+        "2026-10-28T22:59:00+00:00",
+        "2026-10-28T23:04:00+00:00"
+      ],
+      "Values": [
+        1464227.0,
+        1500975.0
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m12",
+      "Label": "observer/StatusCheckFailed",
+      "Timestamps": [
+        "2026-10-28T22:59:00+00:00",
+        "2026-10-28T23:04:00+00:00"
+      ],
+      "Values": [
+        0.0,
+        0.0
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m13",
+      "Label": "observer/CPUCreditBalance",
+      "Timestamps": [
+        "2026-10-28T22:59:00+00:00",
+        "2026-10-28T23:04:00+00:00"
+      ],
+      "Values": [
+        574.6551308833333,
+        573.3233228333333
+      ],
+      "StatusCode": "Complete"
+    }
+  ],
+  "Messages": []
+}
