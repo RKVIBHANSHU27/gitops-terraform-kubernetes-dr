@@ -1,0 +1,5 @@
+{
+  "at_utc": "2026-10-28T17:49:12.015250+00:00",
+  "selector_restored": true,
+  "trigger": "observer_first_failed_probe_via_s3"
+}

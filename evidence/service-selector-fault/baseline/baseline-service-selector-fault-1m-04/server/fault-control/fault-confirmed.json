@@ -1,0 +1,4 @@
+{
+  "response_received_at_utc": "2026-10-28T17:49:05.702463+00:00",
+  "note": "API patch response confirmed the wrong selector; this is not proof of an HTTP outage."
+}
