@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""Finish a baseline Service trial using the existing experiment tools.
+
+Preview is the default. Run server, then observer with --execute.
+Download, CloudWatch export, Git review and commit remain manual on Windows.
+No fault is injected here, and failed or partially archived runs are preserved.
+"""
+import argparse
+import csv
+import json
+import re
+import subprocess
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from urllib.request import urlopen
+
+# These values identify the experiment we already agreed to run.
+BUCKET = 'thesis-dr-backups-853377042744-eu-west-1'
+REGION = 'eu-west-1'
+REVISION = '855a3412883f48306c9cdc10e1be07bf7ced99fa'
+REPO = Path(__file__).resolve().parents[1]
+
+
+# Run an existing command and let a failure stop the finalizer immediately.
+def run(*args, capture=False):
+    result = subprocess.run(args, cwd=REPO, check=True, text=True,
+                            stdout=subprocess.PIPE if capture else None)
+    return result.stdout.strip() if capture else None
+
+
+# Read the JSON evidence saved by the trial scripts.
+def read(path):
+    return json.loads(path.read_text(encoding='utf-8-sig'))
+
+
+# Never silently replace evidence from an earlier or partial attempt.
+def fresh(path):
+    if path.exists():
+        raise RuntimeError(f'Already exists; preserve and inspect: {path}')
+
+
+# Give the server and observer their own archive locations in S3.
+def s3(trial, side):
+    return f's3://{BUCKET}/backups/' + (
+        f'{trial}/server/' if side == 'server' else f'observer/{trial}/archive/')
+
+
+# Refuse an archive destination that already holds any files.
+def unused_prefix(trial, side, root=False):
+    prefix = s3(trial, side).split(f'{BUCKET}/', 1)[1]
+    args = ['aws', 's3api', 'list-objects-v2', '--bucket', BUCKET,
+            '--prefix', prefix, '--max-keys', '1', '--query', 'KeyCount',
+            '--output', 'text', '--region', REGION]
+    if root:
+        args.insert(0, 'sudo')
+    if run(*args, capture=True) != '0':
+        raise RuntimeError(f'Archive prefix already contains objects: {prefix}')
+
+
+# Upload the trial's small evidence files after the checks have passed.
+def archive(trial, side, directory, root=False):
+    # Keep archives away from the live handoff keys; never overwrite a prior archive.
+    unused_prefix(trial, side, root)
+    args = ['aws', 's3', 'cp', str(directory) + '/', s3(trial, side),
+            '--recursive', '--exclude', '*.sqlite3',
+            '--exclude', '*recovered-records.json', '--exclude', '*.tar.gz',
+            '--region', REGION, '--no-progress', '--only-show-errors']
+    run(*(['sudo'] + args if root else args))
+
+
+# Record the complete code revision used on this host.
+def save_revision(directory):
+    path = directory / 'code-revision.txt'
+    fresh(path)
+    path.write_text(run('git', 'rev-parse', 'HEAD', capture=True) + '\n')
+
+
+# Keep the relevant service logs with this trial's other evidence.
+def save_journal(trial, directory, side):
+    path = directory / f'{side}-services.log'
+    fresh(path)
+    roles = ('backup', 'control') if side == 'server' else ('observer', 'relay', 'writer')
+    command = ['sudo', 'journalctl', '--no-pager', '-o', 'short-iso']
+    for role in roles:
+        command += ['-u', f'thesis-{trial}-{role}']
+    result = subprocess.run(command, check=True, text=True, stdout=subprocess.PIPE)
+    if not result.stdout.strip():
+        raise RuntimeError(f'Empty {side} journal; inspect before archiving')
+    path.write_text(result.stdout)
+
+
+# Confirm the fault and repair before collecting configuration evidence.
+def server(trial):
+    directory = Path.home() / 'recovery-evidence' / trial
+    fault = directory / 'fault-control'
+    requested = read(fault / 'fault-requested.json')
+    confirmed = read(fault / 'fault-confirmed.json')
+    repair = read(fault / 'repair-result.json')
+    if (not requested.get('at_utc') or not confirmed.get('response_received_at_utc')
+            or repair.get('selector_restored') is not True
+            or requested.get('lateness_seconds', 99) > 5):
+        raise RuntimeError('Fault, schedule, or repair proof incomplete')
+    # A restored selector alone is insufficient if the controller exited with an error.
+    unit = f'thesis-{trial}-control.service'
+    result = run('systemctl', 'show', unit, '-p', 'Result', capture=True)
+    if result != 'Result=success':
+        raise RuntimeError(f'Controller not successful: {result}')
+    # Compare live Kubernetes objects with the configuration saved before the fault.
+    actual = directory / 'configuration-after.json'
+    output = directory / 'configuration-verification.json'
+    fresh(actual)
+    fresh(output)
+    command = ['sudo', 'k3s', 'kubectl', '-n', 'thesis-dr', 'get',
+               'deployment/dr-test-app', 'service/dr-test-app',
+               'pvc/dr-test-data-restored', '-o', 'json']
+    result = subprocess.run(command, check=True, text=True, stdout=subprocess.PIPE)
+    actual.write_text(result.stdout)
+    run(sys.executable, str(REPO / 'experiments/verify_configuration.py'),
+        '--expected', str(fault / 'expected.json'), '--actual', str(actual),
+        '--revision', REVISION, '--output', str(output))
+    if read(output).get('configuration_matches') is not True:
+        raise RuntimeError('Configuration mismatch; preserve evidence')
+    # Archive only after the server checks have completed successfully.
+    save_journal(trial, directory, 'server')
+    save_revision(directory)
+    archive(trial, 'server', directory, root=True)
+    print('Server checks passed and evidence archived; run observer finalizer.')
+
+
+# Check recovered data and client writes from outside the cluster.
+def observer(trial):
+    directory = Path.home() / 'recovery-evidence' / trial
+    timing = read(directory / 'measurement/timing.json')
+    verification = read(directory / 'measurement/verification.json')
+    if timing.get('outcome') != 'recovered' or not verification.get('backup_records_verified'):
+        raise RuntimeError('Recovery or backup-record verification did not pass')
+    # Wait for the writer's final event before interpreting acknowledgement counts.
+    attempts = directory / 'acknowledgements.csv.attempts.jsonl'
+    end = json.loads(attempts.read_text().splitlines()[-1])
+    if end.get('event') != 'run_end':
+        raise RuntimeError('Writer has not finished; wait for the attempt journal')
+    # Use the server's recorded fault request as the same comparison cutoff.
+    fault_path = directory / 'fault-requested.json'
+    fresh(fault_path)
+    run('aws', 's3', 'cp', s3(trial, 'server') + 'fault-control/fault-requested.json',
+        str(fault_path), '--region', REGION, '--only-show-errors')
+    fault = read(fault_path)
+    loss = directory / 'data-loss.json'
+    fresh(loss)
+    run(sys.executable, str(REPO / 'experiments/compare.py'),
+        '--log', str(directory / 'acknowledgements.csv'),
+        '--records', str(directory / 'measurement/recovered-records.json'),
+        '--failure-at', fault['at_utc'], '--output', str(loss))
+    if read(loss).get('outcome') != 'no_observed_loss':
+        raise RuntimeError('Write comparison found a deviation; preserve evidence')
+
+    # This new write/read checks usability after recovery; it does not alter RTO.
+    logfile = directory / 'post-recovery-write.csv'
+    readfile = directory / 'post-recovery-read.json'
+    fresh(logfile)
+    fresh(readfile)
+    run(sys.executable, str(REPO / 'experiments/write_load.py'),
+        '--url-file', str(Path.home() / 'recovery-control/app-url.txt'),
+        '--log', str(logfile), '--count', '1', '--timeout', '5')
+    with logfile.open(newline='') as file:
+        writes = list(csv.DictReader(file))
+    if len(writes) != 1:
+        raise RuntimeError('Post-recovery write not acknowledged')
+    url = (Path.home() / 'recovery-control/app-url.txt').read_text().strip()
+    with urlopen(url + '/latest', timeout=10) as response:
+        if response.status != 200:
+            raise RuntimeError('Post-recovery read failed')
+        body = response.read()
+    readfile.write_bytes(body)
+    record = read(readfile)['record']
+    if not all(str(record[key]) == writes[0][key]
+               for key in ('client_ref', 'id', 'stored_at', 'value')):
+        raise RuntimeError('Post-recovery read did not match the write')
+
+    # Export a window around the whole fault, including before and after samples.
+    start = datetime.fromisoformat(read(directory / 'writer-start.json')['at']) - timedelta(seconds=60)
+    finish = datetime.fromisoformat(timing['recovery_verified_at_utc']) + timedelta(seconds=60)
+    # The finalizer starts after measurement, so a short monitoring tail may
+    # still be in the future. Wait without changing the measurement result.
+    while finish > datetime.now(timezone.utc):
+        time.sleep(min(10, max(0.1, (finish - datetime.now(timezone.utc)).total_seconds())))
+    output = directory / 'monitoring/prometheus'
+    fresh(output)
+    run(sys.executable, str(REPO / 'experiments/export_monitoring.py'), 'prometheus',
+        '--start', start.isoformat(), '--end', finish.isoformat(), '--step', '10',
+        '--output-dir', str(output))
+    if read(output / 'metadata.json').get('outcome') != 'exported':
+        raise RuntimeError('Prometheus export has issues; preserve its output')
+    # The observer archive includes the raw attempts and measured recovery result.
+    save_journal(trial, directory, 'observer')
+    save_revision(directory)
+    archive(trial, 'observer', directory)
+    print('Observer checks passed and evidence archived; run laptop finalizer.')
+
+
+# Preview first; execution requires an explicit flag on each host.
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--trial-id', required=True)
+    parser.add_argument('--role', choices=('server', 'observer'), required=True)
+    parser.add_argument('--execute', action='store_true')
+    args = parser.parse_args()
+    if not re.fullmatch(r'baseline-service-selector-fault-1m-[0-9]{2,3}', args.trial_id):
+        parser.error('Only baseline Service trial IDs are supported')
+    if not args.execute:
+        print(f'PREVIEW: {args.role} for {args.trial_id}; no files, writes or uploads.')
+        print('Server: verify repair and configuration, capture logs, archive to S3.')
+        print('Observer: compare writes, verify new write/read, export Prometheus, archive to S3.')
+        print('Download, CloudWatch export, staging and commit are manual on Windows.')
+        return 0
+    # Execute only this host's post-run checks, preserving evidence on failure.
+    try:
+        (server if args.role == 'server' else observer)(args.trial_id)
+        return 0
+    except (OSError, ValueError, KeyError, RuntimeError, subprocess.CalledProcessError) as exc:
+        print(f'STOP: {exc}. Preserve all evidence; inspect before retrying.', file=sys.stderr)
+        return 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
