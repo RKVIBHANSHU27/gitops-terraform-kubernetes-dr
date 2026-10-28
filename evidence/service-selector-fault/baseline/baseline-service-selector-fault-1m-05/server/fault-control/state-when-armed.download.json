@@ -1,0 +1,12 @@
+{
+    "AcceptRanges": "bytes",
+    "LastModified": "2026-10-28T18:17:49+00:00",
+    "ContentLength": 929,
+    "ETag": "\"e0d627c7dc5c8ed27b7c27ddbbcdd773\"",
+    "ChecksumCRC64NVME": "wd5FpgDgw1k=",
+    "ChecksumType": "FULL_OBJECT",
+    "VersionId": "cK0_UcnDDIUXyymF7yaCuPH2hqOVMolz",
+    "ContentType": "application/json",
+    "ServerSideEncryption": "AES256",
+    "Metadata": {}
+}

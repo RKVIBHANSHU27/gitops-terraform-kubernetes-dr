@@ -1,0 +1,2 @@
+{"event": "command_start_requested", "outcome": "waiting", "scheduled_at_utc": "2026-10-28T18:22:09.596817+00:00", "command_started_at_utc": "2026-10-28T18:22:09.597264+00:00", "command_finished_at_utc": null, "exit_code": null, "lateness_seconds": 0.000248}
+{"event": "command_finished", "outcome": "command_succeeded", "scheduled_at_utc": "2026-10-28T18:22:09.596817+00:00", "command_started_at_utc": "2026-10-28T18:22:09.597264+00:00", "command_finished_at_utc": "2026-10-28T18:22:17.003445+00:00", "exit_code": 0, "lateness_seconds": 0.000248, "pid": 12742}
