@@ -1,8 +1,0 @@
-{
-  "ready_at_utc": "2026-10-28T17:44:35.270+00:00",
-  "pid": 23325,
-  "url": "http://172.31.37.253:30080",
-  "backup_sha256": "5777ad477a3dad9c95b16baf8e8d7032ff900e6a630507cd96cddc64d935cb7e",
-  "backup_records": 1000060,
-  "note": "Startup verification passed; check live service and recent probes before a fault."
-}
