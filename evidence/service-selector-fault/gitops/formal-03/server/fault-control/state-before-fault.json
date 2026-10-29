@@ -1,0 +1,27 @@
+{
+  "trial_id": "gitops-service-selector-fault-1m-03",
+  "published_at_utc": "2026-10-29T22:24:53.670247+00:00",
+  "observer_active": true,
+  "writer_active": true,
+  "ready": {
+    "ready_at_utc": "2026-10-29T22:20:27.371+00:00",
+    "pid": 69762,
+    "url": "http://172.31.37.253:30080",
+    "backup_sha256": "f6c953841c11a71e0a57d71082bd0812690e2eaf72761d06837f248103f22da0",
+    "backup_records": 1000060,
+    "note": "Startup verification passed; check live service and recent probes before a fault."
+  },
+  "last_probe": {
+    "event": "healthy",
+    "at_utc": "2026-10-29T22:24:53.632+00:00",
+    "observer_elapsed_seconds": 266.265172,
+    "url": "http://172.31.37.253:30080",
+    "http_status": 200,
+    "started_at_utc": "2026-10-29T22:24:53.630+00:00",
+    "finished_at_utc": "2026-10-29T22:24:53.632+00:00",
+    "duration_seconds": 0.002213
+  },
+  "first_failure": null,
+  "latest_ack_at": "2026-10-29T22:24:52.657+00:00",
+  "timing": null
+}

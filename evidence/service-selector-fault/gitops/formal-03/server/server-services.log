@@ -1,0 +1,321 @@
+2026-10-29T22:18:48+00:00 ip-172-31-45-227 systemd[1]: Starting thesis-gitops-service-selector-fault-1m-03-backup.service - /bin/bash /home/ubuntu/recovery-evidence/gitops-service-selector-fault-1m-03/wait-and-backup.sh...
+2026-10-29T22:18:48+00:00 ip-172-31-45-227 systemd[1]: Started thesis-gitops-service-selector-fault-1m-03-backup.service - /bin/bash /home/ubuntu/recovery-evidence/gitops-service-selector-fault-1m-03/wait-and-backup.sh.
+2026-10-29T22:18:48+00:00 ip-172-31-45-227 bash[30608]: Waiting for the observer's writer-start timestamp.
+2026-10-29T22:18:48+00:00 ip-172-31-45-227 systemd[1]: Starting thesis-gitops-service-selector-fault-1m-03-control.service - /usr/bin/python3 -u /home/ubuntu/gitops-terraform-kubernetes-dr/experiments/service_trial_control.py --trial-id gitops-service-selector-fault-1m-03 --approach gitops --arm...
+2026-10-29T22:18:48+00:00 ip-172-31-45-227 systemd[1]: Started thesis-gitops-service-selector-fault-1m-03-control.service - /usr/bin/python3 -u /home/ubuntu/gitops-terraform-kubernetes-dr/experiments/service_trial_control.py --trial-id gitops-service-selector-fault-1m-03 --approach gitops --arm.
+2026-10-29T22:18:48+00:00 ip-172-31-45-227 sudo[30615]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s create --dry-run=client --validate=false -f /home/ubuntu/recovery-evidence/gitops-service-selector-fault-1m-03/fault-control/desired.yaml -o json
+2026-10-29T22:18:48+00:00 ip-172-31-45-227 sudo[30615]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:18:48+00:00 ip-172-31-45-227 sudo[30615]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:18:48+00:00 ip-172-31-45-227 python3[30613]: Controller armed: waiting for the backup and a ready observer. No fault injected yet.
+2026-10-29T22:18:57+00:00 ip-172-31-45-227 bash[30809]: {
+2026-10-29T22:18:57+00:00 ip-172-31-45-227 bash[30809]:   "scheduled_at_utc": "2026-10-29T22:19:52.836000+00:00",
+2026-10-29T22:18:57+00:00 ip-172-31-45-227 bash[30809]:   "command": [
+2026-10-29T22:18:57+00:00 ip-172-31-45-227 bash[30809]:     "sudo",
+2026-10-29T22:18:57+00:00 ip-172-31-45-227 bash[30809]:     "-n",
+2026-10-29T22:18:57+00:00 ip-172-31-45-227 bash[30809]:     "bash",
+2026-10-29T22:18:57+00:00 ip-172-31-45-227 bash[30809]:     "scripts/backup-data.sh",
+2026-10-29T22:18:57+00:00 ip-172-31-45-227 bash[30809]:     "s3://thesis-dr-backups-853377042744-eu-west-1/backups/gitops-service-selector-fault-1m-03",
+2026-10-29T22:18:57+00:00 ip-172-31-45-227 bash[30809]:     "/home/ubuntu/recovery-evidence/gitops-service-selector-fault-1m-03/backup"
+2026-10-29T22:18:57+00:00 ip-172-31-45-227 bash[30809]:   ],
+2026-10-29T22:18:57+00:00 ip-172-31-45-227 bash[30809]:   "working_directory": "/home/ubuntu/gitops-terraform-kubernetes-dr",
+2026-10-29T22:18:57+00:00 ip-172-31-45-227 bash[30809]:   "max_lateness_seconds": 5.0,
+2026-10-29T22:18:57+00:00 ip-172-31-45-227 bash[30809]:   "reference_file": "/home/ubuntu/recovery-evidence/gitops-service-selector-fault-1m-03/writer-start.json",
+2026-10-29T22:18:57+00:00 ip-172-31-45-227 bash[30809]:   "reference": {
+2026-10-29T22:18:57+00:00 ip-172-31-45-227 bash[30809]:     "event": "run_start",
+2026-10-29T22:18:57+00:00 ip-172-31-45-227 bash[30809]:     "at": "2026-10-29T22:18:52.836+00:00",
+2026-10-29T22:18:57+00:00 ip-172-31-45-227 bash[30809]:     "url": "http://172.31.37.253:30080",
+2026-10-29T22:18:57+00:00 ip-172-31-45-227 bash[30809]:     "url_file": "/home/ubuntu/recovery-control/app-url.txt",
+2026-10-29T22:18:57+00:00 ip-172-31-45-227 bash[30809]:     "count": null,
+2026-10-29T22:18:57+00:00 ip-172-31-45-227 bash[30809]:     "duration_seconds": 1200.0,
+2026-10-29T22:18:57+00:00 ip-172-31-45-227 bash[30809]:     "interval": 1.0,
+2026-10-29T22:18:57+00:00 ip-172-31-45-227 bash[30809]:     "timeout": 5.0
+2026-10-29T22:18:57+00:00 ip-172-31-45-227 bash[30809]:   },
+2026-10-29T22:18:57+00:00 ip-172-31-45-227 bash[30809]:   "time_field": "at",
+2026-10-29T22:18:57+00:00 ip-172-31-45-227 bash[30809]:   "delay_seconds": 60.0,
+2026-10-29T22:18:57+00:00 ip-172-31-45-227 bash[30809]:   "note": "Command start is a request timestamp, not proof of fault onset or recovery."
+2026-10-29T22:18:57+00:00 ip-172-31-45-227 bash[30809]: }
+2026-10-29T22:19:52+00:00 ip-172-31-45-227 sudo[31237]:   ubuntu : PWD=/home/ubuntu/gitops-terraform-kubernetes-dr ; USER=root ; COMMAND=/usr/bin/bash scripts/backup-data.sh s3://thesis-dr-backups-853377042744-eu-west-1/backups/gitops-service-selector-fault-1m-03 /home/ubuntu/recovery-evidence/gitops-service-selector-fault-1m-03/backup
+2026-10-29T22:19:52+00:00 ip-172-31-45-227 sudo[31237]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:19:53+00:00 ip-172-31-45-227 bash[31252]: pod/dr-test-app-6994464d9d-92msv condition met
+2026-10-29T22:19:57+00:00 ip-172-31-45-227 bash[31315]: /home/ubuntu/recovery-evidence/gitops-service-selector-fault-1m-03/backup/records-backup.sqlite3: OK
+2026-10-29T22:20:00+00:00 ip-172-31-45-227 bash[31396]: /home/ubuntu/recovery-evidence/gitops-service-selector-fault-1m-03/backup/download-check.sqlite3: OK
+2026-10-29T22:20:00+00:00 ip-172-31-45-227 bash[31397]: {
+2026-10-29T22:20:00+00:00 ip-172-31-45-227 bash[31397]:   "snapshot_started_at_utc": "2026-10-29T22:19:53.556787+00:00",
+2026-10-29T22:20:00+00:00 ip-172-31-45-227 bash[31397]:   "snapshot_finished_at_utc": "2026-10-29T22:19:53.950295+00:00",
+2026-10-29T22:20:00+00:00 ip-172-31-45-227 bash[31397]:   "snapshot_clock": "application pod UTC wall clock",
+2026-10-29T22:20:00+00:00 ip-172-31-45-227 bash[31397]:   "backup_records": 1000060,
+2026-10-29T22:20:00+00:00 ip-172-31-45-227 bash[31397]:   "latest_id": 1000060,
+2026-10-29T22:20:00+00:00 ip-172-31-45-227 bash[31397]:   "latest_record_stored_at": "2026-10-29T22:19:53.006+00:00",
+2026-10-29T22:20:00+00:00 ip-172-31-45-227 bash[31397]:   "backup_sha256": "f6c953841c11a71e0a57d71082bd0812690e2eaf72761d06837f248103f22da0",
+2026-10-29T22:20:00+00:00 ip-172-31-45-227 bash[31397]:   "backup_bytes": 89014272,
+2026-10-29T22:20:00+00:00 ip-172-31-45-227 bash[31397]:   "sqlite_integrity_verified": true,
+2026-10-29T22:20:00+00:00 ip-172-31-45-227 bash[31397]:   "measurement_note": "Snapshot start/end bound the backup operation; neither is an exact database commit timestamp or measured RPO.",
+2026-10-29T22:20:00+00:00 ip-172-31-45-227 bash[31397]:   "backup_uri": "s3://thesis-dr-backups-853377042744-eu-west-1/backups/gitops-service-selector-fault-1m-03/records-backup.sqlite3",
+2026-10-29T22:20:00+00:00 ip-172-31-45-227 bash[31397]:   "s3_version_id": "1n2af6wJYZTxQTSxH9VaIsXbk3ctLtN0",
+2026-10-29T22:20:00+00:00 ip-172-31-45-227 bash[31397]:   "source_pod": "dr-test-app-6994464d9d-92msv",
+2026-10-29T22:20:00+00:00 ip-172-31-45-227 bash[31397]:   "s3_download_verified": true,
+2026-10-29T22:20:00+00:00 ip-172-31-45-227 bash[31397]:   "download_verified_at_utc": "2026-10-29T22:20:00.267674+00:00"
+2026-10-29T22:20:00+00:00 ip-172-31-45-227 bash[31397]: }
+2026-10-29T22:20:00+00:00 ip-172-31-45-227 bash[31238]: Backup created and verified: s3://thesis-dr-backups-853377042744-eu-west-1/backups/gitops-service-selector-fault-1m-03/records-backup.sqlite3
+2026-10-29T22:20:00+00:00 ip-172-31-45-227 bash[31238]: SHA-256: f6c953841c11a71e0a57d71082bd0812690e2eaf72761d06837f248103f22da0
+2026-10-29T22:20:00+00:00 ip-172-31-45-227 bash[31238]: Evidence saved to: /home/ubuntu/recovery-evidence/gitops-service-selector-fault-1m-03/backup
+2026-10-29T22:20:01+00:00 ip-172-31-45-227 sudo[31237]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:20:01+00:00 ip-172-31-45-227 bash[30809]: {
+2026-10-29T22:20:01+00:00 ip-172-31-45-227 bash[30809]:   "outcome": "command_succeeded",
+2026-10-29T22:20:01+00:00 ip-172-31-45-227 bash[30809]:   "scheduled_at_utc": "2026-10-29T22:19:52.836000+00:00",
+2026-10-29T22:20:01+00:00 ip-172-31-45-227 bash[30809]:   "command_started_at_utc": "2026-10-29T22:19:52.836279+00:00",
+2026-10-29T22:20:01+00:00 ip-172-31-45-227 bash[30809]:   "command_finished_at_utc": "2026-10-29T22:20:01.246905+00:00",
+2026-10-29T22:20:01+00:00 ip-172-31-45-227 bash[30809]:   "exit_code": 0,
+2026-10-29T22:20:01+00:00 ip-172-31-45-227 bash[30809]:   "lateness_seconds": 0.000104,
+2026-10-29T22:20:01+00:00 ip-172-31-45-227 bash[30809]:   "pid": 31237,
+2026-10-29T22:20:01+00:00 ip-172-31-45-227 bash[30809]:   "finished_at_utc": "2026-10-29T22:20:01.248673+00:00"
+2026-10-29T22:20:01+00:00 ip-172-31-45-227 bash[30809]: }
+2026-10-29T22:20:01+00:00 ip-172-31-45-227 systemd[1]: thesis-gitops-service-selector-fault-1m-03-backup.service: Deactivated successfully.
+2026-10-29T22:20:01+00:00 ip-172-31-45-227 systemd[1]: thesis-gitops-service-selector-fault-1m-03-backup.service: Consumed 6.338s CPU time.
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]: {
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:   "scheduled_at_utc": "2026-10-29T22:24:53.950295+00:00",
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:   "command": [
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:     "/usr/bin/python3",
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:     "/home/ubuntu/gitops-terraform-kubernetes-dr/experiments/service_trial_control.py",
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:     "--trial-id",
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:     "gitops-service-selector-fault-1m-03",
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:     "--approach",
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:     "gitops",
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:     "--inject"
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:   ],
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:   "working_directory": "/",
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:   "max_lateness_seconds": 5.0,
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:   "reference_file": "/home/ubuntu/recovery-evidence/gitops-service-selector-fault-1m-03/fault-control/backup-metadata.json",
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:   "reference": {
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:     "snapshot_started_at_utc": "2026-10-29T22:19:53.556787+00:00",
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:     "snapshot_finished_at_utc": "2026-10-29T22:19:53.950295+00:00",
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:     "snapshot_clock": "application pod UTC wall clock",
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:     "backup_records": 1000060,
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:     "latest_id": 1000060,
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:     "latest_record_stored_at": "2026-10-29T22:19:53.006+00:00",
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:     "backup_sha256": "f6c953841c11a71e0a57d71082bd0812690e2eaf72761d06837f248103f22da0",
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:     "backup_bytes": 89014272,
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:     "sqlite_integrity_verified": true,
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:     "measurement_note": "Snapshot start/end bound the backup operation; neither is an exact database commit timestamp or measured RPO.",
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:     "backup_uri": "s3://thesis-dr-backups-853377042744-eu-west-1/backups/gitops-service-selector-fault-1m-03/records-backup.sqlite3",
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:     "s3_version_id": "1n2af6wJYZTxQTSxH9VaIsXbk3ctLtN0",
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:     "source_pod": "dr-test-app-6994464d9d-92msv",
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:     "s3_download_verified": true,
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:     "download_verified_at_utc": "2026-10-29T22:20:00.267674+00:00"
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:   },
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:   "time_field": "snapshot_finished_at_utc",
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:   "delay_seconds": 300.0,
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]:   "note": "Command start is a request timestamp, not proof of fault onset or recovery."
+2026-10-29T22:20:34+00:00 ip-172-31-45-227 python3[31724]: }
+2026-10-29T22:24:54+00:00 ip-172-31-45-227 sudo[31983]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:24:54+00:00 ip-172-31-45-227 sudo[31983]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:24:54+00:00 ip-172-31-45-227 sudo[31983]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:24:54+00:00 ip-172-31-45-227 sudo[31997]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get deployments,statefulsets -o json
+2026-10-29T22:24:54+00:00 ip-172-31-45-227 sudo[31997]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:24:54+00:00 ip-172-31-45-227 sudo[31997]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:24:54+00:00 ip-172-31-45-227 sudo[32010]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:24:54+00:00 ip-172-31-45-227 sudo[32010]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:24:54+00:00 ip-172-31-45-227 sudo[32010]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:24:54+00:00 ip-172-31-45-227 sudo[32043]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr patch service dr-test-app --type=json -p '[{"op": "test", "path": "/metadata/uid", "value": "a6800fea-facd-4862-95f6-7c4387d9e489"}, {"op": "test", "path": "/spec/selector", "value": {"app": "dr-test-app"}}, {"op": "replace", "path": "/spec/selector", "value": {"app": "dr-test-app-service-fault"}}]' -o json
+2026-10-29T22:24:54+00:00 ip-172-31-45-227 sudo[32043]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:24:55+00:00 ip-172-31-45-227 sudo[32043]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:24:55+00:00 ip-172-31-45-227 python3[31980]: Service selector changed once; watching ArgoCD without imperative repair.
+2026-10-29T22:24:55+00:00 ip-172-31-45-227 sudo[32056]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:24:55+00:00 ip-172-31-45-227 sudo[32056]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:24:55+00:00 ip-172-31-45-227 sudo[32056]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:24:55+00:00 ip-172-31-45-227 sudo[32071]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:24:55+00:00 ip-172-31-45-227 sudo[32071]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:24:55+00:00 ip-172-31-45-227 sudo[32071]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:24:57+00:00 ip-172-31-45-227 sudo[32085]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:24:57+00:00 ip-172-31-45-227 sudo[32085]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:24:57+00:00 ip-172-31-45-227 sudo[32085]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:24:57+00:00 ip-172-31-45-227 sudo[32098]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:24:57+00:00 ip-172-31-45-227 sudo[32098]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:24:57+00:00 ip-172-31-45-227 sudo[32098]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:24:59+00:00 ip-172-31-45-227 sudo[32112]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:24:59+00:00 ip-172-31-45-227 sudo[32112]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:24:59+00:00 ip-172-31-45-227 sudo[32112]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:24:59+00:00 ip-172-31-45-227 sudo[32125]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:24:59+00:00 ip-172-31-45-227 sudo[32125]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:24:59+00:00 ip-172-31-45-227 sudo[32125]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:01+00:00 ip-172-31-45-227 sudo[32146]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:25:01+00:00 ip-172-31-45-227 sudo[32146]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:01+00:00 ip-172-31-45-227 sudo[32146]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:01+00:00 ip-172-31-45-227 sudo[32159]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:25:01+00:00 ip-172-31-45-227 sudo[32159]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:01+00:00 ip-172-31-45-227 sudo[32159]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:03+00:00 ip-172-31-45-227 sudo[32173]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:25:03+00:00 ip-172-31-45-227 sudo[32173]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:03+00:00 ip-172-31-45-227 sudo[32173]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:03+00:00 ip-172-31-45-227 sudo[32186]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:25:03+00:00 ip-172-31-45-227 sudo[32186]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:04+00:00 ip-172-31-45-227 sudo[32186]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:06+00:00 ip-172-31-45-227 sudo[32214]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:25:06+00:00 ip-172-31-45-227 sudo[32214]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:06+00:00 ip-172-31-45-227 sudo[32214]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:06+00:00 ip-172-31-45-227 sudo[32227]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:25:06+00:00 ip-172-31-45-227 sudo[32227]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:06+00:00 ip-172-31-45-227 sudo[32227]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:08+00:00 ip-172-31-45-227 sudo[32240]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:25:08+00:00 ip-172-31-45-227 sudo[32240]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:08+00:00 ip-172-31-45-227 sudo[32240]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:08+00:00 ip-172-31-45-227 sudo[32253]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:25:08+00:00 ip-172-31-45-227 sudo[32253]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:08+00:00 ip-172-31-45-227 sudo[32253]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:10+00:00 ip-172-31-45-227 sudo[32267]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:25:10+00:00 ip-172-31-45-227 sudo[32267]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:10+00:00 ip-172-31-45-227 sudo[32267]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:10+00:00 ip-172-31-45-227 sudo[32280]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:25:10+00:00 ip-172-31-45-227 sudo[32280]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:10+00:00 ip-172-31-45-227 sudo[32280]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:12+00:00 ip-172-31-45-227 sudo[32294]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:25:12+00:00 ip-172-31-45-227 sudo[32294]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:12+00:00 ip-172-31-45-227 sudo[32294]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:12+00:00 ip-172-31-45-227 sudo[32308]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:25:12+00:00 ip-172-31-45-227 sudo[32308]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:12+00:00 ip-172-31-45-227 sudo[32308]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:14+00:00 ip-172-31-45-227 sudo[32321]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:25:14+00:00 ip-172-31-45-227 sudo[32321]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:14+00:00 ip-172-31-45-227 sudo[32321]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:14+00:00 ip-172-31-45-227 sudo[32334]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:25:14+00:00 ip-172-31-45-227 sudo[32334]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:14+00:00 ip-172-31-45-227 sudo[32334]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:16+00:00 ip-172-31-45-227 sudo[32347]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:25:16+00:00 ip-172-31-45-227 sudo[32347]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:17+00:00 ip-172-31-45-227 sudo[32347]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:17+00:00 ip-172-31-45-227 sudo[32360]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:25:17+00:00 ip-172-31-45-227 sudo[32360]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:17+00:00 ip-172-31-45-227 sudo[32360]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:19+00:00 ip-172-31-45-227 sudo[32374]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:25:19+00:00 ip-172-31-45-227 sudo[32374]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:19+00:00 ip-172-31-45-227 sudo[32374]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:19+00:00 ip-172-31-45-227 sudo[32389]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:25:19+00:00 ip-172-31-45-227 sudo[32389]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:19+00:00 ip-172-31-45-227 sudo[32389]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:21+00:00 ip-172-31-45-227 sudo[32402]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:25:21+00:00 ip-172-31-45-227 sudo[32402]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:21+00:00 ip-172-31-45-227 sudo[32402]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:21+00:00 ip-172-31-45-227 sudo[32415]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:25:21+00:00 ip-172-31-45-227 sudo[32415]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:21+00:00 ip-172-31-45-227 sudo[32415]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:23+00:00 ip-172-31-45-227 sudo[32434]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:25:23+00:00 ip-172-31-45-227 sudo[32434]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:23+00:00 ip-172-31-45-227 sudo[32434]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:23+00:00 ip-172-31-45-227 sudo[32447]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:25:23+00:00 ip-172-31-45-227 sudo[32447]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:23+00:00 ip-172-31-45-227 sudo[32447]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:25+00:00 ip-172-31-45-227 sudo[32465]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:25:25+00:00 ip-172-31-45-227 sudo[32465]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:25+00:00 ip-172-31-45-227 sudo[32465]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:25+00:00 ip-172-31-45-227 sudo[32478]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:25:25+00:00 ip-172-31-45-227 sudo[32478]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:25+00:00 ip-172-31-45-227 sudo[32478]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:27+00:00 ip-172-31-45-227 sudo[32492]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:25:27+00:00 ip-172-31-45-227 sudo[32492]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:27+00:00 ip-172-31-45-227 sudo[32492]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:27+00:00 ip-172-31-45-227 sudo[32505]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:25:27+00:00 ip-172-31-45-227 sudo[32505]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:28+00:00 ip-172-31-45-227 sudo[32505]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:30+00:00 ip-172-31-45-227 sudo[32520]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:25:30+00:00 ip-172-31-45-227 sudo[32520]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:30+00:00 ip-172-31-45-227 sudo[32520]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:30+00:00 ip-172-31-45-227 sudo[32533]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:25:30+00:00 ip-172-31-45-227 sudo[32533]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:30+00:00 ip-172-31-45-227 sudo[32533]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:32+00:00 ip-172-31-45-227 sudo[32546]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:25:32+00:00 ip-172-31-45-227 sudo[32546]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:32+00:00 ip-172-31-45-227 sudo[32546]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:32+00:00 ip-172-31-45-227 sudo[32559]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:25:32+00:00 ip-172-31-45-227 sudo[32559]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:32+00:00 ip-172-31-45-227 sudo[32559]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:34+00:00 ip-172-31-45-227 sudo[32572]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:25:34+00:00 ip-172-31-45-227 sudo[32572]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:34+00:00 ip-172-31-45-227 sudo[32572]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:34+00:00 ip-172-31-45-227 sudo[32585]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:25:34+00:00 ip-172-31-45-227 sudo[32585]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:34+00:00 ip-172-31-45-227 sudo[32585]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:36+00:00 ip-172-31-45-227 sudo[32598]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:25:36+00:00 ip-172-31-45-227 sudo[32598]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:36+00:00 ip-172-31-45-227 sudo[32598]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:36+00:00 ip-172-31-45-227 sudo[32612]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:25:36+00:00 ip-172-31-45-227 sudo[32612]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:36+00:00 ip-172-31-45-227 sudo[32612]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:38+00:00 ip-172-31-45-227 sudo[32625]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:25:38+00:00 ip-172-31-45-227 sudo[32625]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:38+00:00 ip-172-31-45-227 sudo[32625]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:38+00:00 ip-172-31-45-227 sudo[32638]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:25:38+00:00 ip-172-31-45-227 sudo[32638]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:39+00:00 ip-172-31-45-227 sudo[32638]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:41+00:00 ip-172-31-45-227 sudo[32652]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:25:41+00:00 ip-172-31-45-227 sudo[32652]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:41+00:00 ip-172-31-45-227 sudo[32652]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:41+00:00 ip-172-31-45-227 sudo[32665]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:25:41+00:00 ip-172-31-45-227 sudo[32665]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:41+00:00 ip-172-31-45-227 sudo[32665]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:43+00:00 ip-172-31-45-227 sudo[32678]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:25:43+00:00 ip-172-31-45-227 sudo[32678]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:43+00:00 ip-172-31-45-227 sudo[32678]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:43+00:00 ip-172-31-45-227 sudo[32692]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:25:43+00:00 ip-172-31-45-227 sudo[32692]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:43+00:00 ip-172-31-45-227 sudo[32692]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:45+00:00 ip-172-31-45-227 sudo[32705]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:25:45+00:00 ip-172-31-45-227 sudo[32705]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:45+00:00 ip-172-31-45-227 sudo[32705]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:45+00:00 ip-172-31-45-227 sudo[32718]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:25:45+00:00 ip-172-31-45-227 sudo[32718]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:45+00:00 ip-172-31-45-227 sudo[32718]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:47+00:00 ip-172-31-45-227 sudo[32731]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:25:47+00:00 ip-172-31-45-227 sudo[32731]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:47+00:00 ip-172-31-45-227 sudo[32731]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:47+00:00 ip-172-31-45-227 sudo[32744]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:25:47+00:00 ip-172-31-45-227 sudo[32744]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:47+00:00 ip-172-31-45-227 sudo[32744]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:49+00:00 ip-172-31-45-227 sudo[32758]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:25:49+00:00 ip-172-31-45-227 sudo[32758]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:49+00:00 ip-172-31-45-227 sudo[32758]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:49+00:00 ip-172-31-45-227 sudo[32771]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:25:49+00:00 ip-172-31-45-227 sudo[32771]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:49+00:00 ip-172-31-45-227 sudo[32771]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:51+00:00 ip-172-31-45-227 sudo[32785]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:25:51+00:00 ip-172-31-45-227 sudo[32785]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:52+00:00 ip-172-31-45-227 sudo[32785]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:52+00:00 ip-172-31-45-227 sudo[32798]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:25:52+00:00 ip-172-31-45-227 sudo[32798]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:52+00:00 ip-172-31-45-227 sudo[32798]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:54+00:00 ip-172-31-45-227 sudo[32811]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:25:54+00:00 ip-172-31-45-227 sudo[32811]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:54+00:00 ip-172-31-45-227 sudo[32811]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:54+00:00 ip-172-31-45-227 sudo[32824]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:25:54+00:00 ip-172-31-45-227 sudo[32824]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:54+00:00 ip-172-31-45-227 sudo[32824]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:56+00:00 ip-172-31-45-227 sudo[32837]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:25:56+00:00 ip-172-31-45-227 sudo[32837]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:56+00:00 ip-172-31-45-227 sudo[32837]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:56+00:00 ip-172-31-45-227 sudo[32851]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:25:56+00:00 ip-172-31-45-227 sudo[32851]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:56+00:00 ip-172-31-45-227 sudo[32851]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:58+00:00 ip-172-31-45-227 sudo[32864]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:25:58+00:00 ip-172-31-45-227 sudo[32864]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:58+00:00 ip-172-31-45-227 sudo[32864]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:25:58+00:00 ip-172-31-45-227 sudo[32878]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:25:58+00:00 ip-172-31-45-227 sudo[32878]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:25:58+00:00 ip-172-31-45-227 sudo[32878]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:26:00+00:00 ip-172-31-45-227 sudo[32897]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-10-29T22:26:00+00:00 ip-172-31-45-227 sudo[32897]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:26:00+00:00 ip-172-31-45-227 sudo[32897]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:26:00+00:00 ip-172-31-45-227 sudo[32911]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get application dr-test-app -o json
+2026-10-29T22:26:00+00:00 ip-172-31-45-227 sudo[32911]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-10-29T22:26:00+00:00 ip-172-31-45-227 sudo[32911]: pam_unix(sudo:session): session closed for user root
+2026-10-29T22:26:00+00:00 ip-172-31-45-227 python3[31980]: Selector restored and ArgoCD Synced/Healthy. No repair command was run by this script.
+2026-10-29T22:26:01+00:00 ip-172-31-45-227 python3[31724]: {
+2026-10-29T22:26:01+00:00 ip-172-31-45-227 python3[31724]:   "outcome": "command_succeeded",
+2026-10-29T22:26:01+00:00 ip-172-31-45-227 python3[31724]:   "scheduled_at_utc": "2026-10-29T22:24:53.950295+00:00",
+2026-10-29T22:26:01+00:00 ip-172-31-45-227 python3[31724]:   "command_started_at_utc": "2026-10-29T22:24:53.950605+00:00",
+2026-10-29T22:26:01+00:00 ip-172-31-45-227 python3[31724]:   "command_finished_at_utc": "2026-10-29T22:26:01.001808+00:00",
+2026-10-29T22:26:01+00:00 ip-172-31-45-227 python3[31724]:   "exit_code": 0,
+2026-10-29T22:26:01+00:00 ip-172-31-45-227 python3[31724]:   "lateness_seconds": 0.000127,
+2026-10-29T22:26:01+00:00 ip-172-31-45-227 python3[31724]:   "pid": 31980,
+2026-10-29T22:26:01+00:00 ip-172-31-45-227 python3[31724]:   "finished_at_utc": "2026-10-29T22:26:01.005169+00:00"
+2026-10-29T22:26:01+00:00 ip-172-31-45-227 python3[31724]: }
+2026-10-29T22:26:01+00:00 ip-172-31-45-227 systemd[1]: thesis-gitops-service-selector-fault-1m-03-control.service: Deactivated successfully.
+2026-10-29T22:26:01+00:00 ip-172-31-45-227 systemd[1]: thesis-gitops-service-selector-fault-1m-03-control.service: Consumed 33.057s CPU time.
