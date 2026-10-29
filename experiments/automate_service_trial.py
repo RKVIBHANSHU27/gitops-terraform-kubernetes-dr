@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Coordinate one baseline Service trial across server and observer via S3.
+"""Coordinate one Service-selector trial across server and observer via S3.
 
 Preview is the default. Run --execute once on each host, in separate terminals.
 The existing scripts own the dataset reset, backup, fault, and recovery checks.
@@ -20,6 +20,11 @@ REPO = Path('/home/ubuntu/gitops-terraform-kubernetes-dr')
 BUCKET = 'thesis-dr-backups-853377042744-eu-west-1'
 REGION = 'eu-west-1'
 SEED_HASH = 'cd395385b7a27a14c48fdffbf42669e7426973f0ab0bb2ad69e6c0eb8de0b617'
+REVISION = '855a3412883f48306c9cdc10e1be07bf7ced99fa'
+ARGO_DEPLOYMENTS = ('argocd-redis', 'argocd-repo-server', 'argocd-server',
+                    'argocd-applicationset-controller', 'argocd-dex-server',
+                    'argocd-notifications-controller')
+ARGO_CONTROLLER = 'argocd-application-controller'
 
 
 # Run a local trial command and stop immediately if that command fails
@@ -142,8 +147,101 @@ def prepare(trial, role):
     if directory.exists():
         raise RuntimeError(f'{directory} exists; never overwrite or resume automatically')
     run(sys.executable, 'experiments/prepare_service_trial.py', '--trial-id', trial,
-        '--approach', 'baseline', '--role', role, '--prepare')
+        '--approach', trial.split('-', 1)[0], '--role', role, '--prepare')
     return directory
+
+
+# Check the Application identity before changing its sync policy.
+def pinned_gitops_application(app):
+    spec = app['spec']
+    source = spec['source']
+    if (source.get('targetRevision') != REVISION
+            or source.get('repoURL') != 'https://github.com/RKVIBHANSHU27/gitops-terraform-kubernetes-dr.git'
+            or source.get('path') != 'kubernetes'
+            or source.get('directory', {}).get('include') != 'app.yaml'
+            or spec.get('destination') != {'server': 'https://kubernetes.default.svc',
+                                           'namespace': 'thesis-dr'}):
+        raise RuntimeError('GitOps Application source or destination differs from the protocol')
+
+
+# Check the pinned Application and every controller before admitting a GitOps trial
+def gitops_ready():
+    app = json.loads(run('sudo', 'k3s', 'kubectl', '-n', 'argocd', 'get',
+                         'application/dr-test-app', '-o', 'json', capture=True))
+    pinned_gitops_application(app)
+    policy = app['spec'].get('syncPolicy', {}).get('automated', {})
+    if (policy.get('enabled') is not True or policy.get('prune') is not False
+            or policy.get('selfHeal') is not True):
+        raise RuntimeError('GitOps Application policy differs from the protocol')
+    status = app.get('status', {})
+    if (status.get('sync', {}).get('status') != 'Synced'
+            or status.get('sync', {}).get('revision') != REVISION
+            or status.get('health', {}).get('status') != 'Healthy'
+            or app.get('operation')
+            or status.get('operationState', {}).get('phase') in ('Running', 'Terminating')
+            or any(c.get('type', '').endswith('Error') for c in status.get('conditions', []))):
+        raise RuntimeError('GitOps Application is not Synced and Healthy at the pinned revision')
+    resources = json.loads(run('sudo', 'k3s', 'kubectl', '-n', 'argocd',
+                               'get', 'deployments,statefulsets', '-o', 'json', capture=True))
+    names = set(ARGO_DEPLOYMENTS) | {ARGO_CONTROLLER}
+    controllers = {item['metadata']['name']: item for item in resources['items']}
+    if not names <= controllers.keys():
+        raise RuntimeError('An ArgoCD controller is missing')
+    for name in names:
+        item = controllers[name]
+        if (item['spec'].get('replicas', 1) != 1
+                or item.get('status', {}).get('readyReplicas', 0) != 1
+                or item.get('status', {}).get('observedGeneration', 0)
+                < item['metadata'].get('generation', 1)):
+            raise RuntimeError(f'ArgoCD controller is not ready: {name}')
+    return app, resources
+
+
+# Keep ArgoCD stopped during the reset, then enable it before the writer starts
+def activate_gitops(directory):
+    activation = directory / 'gitops-activation'
+    activation.mkdir(exist_ok=False)
+    (activation / 'started-at.txt').write_text(datetime.now(timezone.utc).isoformat() + '\n')
+    kube = ('sudo', 'k3s', 'kubectl', '-n', 'argocd')
+    app = json.loads(run(*kube, 'get', 'application/dr-test-app', '-o', 'json', capture=True))
+    pinned_gitops_application(app)
+    policy = app['spec'].get('syncPolicy', {}).get('automated', {})
+    if policy.get('enabled') is not False or policy.get('selfHeal') is not False:
+        raise RuntimeError('ArgoCD was not disabled after the seed reset')
+    (activation / 'application-before.json').write_text(json.dumps(app, indent=2) + '\n')
+    resources = json.loads(run(*kube, 'get', 'deployments,statefulsets,pods', '-o', 'json', capture=True))
+    (activation / 'controllers-before.json').write_text(json.dumps(resources, indent=2) + '\n')
+    names = set(ARGO_DEPLOYMENTS) | {ARGO_CONTROLLER}
+    controllers = {item['metadata']['name']: item for item in resources['items']
+                   if item['kind'] in ('Deployment', 'StatefulSet')}
+    if (not names <= controllers.keys()
+            or any(item['kind'] == 'Pod' for item in resources['items'])
+            or any(item['spec'].get('replicas', 1) != 0 for item in controllers.values())):
+        raise RuntimeError('ArgoCD controllers must be stopped before activation')
+    # Readiness still depends on the existing repo credential, not a new secret.
+    run(*kube, 'get', 'secret/thesis-repo', '-o', 'name')
+    # Apply only the intended sync policy, keep the pinned source and destination.
+    patch = json.dumps({'spec': {'syncPolicy': {'automated': {
+        'enabled': True, 'prune': False, 'selfHeal': True}}}})
+    run(*kube, 'patch', 'application/dr-test-app', '--type=merge', '-p', patch)
+    for name in ARGO_DEPLOYMENTS:
+        run(*kube, 'scale', f'deployment/{name}', '--replicas=1')
+    run(*kube, 'scale', f'statefulset/{ARGO_CONTROLLER}', '--replicas=1')
+    # Wait for the same seven components required by the fault controller.
+    deadline = time.monotonic() + 300
+    last_error = 'ArgoCD has not become ready'
+    while time.monotonic() < deadline:
+        try:
+            app, resources = gitops_ready()
+            (activation / 'application-after.json').write_text(json.dumps(app, indent=2) + '\n')
+            (activation / 'controllers-after.json').write_text(json.dumps(resources, indent=2) + '\n')
+            (activation / 'completed-at.txt').write_text(datetime.now(timezone.utc).isoformat() + '\n')
+            print('GitOps Synced/Healthy with seven ready controllers.', flush=True)
+            return
+        except (RuntimeError, subprocess.CalledProcessError) as exc:
+            last_error = str(exc)
+            time.sleep(2)
+    raise RuntimeError(f'ArgoCD did not become ready in five minutes: {last_error}')
 
 
 # Prepare and reset the server then arm the existing backup/fault controller.
@@ -156,6 +254,8 @@ def server(trial):
     run('bash', 'scripts/reset-service-dataset.sh', trial, '--execute')
     proof = directory / 'seed-verification.json'
     check_seed(proof)
+    if trial.startswith('gitops-'):
+        activate_gitops(directory)
     # The observer fetches this immutable proof before starting its services.
     run('aws', 's3api', 'put-object', '--bucket', BUCKET,
         '--key', f'backups/{trial}/seed-verification.json', '--body', str(proof),
@@ -185,7 +285,7 @@ def observer(trial):
     key = f'backups/{trial}/seed-verification.json'
     deadline = time.monotonic() + 1800
     proof = directory / 'seed-verification.json'
-    # Download and check the server's immutable seed verification.
+    # Download and check the servers immutable seed verification.
     while time.monotonic() < deadline:
         result = subprocess.run(['aws', 's3api', 'get-object', '--bucket', BUCKET,
                                  '--key', key, '--region', REGION, str(proof) + '.partial'],
@@ -208,7 +308,7 @@ def observer(trial):
     for role in ('observer', 'relay'):
         if not unit_active(trial, role):
             raise RuntimeError(f'{role} unit is not active; no writer started')
-    # Tell the server it can arm; wait for its response before any writes.
+    # Tell the server it can arm, wait for its response before any writes.
     publish(trial, 'observer-started')
     print('Observer running; waiting for server controller.', flush=True)
     wait_marker(trial, 'server-started')
@@ -238,22 +338,22 @@ def observer(trial):
     raise RuntimeError('No timing result within 25 minutes; inspect services and keep all evidence')
 
 
-# Keep preview as the default and confine the pilot to baseline Service IDs
+# Keep preview as the default and accept only formal Service-selector trial IDs.
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--trial-id', required=True)
     parser.add_argument('--role', choices=('server', 'observer'), required=True)
     parser.add_argument('--execute', action='store_true')
     args = parser.parse_args()
-    if not re.fullmatch(r'baseline-service-selector-fault-1m-[0-9]{2,3}', args.trial_id):
-        parser.error('This pilot supports baseline Service trial IDs without retries')
+    if not re.fullmatch(r'(?:baseline|gitops)-service-selector-fault-1m-[0-9]{2,3}', args.trial_id):
+        parser.error('Only formal Service-selector trial IDs without retries are supported')
     if not args.execute:
         print(f'PREVIEW: {args.role} for {args.trial_id}. No files, services, writes or faults started.')
-        print('Server: prepare -> reset/verify seed -> publish proof -> wait observer -> arm controller.')
+        print('Server: prepare -> reset/verify seed -> enable ArgoCD for GitOps -> wait observer -> arm controller.')
         print('Observer: prepare -> wait seed -> start observer/relay -> wait server -> start writer -> report timing.')
         print('Run both roles in separate terminals; complete post-run checks and evidence archival afterward.')
         return 0
-    # Execute one host role, preserve all partial evidence if it stops.
+    # Execute one host role, preserve all partial evidence if it stops
     try:
         (server if args.role == 'server' else observer)(args.trial_id)
         return 0

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Finish a baseline Service trial using the existing experiment tools.
+"""Finish a baseline or GitOps Service trial using the existing experiment tools.
 
 Preview is the default. Run server, then observer with --execute.
 Download, CloudWatch export, Git review and commit remain manual on Windows.
@@ -61,7 +61,7 @@ def unused_prefix(trial, side, root=False):
 
 # Upload the trials small evidence files after the checks have passed.
 def archive(trial, side, directory, root=False):
-    # Keep archives away from the live handoff keys; never overwrite a prior archive.
+    # Keep archives away from the live handoff keys, never overwrite a prior archive.
     unused_prefix(trial, side, root)
     args = ['aws', 's3', 'cp', str(directory) + '/', s3(trial, side),
             '--recursive', '--exclude', '*.sqlite3',
@@ -91,17 +91,33 @@ def save_journal(trial, directory, side):
     path.write_text(result.stdout)
 
 
-# Confirm the fault and repair before collecting configuration evidence.
+# Confirm the fault and the approach specific recovery before checking configuration.
 def server(trial):
     directory = Path.home() / 'recovery-evidence' / trial
     fault = directory / 'fault-control'
     requested = read(fault / 'fault-requested.json')
     confirmed = read(fault / 'fault-confirmed.json')
-    repair = read(fault / 'repair-result.json')
+    lateness = requested.get('lateness_seconds', 99)
     if (not requested.get('at_utc') or not confirmed.get('response_received_at_utc')
-            or repair.get('selector_restored') is not True
-            or requested.get('lateness_seconds', 99) > 5):
-        raise RuntimeError('Fault, schedule, or repair proof incomplete')
+            or not isinstance(lateness, (int, float)) or not 0 <= lateness <= 5):
+        raise RuntimeError('Fault or schedule proof incomplete')
+    if trial.startswith('gitops-'):
+        # Require the controllers observation of ArgoCD reconciliation.
+        result = read(fault / 'reconciliation-result.json')
+        observation = read(fault / 'selector-restored-observation.json')
+        app = read(fault / 'argocd-after.json')
+        if (result.get('outcome') != 'selector_restored_and_argocd_synced'
+                or result.get('imperative_repair_performed') is not False
+                or not observation.get('observed_at_utc')
+                or (fault / 'repair-result.json').exists()
+                or app.get('status', {}).get('sync', {}).get('revision') != REVISION
+                or app.get('status', {}).get('sync', {}).get('status') != 'Synced'
+                or app.get('status', {}).get('health', {}).get('status') != 'Healthy'):
+            raise RuntimeError('GitOps reconciliation proof incomplete')
+    else:
+        repair = read(fault / 'repair-result.json')
+        if repair.get('selector_restored') is not True:
+            raise RuntimeError('Baseline repair proof incomplete')
     # A restored selector alone is insufficient if the controller exited with an error
     unit = f'thesis-{trial}-control.service'
     result = run('systemctl', 'show', unit, '-p', 'Result', capture=True)
@@ -192,12 +208,12 @@ def observer(trial):
         '--start', start.isoformat(), '--end', finish.isoformat(), '--step', '10',
         '--output-dir', str(output))
     if read(output / 'metadata.json').get('outcome') != 'exported':
-        raise RuntimeError('Prometheus export has issues, preserve its output')
+        raise RuntimeError('Prometheus export has issues; preserve its output')
     # The observer archive includes the raw attempts and measured recovery result.
     save_journal(trial, directory, 'observer')
     save_revision(directory)
     archive(trial, 'observer', directory)
-    print('Observer checks passed and evidence archived, download the evidence manually on Windows.')
+    print('Observer checks passed and evidence archived; run laptop finalizer.')
 
 
 # Preview first, execution requires an explicit flag on each host.
@@ -207,11 +223,11 @@ def main():
     parser.add_argument('--role', choices=('server', 'observer'), required=True)
     parser.add_argument('--execute', action='store_true')
     args = parser.parse_args()
-    if not re.fullmatch(r'baseline-service-selector-fault-1m-[0-9]{2,3}', args.trial_id):
-        parser.error('Only baseline Service trial IDs are supported')
+    if not re.fullmatch(r'(?:baseline|gitops)-service-selector-fault-1m-[0-9]{2,3}', args.trial_id):
+        parser.error('Only formal Service-selector trial IDs without retries are supported')
     if not args.execute:
         print(f'PREVIEW: {args.role} for {args.trial_id}; no files, writes or uploads.')
-        print('Server: verify repair and configuration, capture logs, archive to S3.')
+        print('Server: verify repair/reconciliation and configuration, capture logs, archive to S3.')
         print('Observer: compare writes, verify new write/read, export Prometheus, archive to S3.')
         print('Download, CloudWatch export, staging and commit are manual on Windows.')
         return 0
