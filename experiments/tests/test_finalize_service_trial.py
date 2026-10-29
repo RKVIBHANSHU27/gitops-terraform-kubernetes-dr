@@ -67,6 +67,77 @@ class FinalizerChecks(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, 'Writer has not finished'):
                     f.observer(trial)
 
+    # A verified no-outage run is valid evidence even though its RTO is null.
+    def test_observer_no_outage_reaches_writer_check(self):
+        trial = 'gitops-service-selector-fault-1m-02'
+        with tempfile.TemporaryDirectory() as tmp, patch.object(Path, 'home', return_value=Path(tmp)):
+            folder = Path(tmp) / 'recovery-evidence' / trial
+            (folder / 'measurement').mkdir(parents=True)
+            (folder / 'measurement/timing.json').write_text(json.dumps({
+                'outcome': 'no_outage_observed', 'observed_recovery_seconds': None}))
+            (folder / 'measurement/verification.json').write_text(json.dumps({
+                'backup_records_verified': True,
+                'verification_context': 'end_of_observation_window'}))
+            (folder / 'acknowledgements.csv.attempts.jsonl').write_text(
+                json.dumps({'event': 'ack'}) + '\n')
+            with patch.object(f, 'run', side_effect=AssertionError):
+                with self.assertRaisesRegex(RuntimeError, 'Writer has not finished'):
+                    f.observer(trial)
+
+    # Complete the no-outage finalizer without AWS or a live application.
+    def test_observer_no_outage_uses_window_end_for_monitoring(self):
+        trial = 'gitops-service-selector-fault-1m-02'
+        with tempfile.TemporaryDirectory() as tmp, patch.object(Path, 'home', return_value=Path(tmp)):
+            directory = Path(tmp) / 'recovery-evidence' / trial
+            (directory / 'measurement').mkdir(parents=True)
+            (directory / 'measurement/timing.json').write_text(json.dumps({
+                'outcome': 'no_outage_observed', 'observed_recovery_seconds': None,
+                'recovery_verified_at_utc': None,
+                'observer_finished_at_utc': '2020-10-29T20:15:00+00:00'}))
+            (directory / 'measurement/verification.json').write_text(json.dumps({
+                'backup_records_verified': True,
+                'verification_context': 'end_of_observation_window'}))
+            (directory / 'acknowledgements.csv.attempts.jsonl').write_text(
+                json.dumps({'event': 'run_end', 'acknowledged': 1, 'unacknowledged': 0}) + '\n')
+            (directory / 'writer-start.json').write_text(json.dumps({
+                'at': '2020-10-29T20:00:00+00:00'}))
+            (directory / 'acknowledgements.csv').write_text('client_ref,id,stored_at,ack_at,value\n')
+            (Path(tmp) / 'recovery-control').mkdir()
+            (Path(tmp) / 'recovery-control/app-url.txt').write_text('http://example.invalid')
+            exported = []
+
+            def fake_run(*command, **kwargs):
+                if 'fault-requested.json' in ' '.join(map(str, command)):
+                    (directory / 'fault-requested.json').write_text(json.dumps({
+                        'at_utc': '2020-10-29T20:05:00+00:00'}))
+                elif 'compare.py' in ' '.join(map(str, command)):
+                    (directory / 'data-loss.json').write_text(json.dumps({
+                        'outcome': 'no_observed_loss'}))
+                elif 'write_load.py' in ' '.join(map(str, command)):
+                    (directory / 'post-recovery-write.csv').write_text(
+                        'client_ref,id,stored_at,ack_at,value\nref,1,t,a,v\n')
+                elif 'export_monitoring.py' in ' '.join(map(str, command)):
+                    exported.extend(command)
+                    output = directory / 'monitoring/prometheus'
+                    output.mkdir(parents=True)
+                    (output / 'metadata.json').write_text(json.dumps({'outcome': 'exported'}))
+
+            class ReadResponse:
+                status = 200
+                def __enter__(self):
+                    return self
+                def __exit__(self, *args):
+                    return False
+                def read(self):
+                    return b'{"record":{"client_ref":"ref","id":1,"stored_at":"t","value":"v"}}'
+
+            with patch.object(f, 'run', side_effect=fake_run), \
+                 patch.object(f, 'urlopen', return_value=ReadResponse()), \
+                 patch.object(f, 'save_journal'), patch.object(f, 'save_revision'), \
+                 patch.object(f, 'archive'):
+                f.observer(trial)
+            self.assertIn('2020-10-29T20:16:00+00:00', exported)
+
     # GitOps must have a confirmed ArgoCD observation, never a manual repair.
     def test_server_rejects_incomplete_gitops_reconciliation(self):
         trial = 'gitops-service-selector-fault-1m-01'

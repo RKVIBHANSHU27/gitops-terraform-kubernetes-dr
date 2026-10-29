@@ -32,15 +32,12 @@ def read_url(path):
     return url
 
 
-# Fetch and decode a JSON response with a request timeout.
-def fetch(url, endpoint, timeout):
-    with urlopen(url + endpoint, timeout=timeout) as response:
-        return json.load(response)
-
-
-# Require the expected healthy application response.
-def check_health(url, timeout):
-    result = fetch(url, "/healthz", timeout)
+# Require the expected response and retain its HTTP status for probe evidence.
+def check_health(url, timeout, status_out=None):
+    with urlopen(url + "/healthz", timeout=timeout) as response:
+        if status_out is not None:
+            status_out["http_status"] = response.status
+        result = json.load(response)
     if not isinstance(result, dict) or result.get("status") != "ok":
         raise ValueError("Health endpoint did not report status ok.")
 
@@ -75,6 +72,7 @@ def observe(args, backup, backup_count, backup_hash):
         "backup_records": backup_count,
         "verification_method": "streamed-json-disk-index-v1",
         "poll_interval_seconds": args.interval,
+        "poll_interval_definition": "Delay after each completed probe; timestamps show the actual spacing.",
         "request_timeout_seconds": args.timeout,
         "required_healthy_probes": args.successes,
         "outcome": "monitoring",
@@ -129,18 +127,23 @@ def observe(args, backup, backup_count, backup_hash):
                     url = current_url
                     healthy_streak = 0
 
-                # Measure one health request and retain its timestamps.
+                # Measure one health request and retain its timestamps
                 probe_started = utc_now()
                 probe_clock = time.monotonic()
                 healthy = True
+                status_out = {"http_status": None}
                 try:
-                    check_health(url, args.timeout)
+                    check_health(url, args.timeout, status_out)
                 except (OSError, HTTPException, ValueError, TypeError) as exc:
                     healthy = False
                     error_type = type(exc).__name__
+                    # HTTPError carries a status; transport errors have no HTTP response.
+                    if status_out["http_status"] is None:
+                        status_out["http_status"] = getattr(exc, "code", None)
                 probe_finished = utc_now()
                 probe_finished_clock = time.monotonic()
-                details = {"url": url, "started_at_utc": probe_started,
+                details = {"url": url, "http_status": status_out["http_status"],
+                           "started_at_utc": probe_started,
                            "finished_at_utc": probe_finished,
                            "duration_seconds": round(probe_finished_clock - probe_clock, 6)}
 
@@ -189,8 +192,31 @@ def observe(args, backup, backup_count, backup_hash):
                                 healthy_streak = 0
                 time.sleep(args.interval)
             else:
-                # Distinguish a missed outage from an outage without observed recovery.
-                result["outcome"] = "no_outage_observed" if failed_at is None else "recovery_not_observed"
+                # Verify the backup records at the end even if HTTP never failed.
+                if failed_at is None:
+                    result["outcome"] = "no_outage_observed"
+                    pending = args.output_dir / "recovered-records.partial.json"
+                    try:
+                        pending.unlink(missing_ok=True)
+                        verification = verify_url(backup, url, args.timeout, pending)
+                        if verification["backup_records_verified"]:
+                            checked_at = utc_now()
+                            verification.update(checked_at_utc=checked_at,
+                                                backup_sha256=backup_hash,
+                                                fields_checked=list(FIELDS),
+                                                verification_context="end_of_observation_window")
+                            pending.rename(args.output_dir / "recovered-records.json")
+                            save_json(args.output_dir / "verification.json", verification)
+                            event("end_of_window_records_verified", url=url)
+                        else:
+                            result["outcome"] = "end_of_window_records_not_verified"
+                            event("end_of_window_records_not_verified", url=url)
+                    except (OSError, HTTPException, ValueError, KeyError, TypeError) as exc:
+                        result["outcome"] = "end_of_window_verification_error"
+                        event("end_of_window_verification_error", url=url,
+                              error_type=type(exc).__name__)
+                else:
+                    result["outcome"] = "recovery_not_observed"
         except KeyboardInterrupt:
             result["outcome"] = "interrupted"
         except Exception as exc:
@@ -216,7 +242,7 @@ def main():
     parser.add_argument("--backup", required=True, type=Path, help="Local copy of the SQLite recovery backup")
     parser.add_argument("--sha256", required=True, help="Expected backup SHA-256")
     parser.add_argument("--output-dir", required=True, type=Path, help="New evidence directory outside the cluster")
-    parser.add_argument("--interval", type=float, default=2.0)
+    parser.add_argument("--interval", type=float, default=0.5)
     parser.add_argument("--timeout", type=float, default=5.0)
     parser.add_argument("--successes", type=int, default=3)
     parser.add_argument("--max-seconds", type=float, default=7200.0)

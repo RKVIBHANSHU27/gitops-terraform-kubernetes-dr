@@ -150,8 +150,14 @@ def observer(trial):
     directory = Path.home() / 'recovery-evidence' / trial
     timing = read(directory / 'measurement/timing.json')
     verification = read(directory / 'measurement/verification.json')
-    if timing.get('outcome') != 'recovered' or not verification.get('backup_records_verified'):
-        raise RuntimeError('Recovery or backup-record verification did not pass')
+    if (timing.get('outcome') not in ('recovered', 'no_outage_observed')
+            or not verification.get('backup_records_verified')):
+        raise RuntimeError('Measurement or backup-record verification did not pass')
+    # A no-outage run has no RTO, but its end-of-window data can still be checked.
+    if (timing['outcome'] == 'no_outage_observed'
+            and (timing.get('observed_recovery_seconds') is not None
+                 or verification.get('verification_context') != 'end_of_observation_window')):
+        raise RuntimeError('No-outage measurement lacks an end-of-window verification')
     # Wait for the writer's final event before interpreting acknowledgement counts.
     attempts = directory / 'acknowledgements.csv.attempts.jsonl'
     end = json.loads(attempts.read_text().splitlines()[-1])
@@ -197,7 +203,9 @@ def observer(trial):
 
     # Export a window around the whole fault including before and after samples.
     start = datetime.fromisoformat(read(directory / 'writer-start.json')['at']) - timedelta(seconds=60)
-    finish = datetime.fromisoformat(timing['recovery_verified_at_utc']) + timedelta(seconds=60)
+    finished_at = (timing['recovery_verified_at_utc'] if timing['outcome'] == 'recovered'
+                   else timing['observer_finished_at_utc'])
+    finish = datetime.fromisoformat(finished_at) + timedelta(seconds=60)
     # The finalizer starts after measurement, so a short monitoring tail may
     # still be in the future. Wait without changing the measurement result.
     while finish > datetime.now(timezone.utc):

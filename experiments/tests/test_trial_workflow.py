@@ -175,7 +175,7 @@ class WorkflowTest(unittest.TestCase):
         self.assertTrue(self.events()[-1]["stop_requested"])
 
     # Start a local observer with a temporary reference backup.
-    def observer(self):
+    def observer(self, *extra):
         import hashlib
         backup = self.root / "backup.sqlite3"
         with closing(sqlite3.connect(backup)) as db, db:
@@ -185,7 +185,7 @@ class WorkflowTest(unittest.TestCase):
         return self.run_tool("measure_recovery.py", "--url-file", self.url_file, "--backup", backup,
                              "--sha256", digest, "--output-dir", self.root / "measurement",
                              "--interval", "0.03", "--timeout", "1", "--successes", "2",
-                             "--max-seconds", "5", background=True)
+                              "--max-seconds", "5", *extra, background=True)
 
     # Exercise readiness, outage detection and verified recovery locally.
     def test_observer_ready_then_outage_then_verified_recovery(self):
@@ -202,6 +202,28 @@ class WorkflowTest(unittest.TestCase):
         result = json.loads((output / "timing.json").read_text())
         self.assertEqual(result["outcome"], "recovered")
         self.assertGreater(result["observed_recovery_seconds"], 0)
+        probes = [json.loads(line) for line in (output / "probes.jsonl").read_text().splitlines()]
+        # Keep the HTTP status alongside every completed request and its timing.
+        healthy = next(row for row in probes if row["event"] == "healthy")
+        failed = next(row for row in probes if row["event"] == "unhealthy")
+        self.assertEqual(healthy["http_status"], 200)
+        self.assertEqual(failed["http_status"], 503)
+        self.assertIn("started_at_utc", failed)
+        self.assertIn("finished_at_utc", failed)
+
+    # A no-outage run retains a null RTO and verifies data after the observation window.
+    def test_observer_no_outage_still_verifies_backup_records(self):
+        child = self.observer("--max-seconds", "0.15")
+        stdout, stderr = child.communicate(timeout=5)
+        self.assertNotEqual(child.returncode, 0)
+        output = self.root / "measurement"
+        result = json.loads((output / "timing.json").read_text())
+        verification = json.loads((output / "verification.json").read_text())
+        self.assertEqual(result["outcome"], "no_outage_observed")
+        self.assertIsNone(result["observed_recovery_seconds"])
+        self.assertTrue(verification["backup_records_verified"])
+        self.assertEqual(verification["verification_context"], "end_of_observation_window")
+        self.assertTrue((output / "recovered-records.json").exists())
 
     # Check that an interrupted observer still saves its outcome.
     @unittest.skipIf(sys.platform == "win32", "POSIX systemd SIGTERM behaviour")

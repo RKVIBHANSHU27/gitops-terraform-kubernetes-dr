@@ -135,7 +135,7 @@ python3 -u experiments/measure_recovery.py \
     --backup "$trial_dir/backup/records-backup.sqlite3" \
     --sha256 "$expected_hash" \
     --output-dir "$trial_dir/measurement" \
-    --interval 2 --timeout 5 --successes 3 \
+    --interval 0.5 --timeout 5 --successes 3 \
     --max-seconds 900
 '''
 
@@ -332,7 +332,7 @@ def main():
         "application_revision": control.REVISION,
         "backup_delay_seconds": 60, "fault_after_snapshot_seconds": 300,
         "max_fault_lateness_seconds": 5,
-        "observer_interval_seconds": 2, "observer_timeout_seconds": 5,
+        "observer_interval_seconds": 0.5, "observer_timeout_seconds": 5,
         "healthy_probes_required": 3, "observer_max_seconds": 900,
         "writer_interval_seconds": 1, "writer_max_seconds": 1200,
         "files": sorted(prepared), "directory": str(control.TRIAL),
