@@ -1,0 +1,5 @@
+{
+    "formal_result":  "GitOps Service selector run 02",
+    "probe_interval_seconds":  0.5,
+    "evidence_trial_id":  "gitops-service-selector-fault-1m-02"
+}
