@@ -1,0 +1,35 @@
+{
+  "scheduled_at_utc": "2026-10-30T23:44:33.985108+00:00",
+  "command": [
+    "/usr/bin/python3",
+    "/home/ubuntu/gitops-terraform-kubernetes-dr/experiments/service_trial_control.py",
+    "--trial-id",
+    "gitops-service-selector-fault-1m-06",
+    "--approach",
+    "gitops",
+    "--inject"
+  ],
+  "working_directory": "/",
+  "max_lateness_seconds": 5.0,
+  "reference_file": "/home/ubuntu/recovery-evidence/gitops-service-selector-fault-1m-06/fault-control/backup-metadata.json",
+  "reference": {
+    "snapshot_started_at_utc": "2026-10-30T23:39:33.602881+00:00",
+    "snapshot_finished_at_utc": "2026-10-30T23:39:33.985108+00:00",
+    "snapshot_clock": "application pod UTC wall clock",
+    "backup_records": 1000060,
+    "latest_id": 1000060,
+    "latest_record_stored_at": "2026-10-30T23:39:33.000+00:00",
+    "backup_sha256": "4a0601dcefb4f0b70833e99c1d93af2c8040456231f0f70e256684ea9660c77c",
+    "backup_bytes": 89014272,
+    "sqlite_integrity_verified": true,
+    "measurement_note": "Snapshot start/end bound the backup operation; neither is an exact database commit timestamp or measured RPO.",
+    "backup_uri": "s3://thesis-dr-backups-853377042744-eu-west-1/backups/gitops-service-selector-fault-1m-06/records-backup.sqlite3",
+    "s3_version_id": "TYUgg._Y_wXUhxaV4NkVAtOXelKLz5VV",
+    "source_pod": "dr-test-app-6994464d9d-qqs9p",
+    "s3_download_verified": true,
+    "download_verified_at_utc": "2026-10-30T23:39:40.130408+00:00"
+  },
+  "time_field": "snapshot_finished_at_utc",
+  "delay_seconds": 300.0,
+  "note": "Command start is a request timestamp, not proof of fault onset or recovery."
+}

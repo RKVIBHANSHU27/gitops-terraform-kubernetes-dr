@@ -1,0 +1,7 @@
+﻿{
+    "trial_id":  "gitops-service-selector-fault-1m-06",
+    "observation":  "Server SSH terminal closed while waiting for observer. The verified seed and ArgoCD remained ready. A detached continuation completed the original server handoff before the observer workload and scheduled fault.",
+    "analysis_note":  "The additional pre-fault wait allowed more time after ArgoCD startup sync. Retain the measured result and disclose this setup difference in comparisons.",
+    "measurement_outcome":  "recovered",
+    "observed_recovery_seconds":  23.468018
+}

@@ -1,0 +1,11 @@
+Waiting for Trial 06 observer marker.
+Running as unit: thesis-gitops-service-selector-fault-1m-06-backup.service; invocation ID: aa459e41a6c249a4a72bb5d752e1db1d
+Running as unit: thesis-gitops-service-selector-fault-1m-06-control.service; invocation ID: 78950476047f413cb3722f27feca5789
+{
+    "ETag": "\"f2fc2100462afac151ae0a747086ea25\"",
+    "ChecksumCRC64NVME": "4dYVbK1hQfk=",
+    "ChecksumType": "FULL_OBJECT",
+    "ServerSideEncryption": "AES256",
+    "VersionId": "fxm0Xb9dNiSOyrwuOT.lCo.j.NnIaPu7"
+}
+Server armed; observer may start writer.
