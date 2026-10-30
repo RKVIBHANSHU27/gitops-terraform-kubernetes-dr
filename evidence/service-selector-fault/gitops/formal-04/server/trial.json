@@ -1,0 +1,24 @@
+{
+  "trial_id": "gitops-service-selector-fault-1m-04",
+  "approach": "gitops",
+  "role": "server",
+  "seed_records": 1000000,
+  "seed_sha256": "cd395385b7a27a14c48fdffbf42669e7426973f0ab0bb2ad69e6c0eb8de0b617",
+  "application_revision": "855a3412883f48306c9cdc10e1be07bf7ced99fa",
+  "backup_delay_seconds": 60,
+  "fault_after_snapshot_seconds": 300,
+  "max_fault_lateness_seconds": 5,
+  "observer_interval_seconds": 0.5,
+  "observer_timeout_seconds": 5,
+  "healthy_probes_required": 3,
+  "observer_max_seconds": 900,
+  "writer_interval_seconds": 1,
+  "writer_max_seconds": 1200,
+  "files": [
+    "start-server.sh",
+    "wait-and-backup.sh"
+  ],
+  "directory": "/home/ubuntu/recovery-evidence/gitops-service-selector-fault-1m-04",
+  "prepared_at_utc": "2026-10-30T19:22:04.578456+00:00",
+  "note": "Preparation only. Seed reset/verification and live preflight must precede start scripts."
+}
