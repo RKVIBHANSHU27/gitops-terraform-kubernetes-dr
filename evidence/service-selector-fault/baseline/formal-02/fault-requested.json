@@ -1,0 +1,26 @@
+{
+  "at_utc": "2026-10-31T21:44:11.345887+00:00",
+  "scheduled_at_utc": "2026-10-31T21:44:10.352294+00:00",
+  "lateness_seconds": 0.993593,
+  "patch": [
+    {
+      "op": "test",
+      "path": "/metadata/uid",
+      "value": "a6800fea-facd-4862-95f6-7c4387d9e489"
+    },
+    {
+      "op": "test",
+      "path": "/spec/selector",
+      "value": {
+        "app": "dr-test-app"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/spec/selector",
+      "value": {
+        "app": "dr-test-app-service-fault"
+      }
+    }
+  ]
+}
