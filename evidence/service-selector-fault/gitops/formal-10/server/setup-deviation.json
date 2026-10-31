@@ -1,0 +1,12 @@
+{
+  "recorded_at_utc": "2026-10-31T02:23:02.497874+00:00",
+  "phase": "before_writer_and_fault_schedule",
+  "events": [
+    "Observer preflight stopped because the server node-exporter was evicted under DiskPressure.",
+    "Matching download-check SQLite copies from completed trials were removed to restore disk space.",
+    "The server coordinator timed out waiting for the observer handoff.",
+    "The observer coordinator was interrupted after starting observer and relay, before starting writer.",
+    "Prepared server and observer scripts were resumed after monitoring returned; no dataset reset was repeated."
+  ],
+  "interpretation": "Setup deviation occurred before the measured fault. Retain this run and disclose the deviation during analysis."
+}
