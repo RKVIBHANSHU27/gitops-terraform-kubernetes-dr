@@ -1,0 +1,27 @@
+{
+  "scheduled_at_utc": "2026-10-31T21:56:32.125000+00:00",
+  "command": [
+    "sudo",
+    "-n",
+    "bash",
+    "scripts/backup-data.sh",
+    "s3://thesis-dr-backups-853377042744-eu-west-1/backups/baseline-service-selector-fault-1m-13",
+    "/home/ubuntu/recovery-evidence/baseline-service-selector-fault-1m-13/backup"
+  ],
+  "working_directory": "/home/ubuntu/gitops-terraform-kubernetes-dr",
+  "max_lateness_seconds": 5.0,
+  "reference_file": "/home/ubuntu/recovery-evidence/baseline-service-selector-fault-1m-13/writer-start.json",
+  "reference": {
+    "event": "run_start",
+    "at": "2026-10-31T21:55:32.125+00:00",
+    "url": "http://172.31.37.253:30080",
+    "url_file": "/home/ubuntu/recovery-control/app-url.txt",
+    "count": null,
+    "duration_seconds": 1200.0,
+    "interval": 1.0,
+    "timeout": 5.0
+  },
+  "time_field": "at",
+  "delay_seconds": 60.0,
+  "note": "Command start is a request timestamp, not proof of fault onset or recovery."
+}
