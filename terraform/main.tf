@@ -106,7 +106,7 @@ resource "aws_instance" "server" {
   vpc_security_group_ids      = [aws_security_group.server.id]
 
   root_block_device {
-    volume_size = 20
+    volume_size = 60
     volume_type = "gp3"
     encrypted   = true
   }
