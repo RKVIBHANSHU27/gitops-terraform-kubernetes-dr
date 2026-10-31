@@ -1,0 +1,6 @@
+{
+  "outcome": "selector_restored_and_argocd_synced",
+  "at_utc": "2026-10-31T00:13:25.098236+00:00",
+  "imperative_repair_performed": false,
+  "note": "Observer HTTP/data verification is recorded separately."
+}
