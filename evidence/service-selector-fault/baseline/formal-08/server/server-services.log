@@ -1,0 +1,141 @@
+2026-11-01T12:25:25+00:00 ip-172-31-45-227 systemd[1]: Starting thesis-baseline-service-selector-fault-1m-18-backup.service - /bin/bash /home/ubuntu/recovery-evidence/baseline-service-selector-fault-1m-18/wait-and-backup.sh...
+2026-11-01T12:25:25+00:00 ip-172-31-45-227 systemd[1]: Started thesis-baseline-service-selector-fault-1m-18-backup.service - /bin/bash /home/ubuntu/recovery-evidence/baseline-service-selector-fault-1m-18/wait-and-backup.sh.
+2026-11-01T12:25:25+00:00 ip-172-31-45-227 bash[9027]: Waiting for the observer's writer-start timestamp.
+2026-11-01T12:25:25+00:00 ip-172-31-45-227 systemd[1]: Starting thesis-baseline-service-selector-fault-1m-18-control.service - /usr/bin/python3 -u /home/ubuntu/gitops-terraform-kubernetes-dr/experiments/service_trial_control.py --trial-id baseline-service-selector-fault-1m-18 --approach baseline --arm...
+2026-11-01T12:25:25+00:00 ip-172-31-45-227 systemd[1]: Started thesis-baseline-service-selector-fault-1m-18-control.service - /usr/bin/python3 -u /home/ubuntu/gitops-terraform-kubernetes-dr/experiments/service_trial_control.py --trial-id baseline-service-selector-fault-1m-18 --approach baseline --arm.
+2026-11-01T12:25:25+00:00 ip-172-31-45-227 sudo[9034]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s create --dry-run=client --validate=false -f /home/ubuntu/recovery-evidence/baseline-service-selector-fault-1m-18/fault-control/desired.yaml -o json
+2026-11-01T12:25:25+00:00 ip-172-31-45-227 sudo[9034]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-11-01T12:25:25+00:00 ip-172-31-45-227 sudo[9034]: pam_unix(sudo:session): session closed for user root
+2026-11-01T12:25:25+00:00 ip-172-31-45-227 python3[9032]: Controller armed: waiting for the backup and a ready observer. No fault injected yet.
+2026-11-01T12:25:31+00:00 ip-172-31-45-227 bash[9186]: {
+2026-11-01T12:25:31+00:00 ip-172-31-45-227 bash[9186]:   "scheduled_at_utc": "2026-11-01T12:26:28.029000+00:00",
+2026-11-01T12:25:31+00:00 ip-172-31-45-227 bash[9186]:   "command": [
+2026-11-01T12:25:31+00:00 ip-172-31-45-227 bash[9186]:     "sudo",
+2026-11-01T12:25:31+00:00 ip-172-31-45-227 bash[9186]:     "-n",
+2026-11-01T12:25:31+00:00 ip-172-31-45-227 bash[9186]:     "bash",
+2026-11-01T12:25:31+00:00 ip-172-31-45-227 bash[9186]:     "scripts/backup-data.sh",
+2026-11-01T12:25:31+00:00 ip-172-31-45-227 bash[9186]:     "s3://thesis-dr-backups-853377042744-eu-west-1/backups/baseline-service-selector-fault-1m-18",
+2026-11-01T12:25:31+00:00 ip-172-31-45-227 bash[9186]:     "/home/ubuntu/recovery-evidence/baseline-service-selector-fault-1m-18/backup"
+2026-11-01T12:25:31+00:00 ip-172-31-45-227 bash[9186]:   ],
+2026-11-01T12:25:31+00:00 ip-172-31-45-227 bash[9186]:   "working_directory": "/home/ubuntu/gitops-terraform-kubernetes-dr",
+2026-11-01T12:25:31+00:00 ip-172-31-45-227 bash[9186]:   "max_lateness_seconds": 5.0,
+2026-11-01T12:25:31+00:00 ip-172-31-45-227 bash[9186]:   "reference_file": "/home/ubuntu/recovery-evidence/baseline-service-selector-fault-1m-18/writer-start.json",
+2026-11-01T12:25:31+00:00 ip-172-31-45-227 bash[9186]:   "reference": {
+2026-11-01T12:25:31+00:00 ip-172-31-45-227 bash[9186]:     "event": "run_start",
+2026-11-01T12:25:31+00:00 ip-172-31-45-227 bash[9186]:     "at": "2026-11-01T12:25:28.029+00:00",
+2026-11-01T12:25:31+00:00 ip-172-31-45-227 bash[9186]:     "url": "http://172.31.37.253:30080",
+2026-11-01T12:25:31+00:00 ip-172-31-45-227 bash[9186]:     "url_file": "/home/ubuntu/recovery-control/app-url.txt",
+2026-11-01T12:25:31+00:00 ip-172-31-45-227 bash[9186]:     "count": null,
+2026-11-01T12:25:31+00:00 ip-172-31-45-227 bash[9186]:     "duration_seconds": 1200.0,
+2026-11-01T12:25:31+00:00 ip-172-31-45-227 bash[9186]:     "interval": 1.0,
+2026-11-01T12:25:31+00:00 ip-172-31-45-227 bash[9186]:     "timeout": 5.0
+2026-11-01T12:25:31+00:00 ip-172-31-45-227 bash[9186]:   },
+2026-11-01T12:25:31+00:00 ip-172-31-45-227 bash[9186]:   "time_field": "at",
+2026-11-01T12:25:31+00:00 ip-172-31-45-227 bash[9186]:   "delay_seconds": 60.0,
+2026-11-01T12:25:31+00:00 ip-172-31-45-227 bash[9186]:   "note": "Command start is a request timestamp, not proof of fault onset or recovery."
+2026-11-01T12:25:31+00:00 ip-172-31-45-227 bash[9186]: }
+2026-11-01T12:26:28+00:00 ip-172-31-45-227 sudo[9612]:   ubuntu : PWD=/home/ubuntu/gitops-terraform-kubernetes-dr ; USER=root ; COMMAND=/usr/bin/bash scripts/backup-data.sh s3://thesis-dr-backups-853377042744-eu-west-1/backups/baseline-service-selector-fault-1m-18 /home/ubuntu/recovery-evidence/baseline-service-selector-fault-1m-18/backup
+2026-11-01T12:26:28+00:00 ip-172-31-45-227 sudo[9612]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-11-01T12:26:28+00:00 ip-172-31-45-227 bash[9626]: pod/dr-test-app-6994464d9d-w6fq8 condition met
+2026-11-01T12:26:32+00:00 ip-172-31-45-227 bash[9689]: /home/ubuntu/recovery-evidence/baseline-service-selector-fault-1m-18/backup/records-backup.sqlite3: OK
+2026-11-01T12:26:35+00:00 ip-172-31-45-227 bash[9755]: /home/ubuntu/recovery-evidence/baseline-service-selector-fault-1m-18/backup/download-check.sqlite3: OK
+2026-11-01T12:26:35+00:00 ip-172-31-45-227 bash[9756]: {
+2026-11-01T12:26:35+00:00 ip-172-31-45-227 bash[9756]:   "snapshot_started_at_utc": "2026-11-01T12:26:28.771554+00:00",
+2026-11-01T12:26:35+00:00 ip-172-31-45-227 bash[9756]:   "snapshot_finished_at_utc": "2026-11-01T12:26:29.108752+00:00",
+2026-11-01T12:26:35+00:00 ip-172-31-45-227 bash[9756]:   "snapshot_clock": "application pod UTC wall clock",
+2026-11-01T12:26:35+00:00 ip-172-31-45-227 bash[9756]:   "backup_records": 1000060,
+2026-11-01T12:26:35+00:00 ip-172-31-45-227 bash[9756]:   "latest_id": 1000060,
+2026-11-01T12:26:35+00:00 ip-172-31-45-227 bash[9756]:   "latest_record_stored_at": "2026-11-01T12:26:28.223+00:00",
+2026-11-01T12:26:35+00:00 ip-172-31-45-227 bash[9756]:   "backup_sha256": "445ba0af923e6f26cbf8a8be343e959ca789d5dc4ef06a9213ad352fef6ca2c4",
+2026-11-01T12:26:35+00:00 ip-172-31-45-227 bash[9756]:   "backup_bytes": 89014272,
+2026-11-01T12:26:35+00:00 ip-172-31-45-227 bash[9756]:   "sqlite_integrity_verified": true,
+2026-11-01T12:26:35+00:00 ip-172-31-45-227 bash[9756]:   "measurement_note": "Snapshot start/end bound the backup operation; neither is an exact database commit timestamp or measured RPO.",
+2026-11-01T12:26:35+00:00 ip-172-31-45-227 bash[9756]:   "backup_uri": "s3://thesis-dr-backups-853377042744-eu-west-1/backups/baseline-service-selector-fault-1m-18/records-backup.sqlite3",
+2026-11-01T12:26:35+00:00 ip-172-31-45-227 bash[9756]:   "s3_version_id": "8Kk0R6CvG1nDLEs7euiWm8igh5mwyFq8",
+2026-11-01T12:26:35+00:00 ip-172-31-45-227 bash[9756]:   "source_pod": "dr-test-app-6994464d9d-w6fq8",
+2026-11-01T12:26:35+00:00 ip-172-31-45-227 bash[9756]:   "s3_download_verified": true,
+2026-11-01T12:26:35+00:00 ip-172-31-45-227 bash[9756]:   "download_verified_at_utc": "2026-11-01T12:26:35.226129+00:00"
+2026-11-01T12:26:35+00:00 ip-172-31-45-227 bash[9756]: }
+2026-11-01T12:26:36+00:00 ip-172-31-45-227 bash[9613]: Backup created and verified: s3://thesis-dr-backups-853377042744-eu-west-1/backups/baseline-service-selector-fault-1m-18/records-backup.sqlite3
+2026-11-01T12:26:36+00:00 ip-172-31-45-227 bash[9613]: SHA-256: 445ba0af923e6f26cbf8a8be343e959ca789d5dc4ef06a9213ad352fef6ca2c4
+2026-11-01T12:26:36+00:00 ip-172-31-45-227 bash[9613]: Evidence saved to: /home/ubuntu/recovery-evidence/baseline-service-selector-fault-1m-18/backup
+2026-11-01T12:26:36+00:00 ip-172-31-45-227 sudo[9612]: pam_unix(sudo:session): session closed for user root
+2026-11-01T12:26:36+00:00 ip-172-31-45-227 bash[9186]: {
+2026-11-01T12:26:36+00:00 ip-172-31-45-227 bash[9186]:   "outcome": "command_succeeded",
+2026-11-01T12:26:36+00:00 ip-172-31-45-227 bash[9186]:   "scheduled_at_utc": "2026-11-01T12:26:28.029000+00:00",
+2026-11-01T12:26:36+00:00 ip-172-31-45-227 bash[9186]:   "command_started_at_utc": "2026-11-01T12:26:28.029329+00:00",
+2026-11-01T12:26:36+00:00 ip-172-31-45-227 bash[9186]:   "command_finished_at_utc": "2026-11-01T12:26:36.440093+00:00",
+2026-11-01T12:26:36+00:00 ip-172-31-45-227 bash[9186]:   "exit_code": 0,
+2026-11-01T12:26:36+00:00 ip-172-31-45-227 bash[9186]:   "lateness_seconds": 0.000137,
+2026-11-01T12:26:36+00:00 ip-172-31-45-227 bash[9186]:   "pid": 9612,
+2026-11-01T12:26:36+00:00 ip-172-31-45-227 bash[9186]:   "finished_at_utc": "2026-11-01T12:26:36.444213+00:00"
+2026-11-01T12:26:36+00:00 ip-172-31-45-227 bash[9186]: }
+2026-11-01T12:26:36+00:00 ip-172-31-45-227 systemd[1]: thesis-baseline-service-selector-fault-1m-18-backup.service: Deactivated successfully.
+2026-11-01T12:26:36+00:00 ip-172-31-45-227 systemd[1]: thesis-baseline-service-selector-fault-1m-18-backup.service: Consumed 6.155s CPU time.
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]: {
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:   "scheduled_at_utc": "2026-11-01T12:31:29.108752+00:00",
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:   "command": [
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:     "/usr/bin/python3",
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:     "/home/ubuntu/gitops-terraform-kubernetes-dr/experiments/service_trial_control.py",
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:     "--trial-id",
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:     "baseline-service-selector-fault-1m-18",
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:     "--approach",
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:     "baseline",
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:     "--inject"
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:   ],
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:   "working_directory": "/",
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:   "max_lateness_seconds": 5.0,
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:   "reference_file": "/home/ubuntu/recovery-evidence/baseline-service-selector-fault-1m-18/fault-control/backup-metadata.json",
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:   "reference": {
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:     "snapshot_started_at_utc": "2026-11-01T12:26:28.771554+00:00",
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:     "snapshot_finished_at_utc": "2026-11-01T12:26:29.108752+00:00",
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:     "snapshot_clock": "application pod UTC wall clock",
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:     "backup_records": 1000060,
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:     "latest_id": 1000060,
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:     "latest_record_stored_at": "2026-11-01T12:26:28.223+00:00",
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:     "backup_sha256": "445ba0af923e6f26cbf8a8be343e959ca789d5dc4ef06a9213ad352fef6ca2c4",
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:     "backup_bytes": 89014272,
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:     "sqlite_integrity_verified": true,
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:     "measurement_note": "Snapshot start/end bound the backup operation; neither is an exact database commit timestamp or measured RPO.",
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:     "backup_uri": "s3://thesis-dr-backups-853377042744-eu-west-1/backups/baseline-service-selector-fault-1m-18/records-backup.sqlite3",
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:     "s3_version_id": "8Kk0R6CvG1nDLEs7euiWm8igh5mwyFq8",
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:     "source_pod": "dr-test-app-6994464d9d-w6fq8",
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:     "s3_download_verified": true,
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:     "download_verified_at_utc": "2026-11-01T12:26:35.226129+00:00"
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:   },
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:   "time_field": "snapshot_finished_at_utc",
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:   "delay_seconds": 300.0,
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]:   "note": "Command start is a request timestamp, not proof of fault onset or recovery."
+2026-11-01T12:27:06+00:00 ip-172-31-45-227 python3[10054]: }
+2026-11-01T12:31:29+00:00 ip-172-31-45-227 sudo[10250]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n argocd get applications.argoproj.io,deployments,statefulsets,pods -o json
+2026-11-01T12:31:29+00:00 ip-172-31-45-227 sudo[10250]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-11-01T12:31:29+00:00 ip-172-31-45-227 sudo[10250]: pam_unix(sudo:session): session closed for user root
+2026-11-01T12:31:29+00:00 ip-172-31-45-227 sudo[10262]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-11-01T12:31:29+00:00 ip-172-31-45-227 sudo[10262]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-11-01T12:31:29+00:00 ip-172-31-45-227 sudo[10262]: pam_unix(sudo:session): session closed for user root
+2026-11-01T12:31:30+00:00 ip-172-31-45-227 sudo[10295]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr patch service dr-test-app --type=json -p '[{"op": "test", "path": "/metadata/uid", "value": "a6800fea-facd-4862-95f6-7c4387d9e489"}, {"op": "test", "path": "/spec/selector", "value": {"app": "dr-test-app"}}, {"op": "replace", "path": "/spec/selector", "value": {"app": "dr-test-app-service-fault"}}]' -o json
+2026-11-01T12:31:30+00:00 ip-172-31-45-227 sudo[10295]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-11-01T12:31:30+00:00 ip-172-31-45-227 sudo[10295]: pam_unix(sudo:session): session closed for user root
+2026-11-01T12:31:30+00:00 ip-172-31-45-227 python3[10247]: Service selector changed once; waiting for observer failure via S3.
+2026-11-01T12:31:36+00:00 ip-172-31-45-227 sudo[10374]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-11-01T12:31:36+00:00 ip-172-31-45-227 sudo[10374]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-11-01T12:31:36+00:00 ip-172-31-45-227 sudo[10374]: pam_unix(sudo:session): session closed for user root
+2026-11-01T12:31:36+00:00 ip-172-31-45-227 sudo[10387]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s apply -f /home/ubuntu/recovery-evidence/baseline-service-selector-fault-1m-18/fault-control/desired-service.json
+2026-11-01T12:31:36+00:00 ip-172-31-45-227 sudo[10387]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-11-01T12:31:36+00:00 ip-172-31-45-227 sudo[10387]: pam_unix(sudo:session): session closed for user root
+2026-11-01T12:31:36+00:00 ip-172-31-45-227 sudo[10402]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/k3s kubectl --request-timeout=15s -n thesis-dr get service dr-test-app -o json
+2026-11-01T12:31:36+00:00 ip-172-31-45-227 sudo[10402]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-11-01T12:31:36+00:00 ip-172-31-45-227 sudo[10402]: pam_unix(sudo:session): session closed for user root
+2026-11-01T12:31:36+00:00 ip-172-31-45-227 python3[10247]: Service selector restored. Trigger: observer_first_failed_probe_via_s3. Observer verification is separate.
+2026-11-01T12:31:36+00:00 ip-172-31-45-227 python3[10054]: {
+2026-11-01T12:31:36+00:00 ip-172-31-45-227 python3[10054]:   "outcome": "command_succeeded",
+2026-11-01T12:31:36+00:00 ip-172-31-45-227 python3[10054]:   "scheduled_at_utc": "2026-11-01T12:31:29.108752+00:00",
+2026-11-01T12:31:36+00:00 ip-172-31-45-227 python3[10054]:   "command_started_at_utc": "2026-11-01T12:31:29.109095+00:00",
+2026-11-01T12:31:36+00:00 ip-172-31-45-227 python3[10054]:   "command_finished_at_utc": "2026-11-01T12:31:36.717388+00:00",
+2026-11-01T12:31:36+00:00 ip-172-31-45-227 python3[10054]:   "exit_code": 0,
+2026-11-01T12:31:36+00:00 ip-172-31-45-227 python3[10054]:   "lateness_seconds": 0.000156,
+2026-11-01T12:31:36+00:00 ip-172-31-45-227 python3[10054]:   "pid": 10247,
+2026-11-01T12:31:36+00:00 ip-172-31-45-227 python3[10054]:   "finished_at_utc": "2026-11-01T12:31:36.721100+00:00"
+2026-11-01T12:31:36+00:00 ip-172-31-45-227 python3[10054]: }
+2026-11-01T12:31:36+00:00 ip-172-31-45-227 systemd[1]: thesis-baseline-service-selector-fault-1m-18-control.service: Deactivated successfully.
+2026-11-01T12:31:36+00:00 ip-172-31-45-227 systemd[1]: thesis-baseline-service-selector-fault-1m-18-control.service: Consumed 29.078s CPU time.
