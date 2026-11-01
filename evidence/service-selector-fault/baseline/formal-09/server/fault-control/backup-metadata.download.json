@@ -1,0 +1,12 @@
+{
+    "AcceptRanges": "bytes",
+    "LastModified": "2026-11-01T22:50:29+00:00",
+    "ContentLength": 925,
+    "ETag": "\"bb196092b8b448de574643a2745d15d6\"",
+    "ChecksumCRC64NVME": "USfqrfNETE8=",
+    "ChecksumType": "FULL_OBJECT",
+    "VersionId": "0iA9yTR0dM9A_1mPnDAam.bZeq.D7V22",
+    "ContentType": "binary/octet-stream",
+    "ServerSideEncryption": "AES256",
+    "Metadata": {}
+}

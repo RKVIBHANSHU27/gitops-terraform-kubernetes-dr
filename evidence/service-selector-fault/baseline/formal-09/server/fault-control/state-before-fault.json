@@ -1,0 +1,27 @@
+{
+  "trial_id": "baseline-service-selector-fault-1m-19",
+  "published_at_utc": "2026-11-01T22:55:15.946275+00:00",
+  "observer_active": true,
+  "writer_active": true,
+  "ready": {
+    "ready_at_utc": "2026-11-01T22:50:52.910+00:00",
+    "pid": 5318,
+    "url": "http://172.31.37.253:30080",
+    "backup_sha256": "28d75dc2265472fe4c735975978c9849151decd43881787924796ca5a32dae3b",
+    "backup_records": 1000060,
+    "note": "Startup verification passed; check live service and recent probes before a fault."
+  },
+  "last_probe": {
+    "event": "healthy",
+    "at_utc": "2026-11-01T22:55:15.903+00:00",
+    "observer_elapsed_seconds": 262.99558,
+    "url": "http://172.31.37.253:30080",
+    "http_status": 200,
+    "started_at_utc": "2026-11-01T22:55:15.901+00:00",
+    "finished_at_utc": "2026-11-01T22:55:15.903+00:00",
+    "duration_seconds": 0.002023
+  },
+  "first_failure": null,
+  "latest_ack_at": "2026-11-01T22:55:15.772+00:00",
+  "timing": null
+}
