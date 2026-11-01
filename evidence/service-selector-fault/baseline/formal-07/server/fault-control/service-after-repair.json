@@ -1,0 +1,43 @@
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"annotations\":{},\"name\":\"dr-test-app\",\"namespace\":\"thesis-dr\"},\"spec\":{\"ports\":[{\"name\":\"http\",\"nodePort\":30080,\"port\":8080,\"targetPort\":\"http\"}],\"selector\":{\"app\":\"dr-test-app\"},\"type\":\"NodePort\"}}\n"
+    },
+    "creationTimestamp": "2026-10-19T22:30:54Z",
+    "name": "dr-test-app",
+    "namespace": "thesis-dr",
+    "resourceVersion": "206379",
+    "uid": "a6800fea-facd-4862-95f6-7c4387d9e489"
+  },
+  "spec": {
+    "clusterIP": "10.43.168.30",
+    "clusterIPs": [
+      "10.43.168.30"
+    ],
+    "externalTrafficPolicy": "Cluster",
+    "internalTrafficPolicy": "Cluster",
+    "ipFamilies": [
+      "IPv4"
+    ],
+    "ipFamilyPolicy": "SingleStack",
+    "ports": [
+      {
+        "name": "http",
+        "nodePort": 30080,
+        "port": 8080,
+        "protocol": "TCP",
+        "targetPort": "http"
+      }
+    ],
+    "selector": {
+      "app": "dr-test-app"
+    },
+    "sessionAffinity": "None",
+    "type": "NodePort"
+  },
+  "status": {
+    "loadBalancer": {}
+  }
+}
