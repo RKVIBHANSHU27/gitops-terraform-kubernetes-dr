@@ -1,0 +1,8 @@
+{
+  "trial_id": "baseline-service-selector-fault-1m-16",
+  "recorded_at_utc": "2026-11-01T09:30:42.491529+00:00",
+  "observed_issue": "Observer and relay started and the observer handoff marker was published, but the coordinator paused at a ':' terminal prompt before starting the writer.",
+  "resolution": "The operator pressed q in the original observer terminal; the coordinator continued, received the server handoff and started the writer.",
+  "likely_cause": "AWS CLI output pager; this was inferred from the prompt and resolution.",
+  "measurement_note": "The pause occurred before the writer and measured fault. Keep the original schedule, probe and timing evidence for assessment."
+}
