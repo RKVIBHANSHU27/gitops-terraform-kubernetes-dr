@@ -20,7 +20,7 @@ from urllib.request import urlopen
 BUCKET = 'thesis-dr-backups-853377042744-eu-west-1'
 REGION = 'eu-west-1'
 REVISION = '855a3412883f48306c9cdc10e1be07bf7ced99fa'
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 
 
 # Run an existing command and let a failure stop the finalizer immediately.
