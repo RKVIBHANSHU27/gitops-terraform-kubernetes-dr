@@ -1,0 +1,27 @@
+{
+  "trial_id": "baseline-deployment-deletion-1m-02",
+  "published_at_utc": "2026-11-02T22:32:16.760328+00:00",
+  "observer_active": true,
+  "writer_active": true,
+  "ready": {
+    "ready_at_utc": "2026-11-02T22:32:14.813+00:00",
+    "pid": 106352,
+    "url": "http://172.31.37.253:30080",
+    "backup_sha256": "d8f15b327c4e2d6182cce6b4a262b3efdc50751cae43f7421a603a646a92b15e",
+    "backup_records": 1000060,
+    "note": "Startup verification passed; check live service and recent probes before a fault."
+  },
+  "last_probe": {
+    "event": "healthy",
+    "at_utc": "2026-11-02T22:32:16.330+00:00",
+    "observer_elapsed_seconds": 1.519941,
+    "url": "http://172.31.37.253:30080",
+    "http_status": 200,
+    "started_at_utc": "2026-11-02T22:32:16.327+00:00",
+    "finished_at_utc": "2026-11-02T22:32:16.330+00:00",
+    "duration_seconds": 0.00298
+  },
+  "first_failure": null,
+  "latest_ack_at": "2026-11-02T22:32:15.918+00:00",
+  "timing": null
+}
