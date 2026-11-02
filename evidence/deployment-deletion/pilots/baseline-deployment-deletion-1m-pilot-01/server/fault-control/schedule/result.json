@@ -1,0 +1,10 @@
+{
+  "outcome": "command_succeeded",
+  "scheduled_at_utc": "2026-11-02T17:20:32.582557+00:00",
+  "command_started_at_utc": "2026-11-02T17:20:32.582910+00:00",
+  "command_finished_at_utc": "2026-11-02T17:21:08.008947+00:00",
+  "exit_code": 0,
+  "lateness_seconds": 0.000154,
+  "pid": 7193,
+  "finished_at_utc": "2026-11-02T17:21:08.012861+00:00"
+}

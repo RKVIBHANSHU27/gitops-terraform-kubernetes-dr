@@ -1,0 +1,93 @@
+# Current deployment after the successful S3 restore.
+# Restore the database into this PVC before deploying into a fresh environment.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: dr-test-data-restored
+  namespace: thesis-dr
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dr-test-app
+  namespace: thesis-dr
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: dr-test-app
+  template:
+    metadata:
+      labels:
+        app: dr-test-app
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: k3s-worker-1
+      imagePullSecrets:
+        - name: ghcr-pull
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      containers:
+        - name: app
+          image: ghcr.io/rkvibhanshu27/dr-test-app@sha256:60bab2acc98f0a5139040e92df79c7e7d7a30496bd86dfe7bd7574f81b92ad44
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: DB_PATH
+              value: /data/records.sqlite3
+            - name: PORT
+              value: "8080"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: dr-test-data-restored
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dr-test-app
+  namespace: thesis-dr
+spec:
+  type: NodePort
+  selector:
+    app: dr-test-app
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+      nodePort: 30080

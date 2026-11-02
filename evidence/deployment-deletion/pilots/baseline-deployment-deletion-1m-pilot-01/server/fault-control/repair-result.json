@@ -1,0 +1,5 @@
+{
+  "at_utc": "2026-11-02T17:21:07.851992+00:00",
+  "deployment_recreated": true,
+  "trigger": "observer_first_failed_probe_via_s3"
+}
