@@ -4,7 +4,7 @@ set -euo pipefail
 
 trial_id=${1:-}
 mode=${2:---preview}
-if [[ $# -gt 2 || ! "$trial_id" =~ ^(baseline|gitops)-service-selector-fault-1m-[0-9]{2,3}(-attempt[0-9]{2})?$ ]]; then
+if [[ $# -gt 2 || ! "$trial_id" =~ ^(baseline|gitops)-(service-selector-fault-1m-[0-9]{2,3}|deployment-deletion-1m-(pilot-[0-9]{2}|[0-9]{2,3}))(-attempt[0-9]{2})?$ ]]; then
     echo 'Usage: bash scripts/reset-service-dataset.sh TRIAL_ID [--preview|--execute]' >&2
     exit 2
 fi

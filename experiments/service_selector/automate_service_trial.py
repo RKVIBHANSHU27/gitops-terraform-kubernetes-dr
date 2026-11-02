@@ -146,7 +146,7 @@ def prepare(trial, role):
     directory = Path.home() / 'recovery-evidence' / trial
     if directory.exists():
         raise RuntimeError(f'{directory} exists; never overwrite or resume automatically')
-    run(sys.executable, 'experiments/prepare_service_trial.py', '--trial-id', trial,
+    run(sys.executable, 'experiments/service_selector/prepare_service_trial.py', '--trial-id', trial,
         '--approach', trial.split('-', 1)[0], '--role', role, '--prepare')
     return directory
 

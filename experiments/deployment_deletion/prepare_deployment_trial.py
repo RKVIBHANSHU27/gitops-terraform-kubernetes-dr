@@ -1,4 +1,4 @@
-"""Prepare new per-trial Service workflow files; never start units or inject faults.
+"""Prepare new per-trial Deployment-deletion workflow files; never inject faults.
 
 Preview is the default. Run prepare independently on server and observer.
 The generated scripts require a verified seed and preflight before starting.
@@ -7,7 +7,7 @@ import argparse
 import json
 from datetime import datetime, timezone
 from pathlib import Path
-import service_trial_control as control
+import deployment_trial_control as control
 
 # Template: wait for the writer timestamp, then schedule the backup.
 WAIT_AND_BACKUP_SH = r'''#!/usr/bin/env bash
@@ -246,7 +246,7 @@ def scripts(trial_id, role):
     # Prepare only the scripts needed on this host.
     if role == "server":
         result["wait-and-backup.sh"] = WAIT_AND_BACKUP_SH
-        controller = (f'/usr/bin/python3 -u {repo}/experiments/service_trial_control.py '
+        controller = (f'/usr/bin/python3 -u {repo}/experiments/deployment_deletion/deployment_trial_control.py '
                       f'--trial-id {trial_id} --approach {control.APPROACH} --arm')
         result["start-server.sh"] = (
             '#!/usr/bin/env bash\nset -euo pipefail\n'
@@ -358,3 +358,4 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
