@@ -1,0 +1,41 @@
+{
+  "received_at_utc": "2026-11-03T17:33:33.138319+00:00",
+  "state": {
+    "trial_id": "baseline-deployment-deletion-1m-04",
+    "published_at_utc": "2026-11-03T17:33:32.176690+00:00",
+    "observer_active": true,
+    "writer_active": true,
+    "ready": {
+      "ready_at_utc": "2026-11-03T17:28:32.522+00:00",
+      "pid": 43165,
+      "url": "http://172.31.37.253:30080",
+      "backup_sha256": "ff70c3cf1943852c4e415c0f4e626b13218ee001467118466737d581c8a5c3f0",
+      "backup_records": 1000060,
+      "note": "Startup verification passed; check live service and recent probes before a fault."
+    },
+    "last_probe": {
+      "event": "unhealthy",
+      "at_utc": "2026-11-03T17:33:31.943+00:00",
+      "observer_elapsed_seconds": 299.425323,
+      "error_type": "URLError",
+      "url": "http://172.31.37.253:30080",
+      "http_status": null,
+      "started_at_utc": "2026-11-03T17:33:31.942+00:00",
+      "finished_at_utc": "2026-11-03T17:33:31.943+00:00",
+      "duration_seconds": 0.000639
+    },
+    "first_failure": {
+      "event": "unhealthy",
+      "at_utc": "2026-11-03T17:33:30.431+00:00",
+      "observer_elapsed_seconds": 297.913287,
+      "error_type": "URLError",
+      "url": "http://172.31.37.253:30080",
+      "http_status": null,
+      "started_at_utc": "2026-11-03T17:33:30.430+00:00",
+      "finished_at_utc": "2026-11-03T17:33:30.431+00:00",
+      "duration_seconds": 0.000669
+    },
+    "latest_ack_at": "2026-11-03T17:33:29.082+00:00",
+    "timing": null
+  }
+}
