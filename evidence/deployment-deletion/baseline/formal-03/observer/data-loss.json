@@ -1,0 +1,36 @@
+{
+  "checked_at_utc": "2026-11-03T16:32:12.653397+00:00",
+  "failure_at_utc": "2026-11-03T16:25:55.915282+00:00",
+  "outcome": "no_observed_loss",
+  "acknowledged_before_failure": 356,
+  "acknowledged_after_failure_excluded": 60,
+  "recovered_records_total": 1000386,
+  "verified_pre_failure_records": 356,
+  "missing_records": 0,
+  "missing_client_refs": [],
+  "changed_client_refs": [],
+  "duplicate_recovered_client_refs": [],
+  "duplicate_reference_count": 0,
+  "duplicate_reference_list_truncated": false,
+  "has_gaps_before_later_verified_records": false,
+  "verified_prefix_records": 356,
+  "latest_verified_ack_at": "2026-11-03T16:25:55.544+00:00",
+  "latest_verified_ack_gap_seconds": 0.371,
+  "verified_prefix_end_ack_at": "2026-11-03T16:25:55.544+00:00",
+  "verified_prefix_ack_gap_seconds": 0.371,
+  "fields_checked": [
+    "client_ref",
+    "id",
+    "stored_at",
+    "value"
+  ],
+  "measurement_notes": [
+    "Gaps use client acknowledgement times, not database commit or backup snapshot times.",
+    "A positive timestamp gap can occur with no lost records when writes were idle.",
+    "Missing or changed earlier records cannot be summarized by the latest surviving timestamp.",
+    "Null gaps mean no suitable logged recovery point was observed; they do not mean zero.",
+    "Only logged acknowledgements are evaluated; unacknowledged attempts require separate journal analysis.",
+    "Record values were checked.",
+    "Failure and acknowledgement timestamps must use the same client clock or verified synchronized clocks."
+  ]
+}
