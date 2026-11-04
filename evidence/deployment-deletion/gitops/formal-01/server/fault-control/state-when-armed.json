@@ -1,0 +1,27 @@
+{
+  "trial_id": "gitops-deployment-deletion-1m-01",
+  "published_at_utc": "2026-11-04T16:48:50.584377+00:00",
+  "observer_active": true,
+  "writer_active": true,
+  "ready": {
+    "ready_at_utc": "2026-11-04T16:48:50.193+00:00",
+    "pid": 10236,
+    "url": "http://172.31.37.253:30080",
+    "backup_sha256": "033bd31867c0a05976f5db4f1ec08d79812ef91b0dc6c5d26171891103131035",
+    "backup_records": 1000060,
+    "note": "Startup verification passed; check live service and recent probes before a fault."
+  },
+  "last_probe": {
+    "event": "healthy",
+    "at_utc": "2026-11-04T16:48:50.200+00:00",
+    "observer_elapsed_seconds": 0.011577,
+    "url": "http://172.31.37.253:30080",
+    "http_status": 200,
+    "started_at_utc": "2026-11-04T16:48:50.198+00:00",
+    "finished_at_utc": "2026-11-04T16:48:50.200+00:00",
+    "duration_seconds": 0.002013
+  },
+  "first_failure": null,
+  "latest_ack_at": "2026-11-04T16:48:50.238+00:00",
+  "timing": null
+}
