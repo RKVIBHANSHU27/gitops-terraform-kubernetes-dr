@@ -1,0 +1,6 @@
+{
+  "response_received_at_utc": "2026-11-04T21:58:23.397246+00:00",
+  "original_deployment_uid": "8eabc3f0-a0e8-4091-9986-fa804db16af2",
+  "delete_response": "deployment.apps \"dr-test-app\" deleted from thesis-dr namespace",
+  "note": "Delete response confirms request acceptance, not exact pod loss or HTTP outage."
+}

@@ -1,0 +1,1 @@
+quay.io/argoproj/argocd:v3.5.5
