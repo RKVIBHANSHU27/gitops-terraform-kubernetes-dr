@@ -1,0 +1,122 @@
+{
+  "MetricDataResults": [
+    {
+      "Id": "m0",
+      "Label": "server/CPUUtilization",
+      "Timestamps": [
+        "2026-11-04T17:19:00+00:00",
+        "2026-11-04T17:24:00+00:00"
+      ],
+      "Values": [
+        13.785965203225263,
+        6.999534882657647
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m1",
+      "Label": "server/NetworkIn",
+      "Timestamps": [
+        "2026-11-04T17:19:00+00:00",
+        "2026-11-04T17:24:00+00:00"
+      ],
+      "Values": [
+        186952038.0,
+        2423629.0
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m2",
+      "Label": "server/NetworkOut",
+      "Timestamps": [
+        "2026-11-04T17:19:00+00:00",
+        "2026-11-04T17:24:00+00:00"
+      ],
+      "Values": [
+        91297466.0,
+        2107885.0
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m3",
+      "Label": "server/StatusCheckFailed",
+      "Timestamps": [
+        "2026-11-04T17:19:00+00:00",
+        "2026-11-04T17:24:00+00:00"
+      ],
+      "Values": [
+        0.0,
+        0.0
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m4",
+      "Label": "worker/CPUUtilization",
+      "Timestamps": [
+        "2026-11-04T17:19:00+00:00",
+        "2026-11-04T17:24:00+00:00"
+      ],
+      "Values": [
+        5.695903983309498,
+        5.136778751307868
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m5",
+      "Label": "worker/NetworkIn",
+      "Timestamps": [
+        "2026-11-04T17:19:00+00:00",
+        "2026-11-04T17:24:00+00:00"
+      ],
+      "Values": [
+        2660912.0,
+        3244856.0
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m6",
+      "Label": "worker/NetworkOut",
+      "Timestamps": [
+        "2026-11-04T17:19:00+00:00",
+        "2026-11-04T17:24:00+00:00"
+      ],
+      "Values": [
+        298169684.0,
+        119286361.0
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m7",
+      "Label": "worker/StatusCheckFailed",
+      "Timestamps": [
+        "2026-11-04T17:19:00+00:00",
+        "2026-11-04T17:24:00+00:00"
+      ],
+      "Values": [
+        0.0,
+        0.0
+      ],
+      "StatusCode": "Complete"
+    },
+    {
+      "Id": "m8",
+      "Label": "worker/CPUCreditBalance",
+      "Timestamps": [
+        "2026-11-04T17:19:00+00:00",
+        "2026-11-04T17:24:00+00:00"
+      ],
+      "Values": [
+        576.0,
+        576.0
+      ],
+      "StatusCode": "Complete"
+    }
+  ],
+  "Messages": []
+}
