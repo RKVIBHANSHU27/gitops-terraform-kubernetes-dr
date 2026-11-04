@@ -1,0 +1,17 @@
+{
+  "snapshot_started_at_utc": "2026-11-04T23:07:24.092208+00:00",
+  "snapshot_finished_at_utc": "2026-11-04T23:07:24.411452+00:00",
+  "snapshot_clock": "application pod UTC wall clock",
+  "backup_records": 1000412,
+  "latest_id": 1000412,
+  "latest_record_stored_at": "2026-11-04T22:54:44.403+00:00",
+  "backup_sha256": "604ceec90bf36552fd127179e4a592b9ad87e2b6738901a406a31eb665bc110e",
+  "backup_bytes": 89071616,
+  "sqlite_integrity_verified": true,
+  "measurement_note": "Snapshot start/end bound the backup operation; neither is an exact database commit timestamp or measured RPO.",
+  "backup_uri": "s3://thesis-dr-backups-853377042744-eu-west-1/backups/before-reset/gitops-deployment-deletion-1m-09/records-backup.sqlite3",
+  "s3_version_id": "SoomaDdg108VEwShQGZt4qKjhaWwhWtU",
+  "source_pod": "dr-test-app-6994464d9d-7cm5p",
+  "s3_download_verified": true,
+  "download_verified_at_utc": "2026-11-04T23:07:30.347526+00:00"
+}
