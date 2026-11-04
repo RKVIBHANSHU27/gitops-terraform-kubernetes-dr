@@ -1,0 +1,44 @@
+{
+  "apiVersion": "v1",
+  "kind": "PersistentVolumeClaim",
+  "metadata": {
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"PersistentVolumeClaim\",\"metadata\":{\"annotations\":{},\"name\":\"dr-test-data-restored\",\"namespace\":\"thesis-dr\"},\"spec\":{\"accessModes\":[\"ReadWriteOnce\"],\"resources\":{\"requests\":{\"storage\":\"1Gi\"}},\"storageClassName\":\"local-path\"}}\n",
+      "pv.kubernetes.io/bind-completed": "yes",
+      "pv.kubernetes.io/bound-by-controller": "yes",
+      "volume.beta.kubernetes.io/storage-provisioner": "rancher.io/local-path",
+      "volume.kubernetes.io/selected-node": "k3s-worker-1",
+      "volume.kubernetes.io/storage-provisioner": "rancher.io/local-path"
+    },
+    "creationTimestamp": "2026-11-04T05:58:06Z",
+    "finalizers": [
+      "kubernetes.io/pvc-protection"
+    ],
+    "name": "dr-test-data-restored",
+    "namespace": "thesis-dr",
+    "resourceVersion": "246063",
+    "uid": "95bddcb7-7300-4455-9247-d24f3c1f5b70"
+  },
+  "spec": {
+    "accessModes": [
+      "ReadWriteOnce"
+    ],
+    "resources": {
+      "requests": {
+        "storage": "1Gi"
+      }
+    },
+    "storageClassName": "local-path",
+    "volumeMode": "Filesystem",
+    "volumeName": "pvc-95bddcb7-7300-4455-9247-d24f3c1f5b70"
+  },
+  "status": {
+    "accessModes": [
+      "ReadWriteOnce"
+    ],
+    "capacity": {
+      "storage": "1Gi"
+    },
+    "phase": "Bound"
+  }
+}
