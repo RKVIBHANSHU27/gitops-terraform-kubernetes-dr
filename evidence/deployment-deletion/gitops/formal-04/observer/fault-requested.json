@@ -1,0 +1,7 @@
+{
+  "at_utc": "2026-11-04T18:34:25.367045+00:00",
+  "scheduled_at_utc": "2026-11-04T18:34:24.038341+00:00",
+  "lateness_seconds": 1.328704,
+  "deployment_uid": "18294a31-1497-4654-8079-6c10de3cde73",
+  "command": "kubectl delete deployment/dr-test-app --cascade=foreground --wait=false"
+}

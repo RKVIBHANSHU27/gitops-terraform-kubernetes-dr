@@ -1,0 +1,21 @@
+﻿{
+    "source":  "cloudwatch",
+    "step_seconds":  300,
+    "exported_at_utc":  "2026-11-04T18:41:25.1284513+00:00",
+    "instances":  [
+                      "server=i-0b937c3a7be6be04e",
+                      "worker=i-025c4489ba96e9414"
+                  ],
+    "region":  "eu-west-1",
+    "notes":  [
+                  "Supporting monitoring evidence; observer timing and acknowledgement comparison remain authoritative.",
+                  "CloudWatch end is exclusive; publication delay and five-minute buckets limit timing precision.",
+                  "Missing samples are not zero."
+              ],
+    "end_utc":  "2026-11-04T18:37:10.574000+00:00",
+    "issues":  [
+
+               ],
+    "outcome":  "exported",
+    "start_utc":  "2026-11-04T18:27:22.963000+00:00"
+}
