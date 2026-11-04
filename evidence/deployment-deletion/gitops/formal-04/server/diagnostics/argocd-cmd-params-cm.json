@@ -1,0 +1,15 @@
+{
+    "apiVersion": "v1",
+    "kind": "ConfigMap",
+    "metadata": {
+        "creationTimestamp": "2026-10-19T22:26:17Z",
+        "labels": {
+            "app.kubernetes.io/name": "argocd-cmd-params-cm",
+            "app.kubernetes.io/part-of": "argocd"
+        },
+        "name": "argocd-cmd-params-cm",
+        "namespace": "argocd",
+        "resourceVersion": "1019",
+        "uid": "75856a02-18f2-4555-b731-fb4fbab3ac4e"
+    }
+}
