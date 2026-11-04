@@ -1,0 +1,173 @@
+[
+  {
+    "Id": "m0",
+    "Label": "server/CPUUtilization",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/EC2",
+        "MetricName": "CPUUtilization",
+        "Dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-0b937c3a7be6be04e"
+          }
+        ]
+      },
+      "Period": 300,
+      "Stat": "Average"
+    },
+    "ReturnData": true
+  },
+  {
+    "Id": "m1",
+    "Label": "server/NetworkIn",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/EC2",
+        "MetricName": "NetworkIn",
+        "Dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-0b937c3a7be6be04e"
+          }
+        ]
+      },
+      "Period": 300,
+      "Stat": "Sum"
+    },
+    "ReturnData": true
+  },
+  {
+    "Id": "m2",
+    "Label": "server/NetworkOut",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/EC2",
+        "MetricName": "NetworkOut",
+        "Dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-0b937c3a7be6be04e"
+          }
+        ]
+      },
+      "Period": 300,
+      "Stat": "Sum"
+    },
+    "ReturnData": true
+  },
+  {
+    "Id": "m3",
+    "Label": "server/StatusCheckFailed",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/EC2",
+        "MetricName": "StatusCheckFailed",
+        "Dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-0b937c3a7be6be04e"
+          }
+        ]
+      },
+      "Period": 300,
+      "Stat": "Maximum"
+    },
+    "ReturnData": true
+  },
+  {
+    "Id": "m4",
+    "Label": "worker/CPUUtilization",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/EC2",
+        "MetricName": "CPUUtilization",
+        "Dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-025c4489ba96e9414"
+          }
+        ]
+      },
+      "Period": 300,
+      "Stat": "Average"
+    },
+    "ReturnData": true
+  },
+  {
+    "Id": "m5",
+    "Label": "worker/NetworkIn",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/EC2",
+        "MetricName": "NetworkIn",
+        "Dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-025c4489ba96e9414"
+          }
+        ]
+      },
+      "Period": 300,
+      "Stat": "Sum"
+    },
+    "ReturnData": true
+  },
+  {
+    "Id": "m6",
+    "Label": "worker/NetworkOut",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/EC2",
+        "MetricName": "NetworkOut",
+        "Dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-025c4489ba96e9414"
+          }
+        ]
+      },
+      "Period": 300,
+      "Stat": "Sum"
+    },
+    "ReturnData": true
+  },
+  {
+    "Id": "m7",
+    "Label": "worker/StatusCheckFailed",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/EC2",
+        "MetricName": "StatusCheckFailed",
+        "Dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-025c4489ba96e9414"
+          }
+        ]
+      },
+      "Period": 300,
+      "Stat": "Maximum"
+    },
+    "ReturnData": true
+  },
+  {
+    "Id": "m8",
+    "Label": "worker/CPUCreditBalance",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/EC2",
+        "MetricName": "CPUCreditBalance",
+        "Dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-025c4489ba96e9414"
+          }
+        ]
+      },
+      "Period": 300,
+      "Stat": "Minimum"
+    },
+    "ReturnData": true
+  }
+]

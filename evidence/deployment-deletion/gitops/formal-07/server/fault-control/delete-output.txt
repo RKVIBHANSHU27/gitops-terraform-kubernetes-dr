@@ -1,0 +1,1 @@
+deployment.apps "dr-test-app" deleted from thesis-dr namespace

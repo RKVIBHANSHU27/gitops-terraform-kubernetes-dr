@@ -1,0 +1,6 @@
+{
+  "outcome": "deployment_recreated_and_argocd_synced",
+  "at_utc": "2026-11-04T22:22:11.770839+00:00",
+  "imperative_repair_performed": false,
+  "note": "Observer HTTP/data verification is recorded separately."
+}
