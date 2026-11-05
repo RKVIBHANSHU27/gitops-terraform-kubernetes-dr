@@ -1,0 +1,16 @@
+{
+  "trial_id": "baseline-worker-reboot-1m-pilot-01",
+  "approach": "baseline",
+  "role": "observer",
+  "seed_records": 1000000,
+  "seed_sha256": "cd395385b7a27a14c48fdffbf42669e7426973f0ab0bb2ad69e6c0eb8de0b617",
+  "observer_interval_seconds": 0.5,
+  "observer_timeout_seconds": 5,
+  "healthy_probes_required": 3,
+  "observer_max_seconds": 900,
+  "writer_interval_seconds": 1,
+  "writer_max_seconds": 1200,
+  "prepared_at_utc": "2026-11-05T22:41:46.108070+00:00",
+  "template_source": "experiments/deployment_deletion/prepare_deployment_trial.py",
+  "note": "Preparation only; no workload or fault started."
+}

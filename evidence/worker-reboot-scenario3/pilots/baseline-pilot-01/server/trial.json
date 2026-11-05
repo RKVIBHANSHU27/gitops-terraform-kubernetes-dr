@@ -1,0 +1,10 @@
+{
+  "trial_id": "baseline-worker-reboot-1m-pilot-01",
+  "approach": "baseline",
+  "role": "server",
+  "seed_records": 1000000,
+  "seed_sha256": "cd395385b7a27a14c48fdffbf42669e7426973f0ab0bb2ad69e6c0eb8de0b617",
+  "application_revision": "855a3412883f48306c9cdc10e1be07bf7ced99fa",
+  "prepared_at_utc": "2026-11-05T22:33:08.291305+00:00",
+  "note": "Reset preparation only. Seed verification and experiment setup are not yet complete."
+}

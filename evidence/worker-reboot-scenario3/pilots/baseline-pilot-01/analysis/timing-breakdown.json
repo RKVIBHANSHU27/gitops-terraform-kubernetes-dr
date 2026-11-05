@@ -1,0 +1,59 @@
+{
+  "trial_id": "baseline-worker-reboot-1m-pilot-01",
+  "classification": "pilot; excluded from formal baseline/GitOps statistics",
+  "approach": "baseline",
+  "recorded_at_utc": "2026-11-05T23:27:55.007640+00:00",
+  "milestones_utc": {
+    "reboot_request": "2026-11-05T22:49:12.501916+00:00",
+    "last_healthy_probe": "2026-11-05T22:49:23.844+00:00",
+    "first_failed_probe": "2026-11-05T22:49:29.353+00:00",
+    "worker_new_boot": "2026-11-05T22:50:51+00:00",
+    "kubernetes_node_ready": "2026-11-05T22:51:04Z",
+    "app_container_started": "2026-11-05T22:51:06Z",
+    "first_healthy_http": "2026-11-05T22:51:14.796+00:00",
+    "backup_records_verified": "2026-11-05T22:51:40.729+00:00"
+  },
+  "observed_intervals_seconds": {
+    "first_failed_probe_to_worker_boot_approx": 81.647,
+    "worker_boot_to_first_healthy_http_approx": 23.796,
+    "first_healthy_http_to_record_verification": 25.933,
+    "official_recovery_measure": 131.376345
+  },
+  "data_result": {
+    "verified_starting_seed_records": 1000000,
+    "acknowledged_before_fault_request": 355,
+    "verified_pre_fault_records": 355,
+    "missing_acknowledged": 0,
+    "outcome": "no_observed_loss",
+    "total_acknowledged": 391,
+    "unacknowledged_attempts": 28,
+    "configuration_matches": true
+  },
+  "interpretation": [
+    "Recovery was observed with ArgoCD automation disabled and its controllers stopped.",
+    "The interval ending at OS boot includes shutdown and early startup; it is not a precise EC2 boot-duration measurement.",
+    "The final interval includes consecutive healthy probes and full backup-record verification.",
+    "The backup was a verification reference; it was not restored during reboot recovery."
+  ],
+  "limitations": [
+    "Reboot-request time is not exact fault onset.",
+    "OS boot time has one-second precision; cross-host UTC intervals are approximate.",
+    "Official recovery duration uses the observer's monotonic clock.",
+    "Unacknowledged attempts are not confirmed lost writes.",
+    "These pilot results do not establish a baseline/GitOps performance difference."
+  ],
+  "source_evidence": [
+    "laptop/fault/result.json",
+    "observer/measurement/timing.json",
+    "observer/measurement/probes.jsonl",
+    "observer/worker-boot-evidence.json",
+    "observer/loss.json",
+    "observer/acknowledgements.csv.attempts.jsonl",
+    "server/nodes-after.json",
+    "server/app-after.json",
+    "server/configuration-verification.json",
+    "server/seed-verification.json",
+    "server/argocd-after.json",
+    "server/controllers-after.json"
+  ]
+}

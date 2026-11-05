@@ -1,0 +1,79 @@
+{
+  "outcome": "match",
+  "configuration_matches": true,
+  "differences": [],
+  "error": null
+}
+Evidence: /home/ubuntu/recovery-evidence/baseline-worker-reboot-1m-pilot-01/dataset-reset/configuration-before.json
+node/k3s-worker-1 condition met
+/home/ubuntu/recovery-evidence/baseline-worker-reboot-1m-pilot-01/dataset-reset/seed.sqlite3: OK
+Seed checksum, count and integrity passed.
+pod/dr-test-app-6994464d9d-vrc4l condition met
+/home/ubuntu/recovery-evidence/baseline-worker-reboot-1m-pilot-01/dataset-reset/before-reset-backup/records-backup.sqlite3: OK
+/home/ubuntu/recovery-evidence/baseline-worker-reboot-1m-pilot-01/dataset-reset/before-reset-backup/download-check.sqlite3: OK
+{
+  "snapshot_started_at_utc": "2026-11-05T22:36:05.298007+00:00",
+  "snapshot_finished_at_utc": "2026-11-05T22:36:05.893541+00:00",
+  "snapshot_clock": "application pod UTC wall clock",
+  "backup_records": 1001622,
+  "latest_id": 1001622,
+  "latest_record_stored_at": "2026-11-05T20:49:10.202+00:00",
+  "backup_sha256": "bcd1a4f8354474833ecddf7815fdd06a7e334344e846bec9cc689247ba0f4c46",
+  "backup_bytes": 89231360,
+  "sqlite_integrity_verified": true,
+  "measurement_note": "Snapshot start/end bound the backup operation; neither is an exact database commit timestamp or measured RPO.",
+  "backup_uri": "s3://thesis-dr-backups-853377042744-eu-west-1/backups/before-reset/baseline-worker-reboot-1m-pilot-01/records-backup.sqlite3",
+  "s3_version_id": "VEd1n6IRjjO3kiACFDajueKRDcbeaxoL",
+  "source_pod": "dr-test-app-6994464d9d-vrc4l",
+  "s3_download_verified": true,
+  "download_verified_at_utc": "2026-11-05T22:36:11.991973+00:00"
+}
+Backup created and verified: s3://thesis-dr-backups-853377042744-eu-west-1/backups/before-reset/baseline-worker-reboot-1m-pilot-01/records-backup.sqlite3
+SHA-256: bcd1a4f8354474833ecddf7815fdd06a7e334344e846bec9cc689247ba0f4c46
+Evidence saved to: /home/ubuntu/recovery-evidence/baseline-worker-reboot-1m-pilot-01/dataset-reset/before-reset-backup
+deployment.apps "dr-test-app" deleted from thesis-dr namespace
+persistentvolumeclaim "dr-test-data-restored" deleted from thesis-dr namespace
+node/k3s-worker-1 condition met
+/tmp/tmp.iaRFn9vKWf/records.sqlite3: OK
+persistentvolumeclaim/dr-test-data-restored created
+pod/dr-restore-helper created
+pod/dr-restore-helper condition met
+PASS: checksum and SQLite integrity verified; 1000000 records restored.
+pod "dr-restore-helper" deleted from thesis-dr namespace
+Database restored. The application can now be deployed.
+persistentvolumeclaim/dr-test-data-restored unchanged
+deployment.apps/dr-test-app created
+service/dr-test-app configured
+Waiting for deployment "dr-test-app" rollout to finish: 0 of 1 updated replicas are available...
+deployment "dr-test-app" successfully rolled out
+{
+  "backup_records": 1000000,
+  "application_records": 1000000,
+  "missing_client_refs": [],
+  "changed_client_refs": [],
+  "duplicate_client_refs": [],
+  "missing_records": 0,
+  "changed_records": 0,
+  "duplicate_reference_count": 0,
+  "reference_sample_limit": 1000,
+  "reference_lists_truncated": false,
+  "additional_records": 0,
+  "backup_records_verified": true,
+  "checked_at_utc": "2026-11-05T22:37:51.945693+00:00",
+  "backup_sha256": "cd395385b7a27a14c48fdffbf42669e7426973f0ab0bb2ad69e6c0eb8de0b617",
+  "fields_checked": [
+    "id",
+    "client_ref",
+    "value",
+    "stored_at"
+  ]
+}
+{
+  "outcome": "match",
+  "configuration_matches": true,
+  "differences": [],
+  "error": null
+}
+Evidence: /home/ubuntu/recovery-evidence/baseline-worker-reboot-1m-pilot-01/dataset-reset/configuration-after.json
+PASS: exactly 1,000,000 seed records verified. Evidence: /home/ubuntu/recovery-evidence/baseline-worker-reboot-1m-pilot-01/dataset-reset
+No workload, observer measurement or formal fault was started.
