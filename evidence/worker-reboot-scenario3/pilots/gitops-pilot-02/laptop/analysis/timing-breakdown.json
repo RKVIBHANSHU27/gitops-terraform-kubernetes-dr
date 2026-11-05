@@ -1,0 +1,51 @@
+﻿{
+    "trial_id":  "gitops-worker-reboot-1m-pilot-02",
+    "classification":  "pilot; excluded from formal baseline/GitOps statistics",
+    "approach":  "gitops",
+    "recorded_at_utc":  "2026-11-05T21:05:54.4539552+00:00",
+    "milestones_utc":  {
+                           "reboot_request":  "2026-11-05T20:39:02.211922+00:00",
+                           "last_healthy_probe":  "2026-11-05T20:39:13.463+00:00",
+                           "first_failed_probe":  "2026-11-05T20:39:18.972+00:00",
+                           "worker_new_boot":  "2026-11-05T20:40:52Z",
+                           "kubernetes_node_ready":  "2026-11-05T20:41:03Z",
+                           "app_container_started":  "2026-11-05T20:41:08Z",
+                           "first_healthy_http":  "2026-11-05T20:41:17.813+00:00",
+                           "backup_records_verified":  "2026-11-05T20:41:42.030+00:00"
+                       },
+    "observed_intervals_seconds":  {
+                                       "first_failed_probe_to_worker_boot_approx":  93.028,
+                                       "worker_boot_to_first_healthy_http_approx":  25.813,
+                                       "first_healthy_http_to_record_verification":  24.217,
+                                       "official_recovery_measure":  143.058117
+                                   },
+    "data_result":  {
+                        "acknowledged_before_fault_request":  228,
+                        "missing_acknowledged":  0,
+                        "outcome":  "no_observed_loss",
+                        "configuration_matches":  true,
+                        "persistent_volume_unchanged":  true
+                    },
+    "interpretation":  [
+                           "The longest observed interval ended at the worker\u0027s new boot time. It includes shutdown and early reboot activity; it is not a precise EC2 boot-duration measurement.",
+                           "After boot, the worker became Ready, restarted the existing app container, and HTTP health returned.",
+                           "ArgoCD logged that the application was Synced and skipped auto-sync. No Deployment apply was seen in the supplied controller-log window. The evidence does not show an ArgoCD repair action in this pilot.",
+                           "The final 24.217 seconds were spent between the first healthy HTTP probe and completion of backup-record verification."
+                       ],
+    "limitations":  [
+                        "The EC2 API request time is not the exact node-failure time.",
+                        "The worker boot timestamp from uptime -s has one-second precision.",
+                        "Health probes do not identify the exact beginning or end of the outage.",
+                        "This GitOps pilot cannot be compared statistically with a baseline pilot or formal run."
+                    ],
+    "source_evidence":  [
+                            "laptop/fault/result.json",
+                            "observer/measurement/timing.json",
+                            "observer/measurement/probes.jsonl",
+                            "observer/loss.json",
+                            "server/nodes-after.json",
+                            "server/app-after.json",
+                            "server/argocd-controller-window.log",
+                            "worker uptime -s and k3s-agent journal output captured from the worker terminal"
+                        ]
+}

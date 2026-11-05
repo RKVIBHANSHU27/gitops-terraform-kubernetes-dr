@@ -1,0 +1,10 @@
+{
+  "event": "run_start",
+  "at": "2026-11-05T20:35:09.836+00:00",
+  "url": "http://172.31.37.253:30080",
+  "url_file": "/home/ubuntu/recovery-control/app-url.txt",
+  "count": null,
+  "duration_seconds": 1200.0,
+  "interval": 1.0,
+  "timeout": 5.0
+}

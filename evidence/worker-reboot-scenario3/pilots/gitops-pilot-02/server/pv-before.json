@@ -1,0 +1,60 @@
+{
+    "apiVersion": "v1",
+    "kind": "PersistentVolume",
+    "metadata": {
+        "annotations": {
+            "local.path.provisioner/selected-node": "k3s-worker-1",
+            "pv.kubernetes.io/provisioned-by": "rancher.io/local-path"
+        },
+        "creationTimestamp": "2026-11-04T23:40:34Z",
+        "finalizers": [
+            "kubernetes.io/pv-protection"
+        ],
+        "name": "pvc-28990a39-6068-40d1-aba3-dd4c5b1b575b",
+        "resourceVersion": "265673",
+        "uid": "9f5a5dee-56f4-4764-906d-ac210f137dda"
+    },
+    "spec": {
+        "accessModes": [
+            "ReadWriteOnce"
+        ],
+        "capacity": {
+            "storage": "1Gi"
+        },
+        "claimRef": {
+            "apiVersion": "v1",
+            "kind": "PersistentVolumeClaim",
+            "name": "dr-test-data-restored",
+            "namespace": "thesis-dr",
+            "resourceVersion": "265651",
+            "uid": "28990a39-6068-40d1-aba3-dd4c5b1b575b"
+        },
+        "local": {
+            "path": "/var/lib/rancher/k3s/storage/pvc-28990a39-6068-40d1-aba3-dd4c5b1b575b_thesis-dr_dr-test-data-restored"
+        },
+        "nodeAffinity": {
+            "required": {
+                "nodeSelectorTerms": [
+                    {
+                        "matchExpressions": [
+                            {
+                                "key": "kubernetes.io/hostname",
+                                "operator": "In",
+                                "values": [
+                                    "k3s-worker-1"
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        "persistentVolumeReclaimPolicy": "Delete",
+        "storageClassName": "local-path",
+        "volumeMode": "Filesystem"
+    },
+    "status": {
+        "lastPhaseTransitionTime": "2026-11-04T23:40:34Z",
+        "phase": "Bound"
+    }
+}

@@ -1,0 +1,59 @@
+NAMESPACE     LAST SEEN   TYPE      REASON                    OBJECT                                                 MESSAGE
+default       4m54s       Normal    Starting                  node/k3s-worker-1                                      
+monitoring    6m6s        Warning   NodeNotReady              pod/node-exporter-tv6dp                                Node is not ready
+default       6m6s        Normal    NodeNotReady              node/k3s-worker-1                                      Node k3s-worker-1 status is now: NodeNotReady
+kube-system   6m6s        Warning   NodeNotReady              pod/svclb-traefik-48605804-8qb9f                       Node is not ready
+argocd        6m6s        Warning   NodeNotReady              pod/argocd-server-b789667d5-p8vxd                      Node is not ready
+thesis-dr     6m6s        Warning   NodeNotReady              pod/dr-test-app-6994464d9d-vrc4l                       Node is not ready
+argocd        6m6s        Warning   NodeNotReady              pod/argocd-redis-75485fcc5f-42wk6                      Node is not ready
+argocd        6m6s        Warning   NodeNotReady              pod/argocd-notifications-controller-554c4bbbf5-ktcxp   Node is not ready
+kube-system   6m6s        Normal    UpdatedLoadBalancer       service/traefik                                        Updated LoadBalancer with new IPs: [172.31.37.253 172.31.45.227] -> [172.31.45.227]
+default       4m54s       Normal    CertificateExpirationOK   node/k3s-worker-1                                      Node and Certificate Authority certificates managed by k3s are OK
+default       4m53s       Normal    NodeReady                 node/k3s-worker-1                                      Node k3s-worker-1 status is now: NodeReady
+default       4m53s       Warning   Rebooted                  node/k3s-worker-1                                      Node k3s-worker-1 has been rebooted, boot id: 7effd7ac-70b0-4649-8f1b-c377efc9562f
+default       4m53s       Normal    NodeAllocatableEnforced   node/k3s-worker-1                                      Updated Node Allocatable limit across pods
+default       4m53s       Normal    Starting                  node/k3s-worker-1                                      Starting kubelet.
+default       4m52s       Normal    NodeHasNoDiskPressure     node/k3s-worker-1                                      Node k3s-worker-1 status is now: NodeHasNoDiskPressure
+default       4m52s       Normal    NodeHasSufficientMemory   node/k3s-worker-1                                      Node k3s-worker-1 status is now: NodeHasSufficientMemory
+default       4m52s       Normal    NodeHasSufficientPID      node/k3s-worker-1                                      Node k3s-worker-1 status is now: NodeHasSufficientPID
+kube-system   4m52s       Normal    SandboxChanged            pod/svclb-traefik-48605804-8qb9f                       Pod sandbox changed, it will be killed and re-created.
+monitoring    4m51s       Normal    SandboxChanged            pod/node-exporter-tv6dp                                Pod sandbox changed, it will be killed and re-created.
+argocd        4m51s       Normal    SandboxChanged            pod/argocd-redis-75485fcc5f-42wk6                      Pod sandbox changed, it will be killed and re-created.
+thesis-dr     4m51s       Normal    SandboxChanged            pod/dr-test-app-6994464d9d-vrc4l                       Pod sandbox changed, it will be killed and re-created.
+argocd        4m51s       Normal    SandboxChanged            pod/argocd-server-b789667d5-p8vxd                      Pod sandbox changed, it will be killed and re-created.
+argocd        4m51s       Normal    SandboxChanged            pod/argocd-notifications-controller-554c4bbbf5-ktcxp   Pod sandbox changed, it will be killed and re-created.
+kube-system   4m49s       Normal    Pulled                    pod/svclb-traefik-48605804-8qb9f                       Container image "rancher/klipper-lb:v0.4.17" already present on machine and can be accessed by the pod
+thesis-dr     4m49s       Normal    Pulled                    pod/dr-test-app-6994464d9d-vrc4l                       Container image "ghcr.io/rkvibhanshu27/dr-test-app@sha256:60bab2acc98f0a5139040e92df79c7e7d7a30496bd86dfe7bd7574f81b92ad44" already present on machine and can be accessed by the pod
+monitoring    4m49s       Normal    Created                   pod/node-exporter-tv6dp                                Container created
+thesis-dr     4m49s       Normal    Created                   pod/dr-test-app-6994464d9d-vrc4l                       Container created
+argocd        4m49s       Normal    Pulling                   pod/argocd-notifications-controller-554c4bbbf5-ktcxp   Pulling image "quay.io/argoproj/argocd:v3.5.5"
+kube-system   4m49s       Normal    Created                   pod/svclb-traefik-48605804-8qb9f                       Container created
+argocd        4m49s       Normal    Pulling                   pod/argocd-server-b789667d5-p8vxd                      Pulling image "quay.io/argoproj/argocd:v3.5.5"
+argocd        4m49s       Normal    Pulled                    pod/argocd-redis-75485fcc5f-42wk6                      Container image "quay.io/argoproj/argocd:v3.5.5" already present on machine and can be accessed by the pod
+argocd        4m49s       Normal    Created                   pod/argocd-redis-75485fcc5f-42wk6                      Container created
+monitoring    4m49s       Normal    Pulled                    pod/node-exporter-tv6dp                                Container image "prom/node-exporter:v1.12.1" already present on machine and can be accessed by the pod
+kube-system   4m48s       Normal    Created                   pod/svclb-traefik-48605804-8qb9f                       Container created
+argocd        4m48s       Normal    Started                   pod/argocd-notifications-controller-554c4bbbf5-ktcxp   Container started
+thesis-dr     4m48s       Normal    Started                   pod/dr-test-app-6994464d9d-vrc4l                       Container started
+argocd        4m48s       Normal    Pulled                    pod/argocd-notifications-controller-554c4bbbf5-ktcxp   Successfully pulled image "quay.io/argoproj/argocd:v3.5.5" in 416ms (416ms including waiting). Image size: 221565168 bytes.
+argocd        4m48s       Normal    Started                   pod/argocd-server-b789667d5-p8vxd                      Container started
+argocd        4m48s       Normal    Created                   pod/argocd-server-b789667d5-p8vxd                      Container created
+argocd        4m48s       Normal    Pulled                    pod/argocd-server-b789667d5-p8vxd                      Successfully pulled image "quay.io/argoproj/argocd:v3.5.5" in 394ms (394ms including waiting). Image size: 221565168 bytes.
+kube-system   4m48s       Normal    Started                   pod/svclb-traefik-48605804-8qb9f                       Container started
+kube-system   4m48s       Normal    Pulled                    pod/svclb-traefik-48605804-8qb9f                       Container image "rancher/klipper-lb:v0.4.17" already present on machine and can be accessed by the pod
+argocd        4m48s       Normal    Created                   pod/argocd-notifications-controller-554c4bbbf5-ktcxp   Container created
+kube-system   4m48s       Normal    Started                   pod/svclb-traefik-48605804-8qb9f                       Container started
+monitoring    4m48s       Normal    Started                   pod/node-exporter-tv6dp                                Container started
+kube-system   4m48s       Normal    UpdatedLoadBalancer       service/traefik                                        Updated LoadBalancer with new IPs: [172.31.45.227] -> [172.31.37.253 172.31.45.227]
+argocd        4m48s       Normal    Started                   pod/argocd-redis-75485fcc5f-42wk6                      Container started
+argocd        4m47s       Normal    Pulling                   pod/argocd-redis-75485fcc5f-42wk6                      Pulling image "public.ecr.aws/docker/library/redis:8.2.3-alpine"
+argocd        4m46s       Normal    Pulled                    pod/argocd-redis-75485fcc5f-42wk6                      Successfully pulled image "public.ecr.aws/docker/library/redis:8.2.3-alpine" in 455ms (455ms including waiting). Image size: 27510315 bytes.
+argocd        4m46s       Normal    Created                   pod/argocd-redis-75485fcc5f-42wk6                      Container created
+argocd        4m46s       Normal    Started                   pod/argocd-redis-75485fcc5f-42wk6                      Container started
+argocd        4m46s       Normal    TaintManagerEviction      pod/argocd-notifications-controller-554c4bbbf5-ktcxp   Cancelling deletion of Pod argocd/argocd-notifications-controller-554c4bbbf5-ktcxp
+argocd        4m46s       Normal    TaintManagerEviction      pod/argocd-redis-75485fcc5f-42wk6                      Cancelling deletion of Pod argocd/argocd-redis-75485fcc5f-42wk6
+argocd        4m46s       Normal    TaintManagerEviction      pod/argocd-server-b789667d5-p8vxd                      Cancelling deletion of Pod argocd/argocd-server-b789667d5-p8vxd
+thesis-dr     4m46s       Normal    TaintManagerEviction      pod/dr-test-app-6994464d9d-vrc4l                       Cancelling deletion of Pod thesis-dr/dr-test-app-6994464d9d-vrc4l
+argocd        4m45s       Normal    ResourceUpdated           application/dr-test-app                                Updated health status: Healthy -> Progressing
+argocd        4m40s       Normal    ResourceUpdated           application/dr-test-app                                Updated health status: Progressing -> Healthy
+thesis-dr     4m34s       Warning   Unhealthy                 pod/dr-test-app-6994464d9d-vrc4l                       Readiness probe failed: Get "http://10.42.1.159:8080/healthz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
