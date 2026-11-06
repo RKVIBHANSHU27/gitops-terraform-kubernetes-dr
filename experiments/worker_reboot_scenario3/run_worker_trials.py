@@ -2,7 +2,7 @@
 """Sequential baseline worker-reboot trials. Preview by default; never retry faults.
 
 Run one process on server, observer and Windows laptop. The laptop releases
-each trial only after a screenshot pause, and the next only after archiving.
+each trial after a readiness review, and the next only after archiving.
 This coordinator reuses the repository's reset, backup, writer, observer,
 comparison, configuration verifier, monitoring exporter and scheduled-step code.
 """
@@ -94,7 +94,6 @@ def protocol():
         'write_loss_cutoff': 'Scheduled EC2 reboot command start, using synchronized UTC clocks.',
         'rpo': 'Report acknowledged-write loss and unacknowledged attempts separately; do not infer RPO=0 seconds.',
         'recovery': 'Observe native Kubernetes recovery. No manual repair or backup restore during the outage.',
-        'screenshots': 'Before writes and after final results; never pause a running fault schedule.',
         'failures': 'Stop batch and preserve partial trial; never overwrite, silently retry or replace a result.',
         'source_hash_definition': 'SHA-256 of UTF-8 source with BOM removed and LF newlines; permits Windows checkout line endings.',
         'sources_sha256': {p: hashlib.sha256((REPO / p).read_text(encoding='utf-8-sig').encode()).hexdigest()
@@ -446,7 +445,7 @@ class Trial:
                  '--key', f'backups/{self.trial}/seed-verification.json',
                  '--body', self.dir / 'seed-verification.json', '--if-none-match', '*')
         self.put('seed-ready', **before)
-        print('PASS: full 1,000,000-record seed verified; waiting for laptop screenshot release.', flush=True)
+        print('PASS: full 1,000,000-record seed verified; waiting for laptop readiness review.', flush=True)
         self.wait('start-workload')
         self.unit('backup', ['/bin/bash', str(self.dir / 'wait-and-backup.sh')])
         if not self.active('backup'):
@@ -604,7 +603,7 @@ class Trial:
         seed = self.wait('seed-ready')
         observer = self.wait('observer-ready')
         mapping = self.instances(seed, observer)
-        print(f'\nSCREENSHOT 1 — {self.trial}: 1,000,000 verified seed records; '
+        print(f'\nREADINESS — {self.trial}: 1,000,000 verified seed records; '
               'ArgoCD disabled/controllers stopped; nodes/app ready.', flush=True)
         print(json.dumps({'trial': self.trial, 'protocol_sha256': self.phash,
                           'seed_records': 1_000_000, 'seed_sha256': SEED,
@@ -613,7 +612,7 @@ class Trial:
                           'cluster_and_application': 'ready; checked by server',
                           'independent_observer': 'exact seed count and monitoring checked',
                           'instances': mapping}, indent=2), flush=True)
-        input('Save screenshot in your Word evidence document. Press Enter to START WRITES: ')
+        input('Review readiness. Press Enter to START WRITES: ')
         self.put('start-workload')
         deadline = time.monotonic() + 600
         backup = None
@@ -633,7 +632,7 @@ class Trial:
         self.write('backup-metadata.json', backup)
         self.write('observer-ready.json', state)
         self.put('fault-arm', due_at_utc=due.isoformat(), backup_sha256=backup['backup_sha256'])
-        print(f'PRE-FAULT SCREENSHOT CUE: backup verified, healthy probes; reboot due {due.isoformat()}. '
+        print(f'PRE-FAULT STATUS: backup verified, healthy probes; reboot due {due.isoformat()}. '
               'Do not pause or stop the scheduler.', flush=True)
         print(json.dumps(state, indent=2), flush=True)
         fence = self.wait('server-fault-ready', timeout=max(1, (due - now()).total_seconds()))
@@ -660,7 +659,7 @@ class Trial:
         if result['outcome'] != 'command_succeeded' or not 0 <= result['lateness_seconds'] <= 5:
             raise RuntimeError('Fault request failed or was late; preserve outcome and do not repeat')
         self.put('fault-completed', result=result)
-        print('SCREENSHOT 2 — reboot request result:\n' + json.dumps(result, indent=2), flush=True)
+        print('REBOOT REQUEST RESULT:\n' + json.dumps(result, indent=2), flush=True)
         measured = self.wait('measurement-finished', timeout=1200)
         archives = {side: self.wait(side + '-archived', timeout=1800) for side in ('server', 'observer')}
         self.write('archive-completion-markers.json', archives)
@@ -679,12 +678,12 @@ class Trial:
         summary = read(self.small / 'analysis/summary.json')
         screen = {key: value for key, value in summary.items() if key != 'timing_breakdown'}
         screen['full_archive'] = str(self.large)
-        print(f'\nSCREENSHOT 3 — formal-{self.number:02d}: verified result and archive\n' +
+        print(f'\nTRIAL RESULT — formal-{self.number:02d}: verified result and archive\n' +
               json.dumps(screen, indent=2), flush=True)
         if self.number < self.args.last:
-            input('Save results screenshot and review the trial. Press Enter to proceed to the next trial: ')
+            input('Review the trial. Press Enter to proceed to the next trial: ')
         else:
-            input('Save the final results screenshot. Press Enter to finish: ')
+            input('Review the final trial. Press Enter to finish: ')
 
     def finish_local(self, measured, archives):
         for side, prefix in [('server', f'backups/{self.trial}/server/'),
@@ -775,7 +774,7 @@ def summarize(root, trial, measured):
 
 
 def await_laptop(number, phash, not_before):
-    """Wait without reserving the next formal ID while the user reviews screenshots."""
+    """Wait without reserving the next formal ID while the user reviews trial results."""
     trial = trial_name(number)
     prefix = f'backups/observer/{trial}/worker-automation/'
     print('Waiting for the laptop to release ' + trial + '; no trial folder/reset yet.', flush=True)
@@ -826,7 +825,7 @@ def main(argv=None):
     if args.role in ('server', 'observer') and REPO != Path('/home/ubuntu/gitops-terraform-kubernetes-dr'):
         parser.error('Unexpected EC2 repository path')
     if args.role == 'laptop' and not sys.stdin.isatty():
-        parser.error('Laptop needs an interactive terminal for screenshot/review pauses')
+        parser.error('Laptop needs an interactive terminal for review pauses')
     ctx = None
     try:
         # Reject an existing formal ID anywhere in the requested range before starting it.
