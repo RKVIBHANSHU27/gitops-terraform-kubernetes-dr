@@ -1,0 +1,27 @@
+{
+  "trial_id": "baseline-worker-reboot-1m-04",
+  "published_at_utc": "2026-11-06T19:14:43.654985+00:00",
+  "observer_active": true,
+  "writer_active": true,
+  "ready": {
+    "ready_at_utc": "2026-11-06T19:13:57.735+00:00",
+    "pid": 78994,
+    "url": "http://172.31.37.253:30080",
+    "backup_sha256": "3a9c440edd7b116565e4167a8f10c437689707c3df5430cc1cdba7c1729bf879",
+    "backup_records": 1000060,
+    "note": "Startup verification passed; check live service and recent probes before a fault."
+  },
+  "last_probe": {
+    "event": "healthy",
+    "at_utc": "2026-11-06T19:14:43.279+00:00",
+    "observer_elapsed_seconds": 45.546264,
+    "url": "http://172.31.37.253:30080",
+    "http_status": 200,
+    "started_at_utc": "2026-11-06T19:14:43.277+00:00",
+    "finished_at_utc": "2026-11-06T19:14:43.279+00:00",
+    "duration_seconds": 0.002376
+  },
+  "first_failure": null,
+  "latest_ack_at": "2026-11-06T19:14:43.159+00:00",
+  "timing": null
+}

@@ -1,0 +1,17 @@
+{
+  "snapshot_started_at_utc": "2026-11-06T20:44:28.027664+00:00",
+  "snapshot_finished_at_utc": "2026-11-06T20:44:28.858987+00:00",
+  "snapshot_clock": "application pod UTC wall clock",
+  "backup_records": 1000397,
+  "latest_id": 1000397,
+  "latest_record_stored_at": "2026-11-06T20:39:24.060+00:00",
+  "backup_sha256": "918c2c519723525590959edb23521b2d917e74337a781aa61c69711c2e2ea485",
+  "backup_bytes": 89067520,
+  "sqlite_integrity_verified": true,
+  "measurement_note": "Snapshot start/end bound the backup operation; neither is an exact database commit timestamp or measured RPO.",
+  "backup_uri": "s3://thesis-dr-backups-853377042744-eu-west-1/backups/before-reset/baseline-worker-reboot-1m-08/records-backup.sqlite3",
+  "s3_version_id": "69Eu6GST.5AIoyC8dlJy6FzGg2hednkP",
+  "source_pod": "dr-test-app-6994464d9d-xgpjb",
+  "s3_download_verified": true,
+  "download_verified_at_utc": "2026-11-06T20:44:35.240716+00:00"
+}

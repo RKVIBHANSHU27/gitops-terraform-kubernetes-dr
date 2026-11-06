@@ -1,0 +1,12 @@
+{
+  "trial_id": "baseline-worker-reboot-1m-05-attempt02",
+  "role": "server",
+  "approach": "baseline",
+  "classification": "formal preparation; no workload or fault started",
+  "seed_records": 1000000,
+  "seed_sha256": "cd395385b7a27a14c48fdffbf42669e7426973f0ab0bb2ad69e6c0eb8de0b617",
+  "application_revision": "855a3412883f48306c9cdc10e1be07bf7ced99fa",
+  "code_revision": "e49e37f1abf24bdc000d4aeda7fcafa089f3b9b8",
+  "pilot_template": "baseline-worker-reboot-1m-pilot-01",
+  "prepared_at_utc": "2026-11-06T19:50:04.260789+00:00"
+}

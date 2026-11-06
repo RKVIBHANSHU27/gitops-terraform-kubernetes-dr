@@ -1,0 +1,22 @@
+{
+  "scheduled_at_utc": "2026-11-06T16:09:14.545660+00:00",
+  "command": [
+    "aws",
+    "ec2",
+    "reboot-instances",
+    "--instance-ids",
+    "i-025c4489ba96e9414",
+    "--profile",
+    "thesis-dr",
+    "--region",
+    "eu-west-1",
+    "--no-cli-pager"
+  ],
+  "working_directory": "D:\\Thesis\\gitops-terraform-kubernetes-dr",
+  "max_lateness_seconds": 5.0,
+  "reference_file": null,
+  "reference": null,
+  "time_field": null,
+  "delay_seconds": 0,
+  "note": "Command start is a request timestamp, not proof of fault onset or recovery."
+}

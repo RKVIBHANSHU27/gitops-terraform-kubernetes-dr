@@ -1,0 +1,19 @@
+{
+  "trial_id": "baseline-worker-reboot-1m-10",
+  "classification": "formal",
+  "approach": "baseline",
+  "starting_seed_records": 1000000,
+  "observed_recovery_seconds": 141.110323,
+  "acknowledged_before_fault_request": 354,
+  "verified_pre_fault_records": 354,
+  "missing_acknowledged": 0,
+  "loss_outcome": "no_observed_loss",
+  "unacknowledged_attempts": 28,
+  "configuration_matches": true,
+  "post_recovery_write_read": "passed",
+  "fault_request_lateness_seconds": 0.001039,
+  "fault_request_delay_seconds": 0.00222,
+  "fault_scheduled_at_utc": "2026-11-06T21:34:28.582969+00:00",
+  "matched_small_files": 91,
+  "finalized_at_utc": "2026-11-06T21:39:22.926407+00:00"
+}

@@ -1,0 +1,6 @@
+{
+  "source_url": "http://172.31.37.253:9100/metrics",
+  "raw_metric": "node_boot_time_seconds 1.793987795e+09",
+  "boot_time_utc": "2026-11-06T17:56:35+00:00",
+  "captured_at_utc": "2026-11-06T18:00:49.557486+00:00"
+}
