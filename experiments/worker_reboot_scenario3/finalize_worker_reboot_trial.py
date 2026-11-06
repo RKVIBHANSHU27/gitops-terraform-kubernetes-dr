@@ -8,7 +8,7 @@ It never calls AWS, Kubernetes, or the application and never requests a fault.
 """
 import argparse
 import csv
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 from pathlib import Path
@@ -83,6 +83,23 @@ def evaluate(small, large, trial):
             or not 0 <= fault.get("lateness_seconds", -1) <= 5
             or not fault.get("command_started_at_utc")):
         raise ValueError("Worker reboot request was not valid and timely")
+    # The lateness value is meaningful only if the requested deadline matches
+    # the formal protocol: 300 seconds after the verified backup snapshot.
+    def instant(value):
+        stamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if stamp.tzinfo is None or stamp.utcoffset() is None:
+            raise ValueError("Fault and backup times must include a timezone")
+        return stamp
+    try:
+        expected_fault = instant(backup["snapshot_finished_at_utc"]) + timedelta(seconds=300)
+        scheduled_fault = instant(fault["scheduled_at_utc"])
+    except (KeyError, TypeError, AttributeError) as exc:
+        raise ValueError("Backup-relative fault schedule evidence is missing") from exc
+    if abs((scheduled_fault - expected_fault).total_seconds()) > 0.001:
+        raise ValueError("Reboot was not scheduled 300 seconds after the snapshot")
+    actual_delay = (instant(fault["command_started_at_utc"]) - scheduled_fault).total_seconds()
+    if not 0 <= actual_delay <= 5:
+        raise ValueError("Recorded reboot request was outside its scheduled fault window")
     boot = load(small, "observer/worker-boot-evidence.json")
     nodes = load(small, "server/nodes-after.json").get("items", [])
     worker = next((node for node in nodes
@@ -91,14 +108,12 @@ def evaluate(small, large, trial):
                                   and condition.get("status") == "True"
                                   for condition in worker.get("status", {}).get("conditions", []))):
         raise ValueError("Worker was not Ready after reboot")
-    def instant(value):
-        return datetime.fromisoformat(value.replace("Z", "+00:00"))
     if not (instant(fault["command_started_at_utc"])
             < instant(boot["boot_time_utc"])
             <= instant(timing["recovery_verified_at_utc"])):
         raise ValueError("Worker boot is outside the recovery window")
 
-     # RPO evidence: check how many pre-fault acknowledged writes survived recovery.
+    # RPO evidence: check how many pre-fault acknowledged writes survived recovery.
     # A timestamp gap alone can include time when no writes occurred.
     loss = load(small, "observer/loss.json")
     if (loss.get("acknowledged_before_failure", -1) < 0
@@ -131,6 +146,8 @@ def evaluate(small, large, trial):
         "unacknowledged_attempts": ends[0].get("unacknowledged"),
         "configuration_matches": True, "post_recovery_write_read": "passed",
         "fault_request_lateness_seconds": fault["lateness_seconds"],
+        "fault_request_delay_seconds": actual_delay,
+        "fault_scheduled_at_utc": scheduled_fault.isoformat(),
         "matched_small_files": count,
         "finalized_at_utc": datetime.now(timezone.utc).isoformat(),
     }

@@ -45,10 +45,12 @@ class FinalizationTests(unittest.TestCase):
             "backup_records_verified": True})
         save("server/backup/backup-metadata.json", {
             "backup_records": 1000060, "backup_sha256": "a" * 64,
+            "snapshot_finished_at_utc": "2026-11-05T22:44:12+00:00",
             "sqlite_integrity_verified": True, "s3_download_verified": True,
             "s3_version_id": "immutable-version"})
         save("laptop/fault/result.json", {
             "outcome": "command_succeeded", "lateness_seconds": 0.1,
+            "scheduled_at_utc": "2026-11-05T22:49:12+00:00",
             "command_started_at_utc": "2026-11-05T22:49:12+00:00"})
         save("observer/worker-boot-evidence.json", {
             "boot_time_utc": "2026-11-05T22:50:51+00:00"})
@@ -106,6 +108,36 @@ class FinalizationTests(unittest.TestCase):
         path.write_text(json.dumps(data))
         shutil.copy2(path, self.large / "laptop/fault/result.json")
         with self.assertRaisesRegex(ValueError, "timely"):
+            f.evaluate(self.small, self.large, self.trial)
+
+    # Even a punctual request is invalid if its deadline used the wrong reference.
+    def test_wrong_backup_relative_schedule_is_not_formal(self):
+        path = self.small / "laptop/fault/result.json"
+        data = json.loads(path.read_text())
+        data["scheduled_at_utc"] = "2026-11-05T22:46:12+00:00"
+        path.write_text(json.dumps(data))
+        shutil.copy2(path, self.large / "laptop/fault/result.json")
+        with self.assertRaisesRegex(ValueError, "300 seconds"):
+            f.evaluate(self.small, self.large, self.trial)
+
+    # A missing snapshot timestamp cannot establish the formal schedule.
+    def test_missing_snapshot_timestamp_is_not_formal(self):
+        path = self.small / "server/backup/backup-metadata.json"
+        data = json.loads(path.read_text())
+        del data["snapshot_finished_at_utc"]
+        path.write_text(json.dumps(data))
+        shutil.copy2(path, self.large / "server/backup/backup-metadata.json")
+        with self.assertRaisesRegex(ValueError, "schedule evidence is missing"):
+            f.evaluate(self.small, self.large, self.trial)
+
+    # A plausible lateness field cannot hide a request made outside the window.
+    def test_command_start_outside_scheduled_window_is_not_formal(self):
+        path = self.small / "laptop/fault/result.json"
+        data = json.loads(path.read_text())
+        data["command_started_at_utc"] = "2026-11-05T22:49:18+00:00"
+        path.write_text(json.dumps(data))
+        shutil.copy2(path, self.large / "laptop/fault/result.json")
+        with self.assertRaisesRegex(ValueError, "scheduled fault window"):
             f.evaluate(self.small, self.large, self.trial)
 
 
