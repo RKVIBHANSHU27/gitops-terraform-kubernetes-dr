@@ -1,4 +1,4 @@
-# One-trial baseline worker-reboot control: laptop fault step.
+# One-trial baseline or GitOps worker-reboot control: laptop fault step.
 #
 # Adapted from the successful pilot PowerShell procedure. Prepare and verify
 # the seed, writer, observer and trial backup on EC2 before running this file.
@@ -9,7 +9,7 @@
 # measures recovery with its monotonic clock. Preserve failed attempts.
 param(
     [Parameter(Mandatory = $true)]
-    [ValidatePattern('^baseline-worker-reboot-1m-(0[1-9]|10)(-attempt[0-9]{2})?$')]
+    [ValidatePattern('^(baseline|gitops)-worker-reboot-1m-(0[1-9]|10)(-attempt[0-9]{2})?$')]
     [string]$TrialId,
     [Parameter(Mandatory = $true)]
     [string]$EvidenceFolder

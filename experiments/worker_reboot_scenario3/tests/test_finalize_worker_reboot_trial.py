@@ -10,6 +10,7 @@ import shutil
 import tempfile
 import unittest
 
+# Load the actual finalizer file without contacting the experiment hosts.
 MODULE = Path(__file__).resolve().parents[1] / "finalize_worker_reboot_trial.py"
 spec = importlib.util.spec_from_file_location("worker_finalizer", MODULE)
 f = importlib.util.module_from_spec(spec)
@@ -27,10 +28,12 @@ class FinalizationTests(unittest.TestCase):
         self.large = Path(self.tmp.name) / "large"
 
         def save(name, data):
+            # Save every synthetic input under its real evidence-relative path.
             path = self.small / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps(data) + "\n", encoding="utf-8")
 
+        # Supply matching roles, the frozen seed and verified recovery inputs.
         save("server/trial.json", {"trial_id": self.trial, "role": "server"})
         save("observer/trial.json", {"trial_id": self.trial, "role": "observer"})
         save("server/seed-verification.json", {
@@ -48,6 +51,7 @@ class FinalizationTests(unittest.TestCase):
             "snapshot_finished_at_utc": "2026-11-05T22:44:12+00:00",
             "sqlite_integrity_verified": True, "s3_download_verified": True,
             "s3_version_id": "immutable-version"})
+        # Schedule the synthetic reboot exactly five minutes after the snapshot.
         save("laptop/fault/result.json", {
             "outcome": "command_succeeded", "lateness_seconds": 0.1,
             "scheduled_at_utc": "2026-11-05T22:49:12+00:00",
@@ -57,6 +61,7 @@ class FinalizationTests(unittest.TestCase):
         save("server/nodes-after.json", {"items": [{
             "metadata": {"name": "k3s-worker-1"},
             "status": {"conditions": [{"type": "Ready", "status": "True"}]}}]})
+        # Keep loss, configuration and the later write/read proof independent.
         save("observer/loss.json", {
             "acknowledged_before_failure": 355,
             "verified_pre_failure_records": 355,
@@ -81,6 +86,65 @@ class FinalizationTests(unittest.TestCase):
         self.assertEqual(result["missing_acknowledged"], 0)
         self.assertEqual(result["unacknowledged_attempts"], 28)
         self.assertEqual(result["post_recovery_write_read"], "passed")
+
+    def gitops_fixture(self):
+        """Add matching GitOps activation and post-recovery evidence trees."""
+        trial = "gitops-worker-reboot-1m-01"
+        # Reuse one pinned, healthy Application and seven ready controllers.
+        app = {"spec": {"source": {"targetRevision": f.REVISION},
+                        "syncPolicy": {"automated": {"enabled": True,
+                                                       "selfHeal": True, "prune": False}}},
+               "status": {"sync": {"status": "Synced", "revision": f.REVISION},
+                          "health": {"status": "Healthy"}}}
+        controllers = {"items": [{"kind": "StatefulSet" if name ==
+                                  "argocd-application-controller" else "Deployment",
+                                  "metadata": {"name": name}, "spec": {"replicas": 1},
+                                  "status": {"readyReplicas": 1}}
+                                 for name in f.ARGO_CONTROLLERS]}
+        # Both host metadata files must declare the GitOps approach.
+        for role in ("server", "observer"):
+            for root in (self.small, self.large):
+                path = root / role / "trial.json"
+                path.write_text(json.dumps({"trial_id": trial, "role": role,
+                                            "approach": "gitops"}))
+        # Make both ArgoCD checkpoints byte-identical across evidence copies.
+        for root in (self.small, self.large):
+            for name, data in (("gitops-activation/application-after.json", app),
+                               ("gitops-activation/controllers-after.json", controllers),
+                               ("argocd-after.json", app),
+                               ("controllers-after.json", controllers)):
+                path = root / "server" / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(json.dumps(data))
+        return trial
+
+    def test_gitops_requires_active_healthy_argocd_at_activation_and_recovery(self):
+        # Accept complete evidence, then reject a disabled policy at either point.
+        trial = self.gitops_fixture()
+        self.assertEqual(f.evaluate(self.small, self.large, trial)["approach"], "gitops")
+        for name in ("gitops-activation/application-after.json", "argocd-after.json"):
+            path = self.small / "server" / name
+            data = json.loads(path.read_text())
+            data["spec"]["syncPolicy"]["automated"]["selfHeal"] = False
+            path.write_text(json.dumps(data))
+            (self.large / "server" / name).write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, "GitOps Application"):
+                f.evaluate(self.small, self.large, trial)
+            # Restore the first checkpoint before testing the second.
+            data["spec"]["syncPolicy"]["automated"]["selfHeal"] = True
+            path.write_text(json.dumps(data))
+            (self.large / "server" / name).write_text(json.dumps(data))
+
+    def test_gitops_rejects_stopped_controller(self):
+        # A Synced Application alone does not prove all controllers are running.
+        trial = self.gitops_fixture()
+        path = self.small / "server/gitops-activation/controllers-after.json"
+        data = json.loads(path.read_text())
+        data["items"][0]["status"]["readyReplicas"] = 0
+        path.write_text(json.dumps(data))
+        (self.large / "server/gitops-activation/controllers-after.json").write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, "controllers"):
+            f.evaluate(self.small, self.large, trial)
 
     # Refuse an invalid ID or a changed full-archive copy.
     def test_wrong_id_or_corrupt_archive_rejected(self):

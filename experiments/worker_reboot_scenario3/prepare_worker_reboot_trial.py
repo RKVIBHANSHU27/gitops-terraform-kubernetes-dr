@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare ONE baseline worker-reboot trial from the archived baseline pilot.
+"""Prepare ONE worker-reboot trial using the frozen baseline helper protocol.
 
 Preview is the default. --prepare creates only trial metadata and copies the
 pilot's server/observer helper scripts with a fresh trial ID. It never resets
@@ -27,13 +27,14 @@ FILES = {
 
 def trial_id(value):
     """Allow formal 01–10 and an explicitly numbered attempt; reject paths."""
-    if not re.fullmatch(r"baseline-worker-reboot-1m-(?:0[1-9]|10)(?:-attempt[0-9]{2})?", value):
-        raise argparse.ArgumentTypeError("Use baseline-worker-reboot-1m-01..10[-attemptNN]")
+    if not re.fullmatch(r"(?:baseline|gitops)-worker-reboot-1m-(?:0[1-9]|10)(?:-attempt[0-9]{2})?", value):
+        raise argparse.ArgumentTypeError("Use baseline/gitops-worker-reboot-1m-01..10[-attemptNN]")
     return value
 
 
 def prepare(trial, role):
     # Refuse wrong host, an existing trial and missing pilot sources
+    trial_id(trial)
     if Path.home() != Path("/home/ubuntu") or REPO != Path("/home/ubuntu/gitops-terraform-kubernetes-dr"):
         raise RuntimeError("Prepare on the intended EC2 host as ubuntu")
     target = Path.home() / "recovery-evidence" / trial
@@ -49,11 +50,12 @@ def prepare(trial, role):
     # Record the source revision so the preparation can be traced later.
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()
     metadata = {
-        "trial_id": trial, "role": role, "approach": "baseline",
+        "trial_id": trial, "role": role, "approach": trial.split("-", 1)[0],
         "classification": "formal preparation; no workload or fault started",
         "seed_records": 1000000, "seed_sha256": SEED,
         "application_revision": REVISION, "code_revision": revision,
         "pilot_template": PILOT, "prepared_at_utc": datetime.now(timezone.utc).isoformat(),
+        "protocol_note": "Same backup, writer and observer helpers for both approaches; GitOps activation is recorded separately.",
     }
     with (target / "trial.json").open("x", encoding="utf-8") as stream:
         json.dump(metadata, stream, indent=2)

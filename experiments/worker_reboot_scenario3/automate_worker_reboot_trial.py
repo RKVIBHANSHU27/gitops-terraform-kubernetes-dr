@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Coordinate ONE baseline worker-reboot trial on the server and observer.
+"""Coordinate ONE baseline or GitOps worker-reboot trial on both hosts.
 
 Run one --execute process per host, with the same fresh trial ID. Preview is
 the default. This program prepares the existing pilot helpers, resets and
@@ -24,6 +24,7 @@ from urllib.request import urlopen
 from prepare_worker_reboot_trial import prepare, trial_id, SEED
 
 
+# Use the same repository and evidence bucket for both formal approaches.
 REPO = Path("/home/ubuntu/gitops-terraform-kubernetes-dr")
 BUCKET = "thesis-dr-backups-853377042744-eu-west-1"
 REGION = "eu-west-1"
@@ -37,20 +38,24 @@ def run(*args, capture=False):
 
 
 def unit_active(trial, role):
+    """Read the state of one trial-specific systemd service."""
     unit = f"thesis-{trial}-{role}.service"
     return subprocess.run(["systemctl", "is-active", "--quiet", unit],
                           check=False).returncode == 0
 
 
 def s3_key(trial, phase):
+    """Keep coordination markers separate from backup and archive objects."""
     return f"backups/observer/{trial}/automation/{phase}.json"
 
 
 def require_fresh_attempt(trial, role):
     """Refuse old evidence, allowing the server's seed proof on the observer."""
+    # The server owns all three prefixes; the observer only owns its prefix.
     prefixes = ((f"backups/{trial}/", f"backups/observer/{trial}/",
                  f"backups/before-reset/{trial}/") if role == "server"
                 else (f"backups/observer/{trial}/",))
+    # One existing object is enough to reject reuse of this formal ID.
     for prefix in prefixes:
         raw = run("aws", "s3api", "list-objects-v2", "--bucket", BUCKET,
                   "--prefix", prefix, "--max-keys", "1", "--region", REGION,
@@ -61,11 +66,13 @@ def require_fresh_attempt(trial, role):
 
 def publish(trial, phase, directory):
     """Write one local marker and publish it without replacing any S3 object."""
+    # Exclusive local creation retains the time of the original handoff.
     path = directory / f"automation-{phase}.json"
     with path.open("x", encoding="utf-8") as stream:
         json.dump({"trial_id": trial, "phase": phase,
                    "at_utc": datetime.now(timezone.utc).isoformat()}, stream)
         stream.write("\n")
+    # S3 also refuses a duplicate marker so a second process cannot re-arm.
     run("aws", "s3api", "put-object", "--bucket", BUCKET,
         "--key", s3_key(trial, phase), "--body", str(path),
         "--if-none-match", "*", "--region", REGION)
@@ -76,12 +83,14 @@ def wait_marker(trial, phase, directory, timeout=1800):
     target = directory / f"automation-{phase}.json"
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
+        # Download to a partial path until validation accepts the handoff.
         partial = Path(str(target) + ".partial")
         result = subprocess.run(
             ["aws", "s3api", "get-object", "--bucket", BUCKET,
              "--key", s3_key(trial, phase), "--region", REGION, str(partial)],
             stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
         if result.returncode == 0:
+            # Compare ID, phase and time against this host's preparation.
             marker = json.loads(partial.read_text(encoding="utf-8"))
             prepared = json.loads((directory / "trial.json").read_text(encoding="utf-8"))
             when = datetime.fromisoformat(marker["at_utc"])
@@ -92,6 +101,7 @@ def wait_marker(trial, phase, directory, timeout=1800):
                 raise RuntimeError(f"Wrong, stale or future {phase} marker")
             partial.replace(target)
             return
+        # An absent key means the other host has not reached this phase yet.
         if "NoSuchKey" not in result.stderr and "404" not in result.stderr:
             raise RuntimeError(f"Cannot read {phase} marker: {result.stderr.strip()}")
         time.sleep(2)
@@ -99,6 +109,7 @@ def wait_marker(trial, phase, directory, timeout=1800):
 
 
 def check_seed(path):
+    """Require both the frozen seed hash and complete record-count proof."""
     proof = json.loads(path.read_text(encoding="utf-8"))
     if not (proof.get("backup_sha256") == SEED
             and proof.get("backup_records") == 1_000_000
@@ -110,15 +121,18 @@ def check_seed(path):
 
 def live_observer_checks():
     """Check the post-reset app route and monitoring before any writes."""
+    # The discovery file supplies the current worker NodePort address.
     url = (Path.home() / "recovery-control/app-url.txt").read_text().strip()
     if not re.fullmatch(r"http://(?:[0-9]{1,3}\.){3}[0-9]{1,3}:30080", url):
         raise RuntimeError("Unexpected application URL")
+    # Health and database status must agree with the verified initial seed.
     for endpoint, expected in (("/healthz", {"status": "ok"}),
                                ("/status", {"count": 1_000_000,
                                             "latest_id": 1_000_000})):
         with urlopen(url + endpoint, timeout=10) as response:
             if response.status != 200 or json.load(response) != expected:
                 raise RuntimeError(f"Application {endpoint} does not match seed readiness")
+    # Require Prometheus itself before checking its application and node targets.
     with urlopen("http://127.0.0.1:9090/-/ready", timeout=10) as response:
         if response.status != 200:
             raise RuntimeError("Prometheus is not ready")
@@ -127,11 +141,13 @@ def live_observer_checks():
     up = {row["metric"].get("job") for row in rows if row["value"][1] == "1"}
     if not {"prometheus", "application-health"} <= up:
         raise RuntimeError("Prometheus or application health target is down")
+    # Both server and worker monitoring must be up before the fault.
     node_roles = {row["metric"].get("role") for row in rows
                   if row["metric"].get("job") == "node-resources"
                   and row["value"][1] == "1"}
     if not {"server", "worker"} <= node_roles:
         raise RuntimeError("A node monitoring target is down")
+    # The external blackbox probe must see the same healthy endpoint.
     with urlopen("http://127.0.0.1:9090/api/v1/query?query=probe_success",
                  timeout=10) as response:
         probes = json.load(response)["data"]["result"]
@@ -142,10 +158,12 @@ def live_observer_checks():
 
 def start_unit(trial, role, command):
     """Use the pilot's transient service names and leave logs in journald."""
+    # Prevent two services from collecting overlapping evidence for one role.
     if unit_active(trial, role):
         raise RuntimeError(f"{role} unit already active; preserve this attempt")
     run("sudo", "-n", "systemd-run", "--unit", f"thesis-{trial}-{role}",
         "--uid=ubuntu", "--property=Type=exec", *command)
+    # A launched process that immediately exits cannot be treated as ready.
     if not unit_active(trial, role):
         raise RuntimeError(f"{role} unit did not stay active; inspect its journal")
 
@@ -155,6 +173,7 @@ def wait_verified_backup(trial, directory):
     deadline = time.monotonic() + 900
     metadata = directory / "backup/backup-metadata.json"
     while time.monotonic() < deadline:
+        # The backup service may still be taking or verifying its snapshot.
         if unit_active(trial, "backup"):
             time.sleep(2)
             continue
@@ -164,6 +183,7 @@ def wait_verified_backup(trial, directory):
             record = json.loads(run("sudo", "-n", "cat", str(metadata), capture=True))
         except subprocess.CalledProcessError as exc:
             raise RuntimeError("Backup unit stopped without readable metadata") from exc
+        # Require the correct S3 version, extra workload writes and both checks.
         if (record.get("backup_uri") !=
                 f"s3://{BUCKET}/backups/{trial}/records-backup.sqlite3"
                 or record.get("backup_records", 0) <= 1_000_000
@@ -173,6 +193,14 @@ def wait_verified_backup(trial, directory):
             raise RuntimeError("Trial backup metadata did not verify")
         return
     raise RuntimeError("Backup metadata did not arrive; preserve this attempt")
+
+
+def enable_gitops(directory):
+    """Use scenario 2's pinned seven-controller activation after the reset."""
+    # Import the already-tested activation only for a GitOps server run.
+    sys.path.insert(0, str(REPO / "experiments/deployment_deletion_scenario2"))
+    from automate_deployment_trial import activate_gitops
+    activate_gitops(directory)
 
 
 def server(trial):
@@ -189,6 +217,11 @@ def server(trial):
     run("bash", "scripts/reset-service-dataset.sh", trial, "--execute")
     proof = directory / "seed-verification.json"
     check_seed(proof)
+    # Reset stops ArgoCD. GitOps runs restore and verify it before handoff;
+    # baseline runs retain the stopped-controller condition.
+    if trial.startswith("gitops-"):
+        enable_gitops(directory)
+    # Publishing this seed proof releases the observer to start its services.
     run("aws", "s3api", "put-object", "--bucket", BUCKET,
         "--key", f"backups/{trial}/seed-verification.json",
         "--body", str(proof), "--if-none-match", "*", "--region", REGION)
@@ -222,6 +255,7 @@ def observer(trial):
     proof = directory / "seed-verification.json"
     deadline = time.monotonic() + 1800
     while time.monotonic() < deadline:
+        # A missing seed proof is normal while the server is still resetting.
         partial = Path(str(proof) + ".partial")
         result = subprocess.run(
             ["aws", "s3api", "get-object", "--bucket", BUCKET,
@@ -229,6 +263,7 @@ def observer(trial):
              "--region", REGION, str(partial)],
             stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
         if result.returncode == 0:
+            # Only an exact seed proof may replace the temporary download.
             check_seed(partial)
             partial.replace(proof)
             break
@@ -245,10 +280,12 @@ def observer(trial):
     live_observer_checks()
     start_unit(trial, "observer", ("/bin/bash", str(directory / "wait-and-measure.sh")))
     start_unit(trial, "relay", ("/usr/bin/python3", "-u", str(directory / "relay-status.py")))
+    # The server arms backup only after both observer services are running.
     publish(trial, "observer-started", directory)
     wait_marker(trial, "server-armed", directory)
     if not unit_active(trial, "observer") or not unit_active(trial, "relay"):
         raise RuntimeError("Observer or relay stopped before writer start")
+    # Writer start defines the reference time for the 60-second backup delay.
     run("bash", str(directory / "start-writer.sh"))
     print("Writer started. Wait for verified backup and live readiness before"
           " the laptop reboot step.", flush=True)
@@ -257,12 +294,14 @@ def observer(trial):
     deadline = time.monotonic() + 1500
     announced = False
     while time.monotonic() < deadline:
+        # Measurement owns the recovery outcome; the coordinator only reports it.
         timing = directory / "measurement/timing.json"
         if timing.exists():
             outcome = json.loads(timing.read_text(encoding="utf-8")).get("outcome")
             print(f"Measurement finished: {outcome}. Complete the pilot-style"
                   " post-recovery checks and archive evidence.", flush=True)
             return
+        # Give the screenshot cue once, after live health and writer readiness.
         state = directory / "control-state.json"
         if not announced and state.exists():
             try:
@@ -282,6 +321,7 @@ def observer(trial):
 
 
 def main():
+    # Preview is safe by default; --execute is required separately on each host.
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--trial-id", type=trial_id, required=True)
     parser.add_argument("--role", choices=("server", "observer"), required=True)
@@ -289,10 +329,11 @@ def main():
     args = parser.parse_args()
     if not args.execute:
         print(f"PREVIEW: {args.role} for {args.trial_id}; nothing started.")
-        print("Server: prepare -> reset/verify seed -> arm 60 s backup.")
+        print("Server: prepare -> reset/verify seed -> GitOps activation if selected -> arm 60 s backup.")
         print("Observer: verify seed -> start observer/relay -> start writer.")
         print("Laptop: separate control file requests ONE reboot after readiness.")
         return 0
+    # Leave all evidence intact on failure so a retry uses a new attempt ID.
     try:
         (server if args.role == "server" else observer)(args.trial_id)
         return 0

@@ -36,6 +36,33 @@ class OneTrialAutomationTests(unittest.TestCase):
             self.assertEqual(automation.main(), 0)
         self.assertIn("PREVIEW", output.getvalue())
 
+    def test_gitops_preview_never_activates_or_resets(self):
+        with patch.object(automation, "server", side_effect=AssertionError("server")), \
+             patch.object(automation, "enable_gitops", side_effect=AssertionError("ArgoCD")), \
+             patch("sys.argv", ["automate_worker_reboot_trial.py", "--trial-id",
+                                "gitops-worker-reboot-1m-01", "--role", "server"]):
+            self.assertEqual(automation.main(), 0)
+
+    def test_gitops_activates_after_seed_reset_before_handoff(self):
+        trial = "gitops-worker-reboot-1m-01"
+        events = []
+        with patch.object(Path, "is_file", return_value=True), \
+             patch.object(Path, "exists", return_value=False), \
+             patch.object(automation, "require_fresh_attempt"), \
+             patch.object(automation, "prepare", return_value=Path("/tmp/fake")), \
+             patch.object(automation, "check_seed", side_effect=lambda _: events.append("seed")), \
+             patch.object(automation, "enable_gitops", side_effect=lambda _: events.append("gitops")), \
+             patch.object(automation, "wait_marker", side_effect=lambda *_: events.append("handoff")), \
+             patch.object(automation, "start_unit"), \
+             patch.object(automation, "publish"), \
+             patch.object(automation, "wait_verified_backup"), \
+             patch.object(automation, "run", side_effect=lambda *args, **_: events.append(
+                 "reset" if any("reset-service-dataset.sh" in str(x) for x in args) else "other")):
+            automation.server(trial)
+        self.assertLess(events.index("reset"), events.index("seed"))
+        self.assertLess(events.index("seed"), events.index("gitops"))
+        self.assertLess(events.index("gitops"), events.index("handoff"))
+
     def test_seed_must_match_frozen_one_million_records(self):
         # A count alone cannot substitute for the agreed seed hash and proof.
         with tempfile.TemporaryDirectory() as temporary:

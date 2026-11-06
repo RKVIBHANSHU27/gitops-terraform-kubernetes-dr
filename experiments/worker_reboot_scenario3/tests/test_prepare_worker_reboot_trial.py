@@ -32,18 +32,20 @@ class PreparationTests(unittest.TestCase):
         self.assertIn("PREVIEW ONLY", output.getvalue())
 
     # Both numbered formal runs and a separate attempt are accepted.
-    def test_accepts_only_baseline_formal_ids(self):
-        for number in range(1, 11):
-            trial = f"baseline-worker-reboot-1m-{number:02d}"
-            self.assertEqual(prepare.trial_id(trial), trial)
-        attempt = "baseline-worker-reboot-1m-01-attempt02"
-        self.assertEqual(prepare.trial_id(attempt), attempt)
+    def test_accepts_both_approaches_and_formal_attempt_ids(self):
+        for approach in ("baseline", "gitops"):
+            for number in range(1, 11):
+                trial = f"{approach}-worker-reboot-1m-{number:02d}"
+                self.assertEqual(prepare.trial_id(trial), trial)
+            attempt = f"{approach}-worker-reboot-1m-01-attempt02"
+            self.assertEqual(prepare.trial_id(attempt), attempt)
 
     # Reject unsafe paths, pilot IDs, other approaches and invalid run numbers.
     def test_rejects_invalid_or_unsafe_ids(self):
         for name in ("baseline-worker-reboot-1m-00",
                      "baseline-worker-reboot-1m-11",
-                     "gitops-worker-reboot-1m-01",
+                     "gitops-worker-reboot-1m-00",
+                     "other-worker-reboot-1m-01",
                      "baseline-worker-reboot-1m-01/../../other",
                      "baseline-worker-reboot-1m-pilot-01"):
             with self.subTest(name=name), self.assertRaises(argparse.ArgumentTypeError):
