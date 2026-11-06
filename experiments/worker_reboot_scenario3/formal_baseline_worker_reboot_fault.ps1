@@ -21,20 +21,41 @@ $region = 'eu-west-1'
 $profile = 'thesis-dr'
 $instanceId = 'i-025c4489ba96e9414'
 
-# Check Windows time before reserving evidence or scheduling a fault.
-$clock = (w32tm /query /status 2>&1) -join ' '
-if ($LASTEXITCODE -ne 0 -or $clock -match 'Leap Indicator:\s*3|Local CMOS Clock|Last Successful Sync Time:\s*unspecified') {
-    throw 'Windows clock is not confirmed synchronized; no reboot.'
+# Compare laptop UTC with an AWS HTTPS response before reserving evidence.
+# HTTP Date has one-second precision. Use the sample with the shortest
+# round trip and refuse scheduling if the offset cannot be bounded.
+$clockSamples = @()
+for ($i = 0; $i -lt 3; $i++) {
+    $before = [datetimeoffset]::UtcNow
+    $headers = $null
+    try {
+        $response = Invoke-WebRequest -Uri 'https://s3.eu-west-1.amazonaws.com/' -Method Head -UseBasicParsing -TimeoutSec 5
+        $headers = $response.Headers
+    } catch {
+        if ($_.Exception.Response) { $headers = $_.Exception.Response.Headers }
+    }
+    $after = [datetimeoffset]::UtcNow
+    if (!$headers -or !$headers['Date']) { throw 'Cannot obtain AWS UTC date; no reboot.' }
+    $awsTime = [datetimeoffset]::Parse($headers['Date'])
+    $roundTrip = ($after - $before).TotalSeconds
+    $midpoint = $before.AddTicks([long](($after - $before).Ticks / 2))
+    $clockSamples += [pscustomobject]@{
+        sampled_at_utc = $midpoint.ToString('o')
+        aws_date_utc = $awsTime.ToString('o')
+        round_trip_seconds = $roundTrip
+        offset_seconds_approx = ($midpoint - $awsTime).TotalSeconds
+    }
 }
-$source = (w32tm /query /source 2>&1) -join ' '
-if ($LASTEXITCODE -ne 0 -or $source -match 'Local CMOS Clock') {
-    throw 'Windows time source is not synchronized; no reboot.'
+$bestClock = $clockSamples | Sort-Object round_trip_seconds | Select-Object -First 1
+if ($bestClock.round_trip_seconds -gt 2 -or [math]::Abs($bestClock.offset_seconds_approx) -gt 2) {
+    throw 'Laptop UTC offset is too uncertain for the five-second fault window; no reboot.'
 }
 
 # Download current observer status and verified backup metadata. Keep every
 # file under a unique formal attempt folder; never overwrite a failed trial.
 if (Test-Path -LiteralPath $EvidenceFolder) { throw 'Evidence folder already exists.' }
 New-Item -ItemType Directory -Path $EvidenceFolder | Out-Null
+$clockSamples | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath (Join-Path $EvidenceFolder 'clock-check.json')
 $statusPath = Join-Path $EvidenceFolder 'observer-ready.json'
 $backupPath = Join-Path $EvidenceFolder 'backup-metadata.json'
 aws s3api get-object --bucket $bucket --key "backups/observer/$TrialId/control-state.json" --profile $profile --region $region $statusPath | Out-Null
