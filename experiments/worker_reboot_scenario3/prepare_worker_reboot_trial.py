@@ -33,7 +33,7 @@ def trial_id(value):
 
 
 def prepare(trial, role):
-    # Section 1: Refuse wrong host, an existing trial and missing pilot sources.
+    # Refuse wrong host, an existing trial and missing pilot sources
     if Path.home() != Path("/home/ubuntu") or REPO != Path("/home/ubuntu/gitops-terraform-kubernetes-dr"):
         raise RuntimeError("Prepare on the intended EC2 host as ubuntu")
     target = Path.home() / "recovery-evidence" / trial
@@ -44,8 +44,9 @@ def prepare(trial, role):
         if not source.is_file():
             raise RuntimeError(f"Archived pilot script is missing: {source}")
 
-    # Section 2: Create fresh preparation evidence. No cloud or cluster action.
+    # Create fresh preparation evidence and No cloud or cluster action.
     target.mkdir(parents=True, exist_ok=False)
+    # Record the source revision so the preparation can be traced later.
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()
     metadata = {
         "trial_id": trial, "role": role, "approach": "baseline",
@@ -58,10 +59,11 @@ def prepare(trial, role):
         json.dump(metadata, stream, indent=2)
         stream.write("\n")
 
-    # Section 3: Copy the proven pilot helpers and substitute only the ID.
+    # Copy the proven pilot helpers and substitute only the ID
     # Inspect their contents before any later execution.
     for source in sources:
         original = source.read_text(encoding="utf-8")
+        # Refuse a template that cannot be tied to the archived pilot.
         if PILOT not in original:
             raise RuntimeError(f"Pilot ID is absent in {source}; preserve partial preparation")
         updated = original.replace(PILOT, trial)
@@ -70,6 +72,7 @@ def prepare(trial, role):
         destination = target / source.name
         with destination.open("x", encoding="utf-8", newline="\n") as stream:
             stream.write(updated)
+        # Syntax-check copied helpers without executing a workload or fault.
         if destination.suffix == ".sh":
             subprocess.run(["bash", "-n", str(destination)], check=True)
         elif destination.suffix == ".py":
@@ -78,6 +81,7 @@ def prepare(trial, role):
     print("No reset, writer, backup, observer or reboot was started.")
 
 
+# Preview is the default; --prepare creates one host's files.
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--trial-id", type=trial_id, required=True)
