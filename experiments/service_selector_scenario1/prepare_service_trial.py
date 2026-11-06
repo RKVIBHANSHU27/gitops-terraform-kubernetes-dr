@@ -246,7 +246,7 @@ def scripts(trial_id, role):
     # Prepare only the scripts needed on this host.
     if role == "server":
         result["wait-and-backup.sh"] = WAIT_AND_BACKUP_SH
-        controller = (f'/usr/bin/python3 -u {repo}/experiments/service_selector/service_trial_control.py '
+        controller = (f'/usr/bin/python3 -u {repo}/experiments/service_selector_scenario1/service_trial_control.py '
                       f'--trial-id {trial_id} --approach {control.APPROACH} --arm')
         result["start-server.sh"] = (
             '#!/usr/bin/env bash\nset -euo pipefail\n'

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Coordinate one Service-selector trial across server and observer via S3.
+"""Coordinate one Deployment-deletion trial across server and observer via S3.
 
 Preview is the default. Run --execute once on each host, in separate terminals.
 The existing scripts own the dataset reset, backup, fault, and recovery checks.
@@ -146,7 +146,7 @@ def prepare(trial, role):
     directory = Path.home() / 'recovery-evidence' / trial
     if directory.exists():
         raise RuntimeError(f'{directory} exists; never overwrite or resume automatically')
-    run(sys.executable, 'experiments/service_selector/prepare_service_trial.py', '--trial-id', trial,
+    run(sys.executable, 'experiments/deployment_deletion_scenario2/prepare_deployment_trial.py', '--trial-id', trial,
         '--approach', trial.split('-', 1)[0], '--role', role, '--prepare')
     return directory
 
@@ -267,7 +267,7 @@ def server(trial):
     # Publish the server handoff only while backup and controller units are active.
     deadline = time.monotonic() + 60
     while time.monotonic() < deadline:
-        if ((directory / 'fault-control' / 'desired-service.json').exists()
+        if ((directory / 'fault-control' / 'desired-deployment.json').exists()
                 and unit_active(trial, 'backup')
                 and unit_active(trial, 'control')):
             publish(trial, 'server-started')
@@ -338,15 +338,15 @@ def observer(trial):
     raise RuntimeError('No timing result within 25 minutes; inspect services and keep all evidence')
 
 
-# Keep preview as the default and accept only formal Service-selector trial IDs.
+# Keep preview as the default and accept only Deployment-deletion trial IDs.
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--trial-id', required=True)
     parser.add_argument('--role', choices=('server', 'observer'), required=True)
     parser.add_argument('--execute', action='store_true')
     args = parser.parse_args()
-    if not re.fullmatch(r'(?:baseline|gitops)-service-selector-fault-1m-[0-9]{2,3}', args.trial_id):
-        parser.error('Only formal Service-selector trial IDs without retries are supported')
+    if not re.fullmatch(r'(?:baseline|gitops)-deployment-deletion-1m-(?:pilot-[0-9]{2}|[0-9]{2,3})', args.trial_id):
+        parser.error('Only Deployment-deletion pilot or formal IDs without retries are supported')
     if not args.execute:
         print(f'PREVIEW: {args.role} for {args.trial_id}. No files, services, writes or faults started.')
         print('Server: prepare -> reset/verify seed -> enable ArgoCD for GitOps -> wait observer -> arm controller.')
@@ -364,3 +364,4 @@ def main():
 
 if __name__ == '__main__':
     raise SystemExit(main())
+
