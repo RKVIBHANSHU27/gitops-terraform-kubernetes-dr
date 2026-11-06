@@ -9,6 +9,7 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -91,6 +92,28 @@ class OneTrialAutomationTests(unittest.TestCase):
              patch.object(automation, "run", side_effect=AssertionError("ran")):
             with self.assertRaisesRegex(RuntimeError, "already active"):
                 automation.start_unit(self.TRIAL, "backup", ("/bin/bash", "unused"))
+
+    def test_root_only_backup_is_read_after_unit_stops(self):
+        # backup-data.sh uses root:root 700; ubuntu cannot stat its contents.
+        with tempfile.TemporaryDirectory() as temporary:
+            metadata = Path(temporary) / "backup/backup-metadata.json"
+            valid = {"backup_uri": f"s3://{automation.BUCKET}/backups/{self.TRIAL}/records-backup.sqlite3",
+                     "backup_records": 1_000_001, "sqlite_integrity_verified": True,
+                     "s3_download_verified": True, "s3_version_id": "version-1"}
+            with patch.object(automation, "unit_active", side_effect=[True, False]), \
+                 patch.object(automation, "run", return_value=json.dumps(valid)) as reader, \
+                 patch.object(automation.time, "sleep") as pause, \
+                 patch.object(Path, "exists", side_effect=PermissionError("root-only backup")):
+                automation.wait_verified_backup(self.TRIAL, Path(temporary))
+            pause.assert_called_once_with(2)
+            reader.assert_called_once_with("sudo", "-n", "cat", str(metadata), capture=True)
+
+    def test_stopped_backup_without_readable_metadata_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            with patch.object(automation, "unit_active", return_value=False), \
+                 patch.object(automation, "run", side_effect=subprocess.CalledProcessError(1, "cat")):
+                with self.assertRaisesRegex(RuntimeError, "without readable metadata"):
+                    automation.wait_verified_backup(self.TRIAL, Path(temporary))
 
 
 if __name__ == "__main__":

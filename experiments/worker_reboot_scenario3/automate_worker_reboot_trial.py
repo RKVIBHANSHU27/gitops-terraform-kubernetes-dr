@@ -150,6 +150,31 @@ def start_unit(trial, role, command):
         raise RuntimeError(f"{role} unit did not stay active; inspect its journal")
 
 
+def wait_verified_backup(trial, directory):
+    """Read the root-owned backup metadata only after its service finishes."""
+    deadline = time.monotonic() + 900
+    metadata = directory / "backup/backup-metadata.json"
+    while time.monotonic() < deadline:
+        if unit_active(trial, "backup"):
+            time.sleep(2)
+            continue
+        # backup-data.sh creates backup/ as root:root 700. Do not call
+        # Path.exists or read_text here as the ubuntu coordinator.
+        try:
+            record = json.loads(run("sudo", "-n", "cat", str(metadata), capture=True))
+        except subprocess.CalledProcessError as exc:
+            raise RuntimeError("Backup unit stopped without readable metadata") from exc
+        if (record.get("backup_uri") !=
+                f"s3://{BUCKET}/backups/{trial}/records-backup.sqlite3"
+                or record.get("backup_records", 0) <= 1_000_000
+                or record.get("sqlite_integrity_verified") is not True
+                or record.get("s3_download_verified") is not True
+                or not record.get("s3_version_id")):
+            raise RuntimeError("Trial backup metadata did not verify")
+        return
+    raise RuntimeError("Backup metadata did not arrive; preserve this attempt")
+
+
 def server(trial):
     # Check the target host and unused ID before the reset can modify data.
     if not Path("/etc/rancher/k3s/k3s.yaml").is_file():
@@ -177,27 +202,9 @@ def server(trial):
 
     # The backup helper schedules its snapshot 60 s after writer start.
     # The laptop alone checks the verified backup before scheduling a reboot.
-    deadline = time.monotonic() + 900
-    metadata = directory / "backup/backup-metadata.json"
-    while time.monotonic() < deadline:
-        # Wait for the helper to finish before parsing its metadata file.
-        active = unit_active(trial, "backup")
-        if metadata.exists() and not active:
-            record = json.loads(metadata.read_text(encoding="utf-8"))
-            if (record.get("backup_uri") !=
-                    f"s3://{BUCKET}/backups/{trial}/records-backup.sqlite3"
-                    or record.get("backup_records", 0) <= 1_000_000
-                    or record.get("sqlite_integrity_verified") is not True
-                    or record.get("s3_download_verified") is not True
-                    or not record.get("s3_version_id")):
-                raise RuntimeError("Trial backup metadata did not verify")
-            print("Backup verified. Check live observer status, then run the"
-                  " separate laptop control file before the fault deadline.", flush=True)
-            return
-        if not active:
-            raise RuntimeError("Backup unit stopped without verified metadata")
-        time.sleep(2)
-    raise RuntimeError("Backup metadata did not arrive; preserve this attempt")
+    wait_verified_backup(trial, directory)
+    print("Backup verified. Check live observer status, then run the"
+          " separate laptop control file before the fault deadline.", flush=True)
 
 
 def observer(trial):
