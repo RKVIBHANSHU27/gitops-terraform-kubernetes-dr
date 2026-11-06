@@ -1,0 +1,97 @@
+"""Offline checks for the one-trial worker reboot coordination boundaries.
+
+These tests use fake S3 responses and synthetic evidence. They do not reset
+data, start services, write to AWS, or request a reboot.
+"""
+
+import contextlib
+import importlib.util
+import io
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+FOLDER = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(FOLDER))
+spec = importlib.util.spec_from_file_location(
+    "worker_automation", FOLDER / "automate_worker_reboot_trial.py")
+automation = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(automation)
+
+
+class OneTrialAutomationTests(unittest.TestCase):
+    TRIAL = "baseline-worker-reboot-1m-01-attempt02"
+
+    def test_preview_never_prepares_or_calls_external_tools(self):
+        # A bare command is safe even with a real formal trial ID.
+        with patch.object(automation, "server", side_effect=AssertionError("server")), \
+             patch.object(automation, "observer", side_effect=AssertionError("observer")), \
+             patch("sys.argv", ["automate_worker_reboot_trial.py",
+                                "--trial-id", self.TRIAL, "--role", "server"]), \
+             contextlib.redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(automation.main(), 0)
+        self.assertIn("PREVIEW", output.getvalue())
+
+    def test_seed_must_match_frozen_one_million_records(self):
+        # A count alone cannot substitute for the agreed seed hash and proof.
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "seed.json"
+            valid = {"backup_sha256": automation.SEED,
+                     "backup_records": 1_000_000,
+                     "application_records": 1_000_000,
+                     "additional_records": 0,
+                     "backup_records_verified": True}
+            path.write_text(json.dumps(valid))
+            automation.check_seed(path)
+            valid["backup_sha256"] = "incorrect"
+            path.write_text(json.dumps(valid))
+            with self.assertRaisesRegex(RuntimeError, "seed"):
+                automation.check_seed(path)
+
+    def test_server_refuses_existing_remote_attempt(self):
+        # The server must reject any earlier trial evidence before reset.
+        with patch.object(automation, "run", return_value='{"KeyCount":1}') as run:
+            with self.assertRaisesRegex(RuntimeError, "already exists"):
+                automation.require_fresh_attempt(self.TRIAL, "server")
+        self.assertIn(f"backups/{self.TRIAL}/", run.call_args.args)
+
+    def test_observer_allows_server_seed_but_refuses_old_observer_data(self):
+        # The server's seed proof must exist when the observer is launched.
+        with patch.object(automation, "run", return_value='{"KeyCount":0}') as run:
+            automation.require_fresh_attempt(self.TRIAL, "observer")
+        self.assertEqual(run.call_count, 1)
+        self.assertIn(f"backups/observer/{self.TRIAL}/", run.call_args.args)
+        with patch.object(automation, "run", return_value='{"KeyCount":1}'):
+            with self.assertRaisesRegex(RuntimeError, "already exists"):
+                automation.require_fresh_attempt(self.TRIAL, "observer")
+
+    def test_missing_or_stale_handoff_is_rejected(self):
+        # A marker copied from a prior attempt cannot arm this trial.
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            (directory / "trial.json").write_text(json.dumps({
+                "prepared_at_utc": "2026-11-06T10:00:00+00:00"}))
+
+            def fake_download(args, **_kwargs):
+                Path(args[-1]).write_text(json.dumps({
+                    "trial_id": self.TRIAL, "phase": "server-armed",
+                    "at_utc": "2026-11-06T09:00:00+00:00"}))
+                return type("Result", (), {"returncode": 0, "stderr": ""})()
+
+            with patch.object(automation.subprocess, "run", side_effect=fake_download):
+                with self.assertRaisesRegex(RuntimeError, "stale"):
+                    automation.wait_marker(self.TRIAL, "server-armed", directory)
+
+    def test_active_unit_is_not_started_twice(self):
+        # A second invocation must never start a duplicate observer or backup.
+        with patch.object(automation, "unit_active", return_value=True), \
+             patch.object(automation, "run", side_effect=AssertionError("ran")):
+            with self.assertRaisesRegex(RuntimeError, "already active"):
+                automation.start_unit(self.TRIAL, "backup", ("/bin/bash", "unused"))
+
+
+if __name__ == "__main__":
+    unittest.main()
