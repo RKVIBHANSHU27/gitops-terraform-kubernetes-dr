@@ -26,6 +26,25 @@ spec.loader.exec_module(automation)
 class OneTrialAutomationTests(unittest.TestCase):
     TRIAL = "baseline-worker-reboot-1m-01-attempt02"
 
+    def gitops_snapshots(self, enabled=True, replicas=1):
+        """Build the pinned Application and all seven controller snapshots."""
+        app = {"spec": {"source": {"targetRevision": automation.REVISION,
+                                    "repoURL": "https://github.com/RKVIBHANSHU27/gitops-terraform-kubernetes-dr.git",
+                                    "path": "kubernetes", "directory": {"include": "app.yaml"}},
+                        "destination": {"server": "https://kubernetes.default.svc",
+                                        "namespace": "thesis-dr"},
+                        "syncPolicy": {"automated": {"enabled": enabled,
+                                                       "selfHeal": enabled, "prune": False}}},
+               "status": {"sync": {"status": "Synced", "revision": automation.REVISION},
+                          "health": {"status": "Healthy"}}}
+        names = (*automation.ARGO_DEPLOYMENTS, automation.ARGO_CONTROLLER)
+        resources = {"items": [{"kind": "StatefulSet" if name == automation.ARGO_CONTROLLER
+                                 else "Deployment", "metadata": {"name": name, "generation": 1},
+                                 "spec": {"replicas": replicas},
+                                 "status": {"readyReplicas": replicas, "observedGeneration": 1}}
+                                for name in names]}
+        return app, resources
+
     def test_preview_never_prepares_or_calls_external_tools(self):
         # A bare command is safe even with a real formal trial ID.
         with patch.object(automation, "server", side_effect=AssertionError("server")), \
@@ -62,6 +81,65 @@ class OneTrialAutomationTests(unittest.TestCase):
         self.assertLess(events.index("reset"), events.index("seed"))
         self.assertLess(events.index("seed"), events.index("gitops"))
         self.assertLess(events.index("gitops"), events.index("handoff"))
+
+    def test_gitops_ready_requires_pinned_app_and_seven_ready_controllers(self):
+        # The live gate must reject drift or a stopped ArgoCD component.
+        app, resources = self.gitops_snapshots()
+
+        def snapshots(*args, **kwargs):
+            return json.dumps(app if "application/dr-test-app" in args else resources)
+
+        with patch.object(automation, "run", side_effect=snapshots):
+            automation.gitops_ready()
+            resources["items"][0]["status"]["readyReplicas"] = 0
+            with self.assertRaisesRegex(RuntimeError, "controller is not ready"):
+                automation.gitops_ready()
+            resources["items"][0]["status"]["readyReplicas"] = 1
+            app["spec"]["source"]["targetRevision"] = "wrong"
+            with self.assertRaisesRegex(RuntimeError, "source or destination"):
+                automation.gitops_ready()
+
+    def test_gitops_activation_requires_stopped_controllers_before_scaling(self):
+        # Abort without patching when reset left a controller running.
+        app, resources = self.gitops_snapshots(enabled=False, replicas=0)
+        resources["items"][0]["spec"]["replicas"] = 1
+        calls = []
+
+        def snapshots(*args, **kwargs):
+            calls.append(args)
+            return json.dumps(app if "application/dr-test-app" in args else resources)
+
+        with tempfile.TemporaryDirectory() as temporary, \
+             patch.object(automation, "run", side_effect=snapshots):
+            with self.assertRaisesRegex(RuntimeError, "controllers must be stopped"):
+                automation.enable_gitops(Path(temporary))
+        self.assertFalse(any("patch" in args or "scale" in args for args in calls))
+
+    def test_gitops_activation_records_both_states_before_writer(self):
+        # A successful activation writes both snapshots and waits for readiness.
+        app, resources = self.gitops_snapshots(enabled=False, replicas=0)
+        after_app, after_resources = self.gitops_snapshots()
+        calls = []
+
+        def snapshots(*args, **kwargs):
+            calls.append(args)
+            if "application/dr-test-app" in args and "get" in args:
+                return json.dumps(app)
+            if "deployments,statefulsets,pods" in args:
+                return json.dumps(resources)
+            return None
+
+        with tempfile.TemporaryDirectory() as temporary, \
+             patch.object(automation, "run", side_effect=snapshots), \
+             patch.object(automation, "gitops_ready", return_value=(after_app, after_resources)):
+            folder = Path(temporary) / "trial"
+            folder.mkdir()
+            automation.enable_gitops(folder)
+            activation = folder / "gitops-activation"
+            self.assertEqual(json.loads((activation / "application-before.json").read_text()), app)
+            self.assertEqual(json.loads((activation / "application-after.json").read_text()), after_app)
+            self.assertTrue((activation / "completed-at.txt").is_file())
+        self.assertEqual(sum("scale" in args for args in calls), 7)
 
     def test_seed_must_match_frozen_one_million_records(self):
         # A count alone cannot substitute for the agreed seed hash and proof.

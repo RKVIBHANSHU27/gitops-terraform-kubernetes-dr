@@ -19,7 +19,7 @@ Set-Location 'D:\Thesis\gitops-terraform-kubernetes-dr'
 # Fix the backup location and worker identity for this experiment.
 $bucket = 'thesis-dr-backups-853377042744-eu-west-1'
 $region = 'eu-west-1'
-$profile = 'thesis-dr'
+$awsProfile = 'thesis-dr'
 $instanceId = 'i-025c4489ba96e9414'
 
 # Check laptop UTC against the AWS S3 server Date header. This is
@@ -62,9 +62,9 @@ New-Item -ItemType Directory -Path $laptopEvidence | Out-Null
 $clockSamples | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath (Join-Path $laptopEvidence 'clock-check.json')
 $statusPath = Join-Path $laptopEvidence 'observer-ready.json'
 $backupPath = Join-Path $laptopEvidence 'backup-metadata.json'
-aws s3api get-object --bucket $bucket --key "backups/observer/$TrialId/control-state.json" --profile $profile --region $region $statusPath | Out-Null
+aws s3api get-object --bucket $bucket --key "backups/observer/$TrialId/control-state.json" --profile $awsProfile --region $region $statusPath | Out-Null
 if ($LASTEXITCODE -ne 0) { throw 'Observer status unavailable; no reboot.' }
-aws s3api get-object --bucket $bucket --key "backups/$TrialId/backup-metadata.json" --profile $profile --region $region $backupPath | Out-Null
+aws s3api get-object --bucket $bucket --key "backups/$TrialId/backup-metadata.json" --profile $awsProfile --region $region $backupPath | Out-Null
 if ($LASTEXITCODE -ne 0) { throw 'Backup metadata unavailable; no reboot.' }
 # Read the current observer state and verified snapshot metadata.
 $state = Get-Content -LiteralPath $statusPath -Raw | ConvertFrom-Json
@@ -82,7 +82,7 @@ if ($backup.backup_uri -ne "s3://$bucket/backups/$TrialId/records-backup.sqlite3
     throw 'Observer and verified backup do not match; no reboot.'
 }
 # Confirm that the reboot target is the expected running worker.
-$raw = (aws ec2 describe-instances --instance-ids $instanceId --profile $profile --region $region --output json) -join [Environment]::NewLine
+$raw = (aws ec2 describe-instances --instance-ids $instanceId --profile $awsProfile --region $region --output json) -join [Environment]::NewLine
 if ($LASTEXITCODE -ne 0) { throw 'Worker lookup failed; no reboot.' }
 $instance = (ConvertFrom-Json -InputObject $raw).Reservations[0].Instances[0]
 if ($instance.State.Name -ne 'running' -or $instance.PrivateIpAddress -ne '172.31.37.253') {
@@ -100,13 +100,13 @@ $dueText = $due.ToString('o')
 Write-Output "Trial: $TrialId"
 Write-Output "Scheduled reboot UTC: $dueText"
 $faultDir = Join-Path $laptopEvidence 'fault'
-python experiments/run_scheduled_step.py --at $dueText --max-lateness 5 --output-dir $faultDir --execute -- aws ec2 reboot-instances --instance-ids $instanceId --profile $profile --region $region --no-cli-pager
+python experiments/run_scheduled_step.py --at $dueText --max-lateness 5 --output-dir $faultDir --execute -- aws ec2 reboot-instances --instance-ids $instanceId --profile $awsProfile --region $region --no-cli-pager
 $stepExit = $LASTEXITCODE
 
 # Upload the recorded result exactly once, even if the request failed.
 $resultPath = Join-Path $faultDir 'result.json'
 if (!(Test-Path -LiteralPath $resultPath)) { throw 'Fault result missing; do not retry.' }
-aws s3api put-object --bucket $bucket --key "backups/observer/$TrialId/fault-result.json" --body $resultPath --if-none-match '*' --profile $profile --region $region | Out-Null
+aws s3api put-object --bucket $bucket --key "backups/observer/$TrialId/fault-result.json" --body $resultPath --if-none-match '*' --profile $awsProfile --region $region | Out-Null
 if ($LASTEXITCODE -ne 0) { throw 'Fault result upload failed; preserve local files.' }
 if ($stepExit -ne 0) { throw 'Reboot request failed; do not retry this ID.' }
 Get-Content -LiteralPath $resultPath

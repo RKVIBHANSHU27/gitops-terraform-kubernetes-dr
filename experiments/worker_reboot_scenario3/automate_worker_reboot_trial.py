@@ -28,6 +28,11 @@ from prepare_worker_reboot_trial import prepare, trial_id, SEED
 REPO = Path("/home/ubuntu/gitops-terraform-kubernetes-dr")
 BUCKET = "thesis-dr-backups-853377042744-eu-west-1"
 REGION = "eu-west-1"
+REVISION = "855a3412883f48306c9cdc10e1be07bf7ced99fa"
+ARGO_DEPLOYMENTS = ("argocd-redis", "argocd-repo-server", "argocd-server",
+                    "argocd-applicationset-controller", "argocd-dex-server",
+                    "argocd-notifications-controller")
+ARGO_CONTROLLER = "argocd-application-controller"
 
 
 def run(*args, capture=False):
@@ -195,12 +200,109 @@ def wait_verified_backup(trial, directory):
     raise RuntimeError("Backup metadata did not arrive; preserve this attempt")
 
 
+def pinned_gitops_application(app):
+    """Require the same immutable application source and destination as baseline."""
+    spec = app.get("spec", {})
+    source = spec.get("source", {})
+    if (source.get("targetRevision") != REVISION
+            or source.get("repoURL") !=
+            "https://github.com/RKVIBHANSHU27/gitops-terraform-kubernetes-dr.git"
+            or source.get("path") != "kubernetes"
+            or source.get("directory", {}).get("include") != "app.yaml"
+            or spec.get("destination") != {"server": "https://kubernetes.default.svc",
+                                           "namespace": "thesis-dr"}):
+        raise RuntimeError("GitOps Application source or destination differs from protocol")
+
+
+def gitops_ready():
+    """Read live ArgoCD state; require the pinned app and seven ready controllers."""
+    kube = ("sudo", "-n", "k3s", "kubectl", "-n", "argocd")
+    app = json.loads(run(*kube, "get", "application/dr-test-app", "-o", "json",
+                         capture=True))
+    pinned_gitops_application(app)
+
+    # Check automated self-healing and the controller's current sync result.
+    policy = app["spec"].get("syncPolicy", {}).get("automated", {})
+    status = app.get("status", {})
+    if (policy.get("enabled") is not True or policy.get("selfHeal") is not True
+            or policy.get("prune") is not False
+            or status.get("sync", {}).get("status") != "Synced"
+            or status.get("sync", {}).get("revision") != REVISION
+            or status.get("health", {}).get("status") != "Healthy"
+            or app.get("operation")
+            or status.get("operationState", {}).get("phase") in ("Running", "Terminating")
+            or any(c.get("type", "").endswith("Error")
+                   for c in status.get("conditions", []))):
+        raise RuntimeError("GitOps Application is not Synced and Healthy at pinned revision")
+
+    # Require exactly one desired and one ready replica for each component.
+    resources = json.loads(run(*kube, "get", "deployments,statefulsets", "-o", "json",
+                               capture=True))
+    controllers = {item["metadata"]["name"]: item for item in resources["items"]}
+    for name in (*ARGO_DEPLOYMENTS, ARGO_CONTROLLER):
+        item = controllers.get(name)
+        if (item is None or item.get("spec", {}).get("replicas", 1) != 1
+                or item.get("status", {}).get("readyReplicas", 0) != 1
+                or item.get("status", {}).get("observedGeneration", 0)
+                < item["metadata"].get("generation", 1)):
+            raise RuntimeError(f"ArgoCD controller is not ready: {name}")
+    return app, resources
+
+
 def enable_gitops(directory):
-    """Use scenario 2's pinned seven-controller activation after the reset."""
-    # Import the already-tested activation only for a GitOps server run.
-    sys.path.insert(0, str(REPO / "experiments/deployment_deletion_scenario2"))
-    from automate_deployment_trial import activate_gitops
-    activate_gitops(directory)
+    """Restore the pinned ArgoCD configuration after the dataset reset."""
+    activation = directory / "gitops-activation"
+    activation.mkdir(exist_ok=False)
+    (activation / "started-at.txt").write_text(datetime.now(timezone.utc).isoformat() + "\n")
+    kube = ("sudo", "-n", "k3s", "kubectl", "-n", "argocd")
+
+    # Preserve the disabled state created by reset before changing the policy.
+    app = json.loads(run(*kube, "get", "application/dr-test-app", "-o", "json",
+                         capture=True))
+    pinned_gitops_application(app)
+    policy = app["spec"].get("syncPolicy", {}).get("automated", {})
+    if policy.get("enabled") is not False or policy.get("selfHeal") is not False:
+        raise RuntimeError("ArgoCD was not disabled after the seed reset")
+    (activation / "application-before.json").write_text(json.dumps(app, indent=2) + "\n")
+    resources = json.loads(run(*kube, "get", "deployments,statefulsets,pods",
+                               "-o", "json", capture=True))
+    (activation / "controllers-before.json").write_text(
+        json.dumps(resources, indent=2) + "\n")
+    controllers = {item["metadata"]["name"]: item for item in resources["items"]
+                   if item["kind"] in ("Deployment", "StatefulSet")}
+    names = set(ARGO_DEPLOYMENTS) | {ARGO_CONTROLLER}
+    if (not names <= controllers.keys()
+            or any(item["kind"] == "Pod" for item in resources["items"])
+            or any(item.get("spec", {}).get("replicas", 1) != 0
+                   for item in controllers.values())):
+        raise RuntimeError("ArgoCD controllers must be stopped before activation")
+
+    # Use the existing repository credential; enable self-heal without pruning.
+    run(*kube, "get", "secret/thesis-repo", "-o", "name")
+    patch = json.dumps({"spec": {"syncPolicy": {"automated": {
+        "enabled": True, "prune": False, "selfHeal": True}}}})
+    run(*kube, "patch", "application/dr-test-app", "--type=merge", "-p", patch)
+    for name in ARGO_DEPLOYMENTS:
+        run(*kube, "scale", f"deployment/{name}", "--replicas=1")
+    run(*kube, "scale", f"statefulset/{ARGO_CONTROLLER}", "--replicas=1")
+
+    # Gate writer handoff on a live Synced/Healthy application and all pods.
+    deadline = time.monotonic() + 300
+    last_error = "ArgoCD has not become ready"
+    while time.monotonic() < deadline:
+        try:
+            app, resources = gitops_ready()
+        except (RuntimeError, subprocess.CalledProcessError) as exc:
+            last_error = str(exc)
+            time.sleep(2)
+            continue
+        (activation / "application-after.json").write_text(json.dumps(app, indent=2) + "\n")
+        (activation / "controllers-after.json").write_text(
+            json.dumps(resources, indent=2) + "\n")
+        (activation / "completed-at.txt").write_text(datetime.now(timezone.utc).isoformat() + "\n")
+        print("GitOps Synced/Healthy with seven ready controllers.", flush=True)
+        return
+    raise RuntimeError(f"ArgoCD did not become ready in five minutes: {last_error}")
 
 
 def server(trial):
