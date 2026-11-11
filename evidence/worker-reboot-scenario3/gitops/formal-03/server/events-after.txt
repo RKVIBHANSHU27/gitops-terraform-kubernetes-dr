@@ -1,0 +1,51 @@
+LAST SEEN   TYPE      REASON                  OBJECT                                        MESSAGE
+11m         Normal    Scheduled               pod/dr-test-app-6994464d9d-x9r87              Successfully assigned thesis-dr/dr-test-app-6994464d9d-x9r87 to k3s-worker-1
+30m         Normal    Scheduled               pod/dr-restore-helper                         Successfully assigned thesis-dr/dr-restore-helper to k3s-worker-1
+12m         Normal    Scheduled               pod/dr-restore-helper                         Successfully assigned thesis-dr/dr-restore-helper to k3s-worker-1
+29m         Normal    Scheduled               pod/dr-test-app-6994464d9d-tcfvq              Successfully assigned thesis-dr/dr-test-app-6994464d9d-tcfvq to k3s-worker-1
+53m         Warning   NodeNotReady            pod/dr-test-app-6994464d9d-s6f4t              Node is not ready
+52m         Normal    SandboxChanged          pod/dr-test-app-6994464d9d-s6f4t              Pod sandbox changed, it will be killed and re-created.
+52m         Normal    Started                 pod/dr-test-app-6994464d9d-s6f4t              Container started
+52m         Normal    Pulled                  pod/dr-test-app-6994464d9d-s6f4t              Container image "ghcr.io/rkvibhanshu27/dr-test-app@sha256:60bab2acc98f0a5139040e92df79c7e7d7a30496bd86dfe7bd7574f81b92ad44" already present on machine and can be accessed by the pod
+52m         Normal    Created                 pod/dr-test-app-6994464d9d-s6f4t              Container created
+52m         Normal    TaintManagerEviction    pod/dr-test-app-6994464d9d-s6f4t              Cancelling deletion of Pod thesis-dr/dr-test-app-6994464d9d-s6f4t
+31m         Normal    Killing                 pod/dr-test-app-6994464d9d-s6f4t              Stopping container app
+30m         Normal    WaitForFirstConsumer    persistentvolumeclaim/dr-test-data-restored   waiting for first consumer to be created before binding
+30m         Normal    Provisioning            persistentvolumeclaim/dr-test-data-restored   External provisioner is provisioning volume for claim "thesis-dr/dr-test-data-restored"
+30m         Normal    ExternalProvisioning    persistentvolumeclaim/dr-test-data-restored   Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+30m         Normal    ProvisioningSucceeded   persistentvolumeclaim/dr-test-data-restored   Successfully provisioned volume pvc-c4bb9dc8-ba10-45f6-a85d-682f83c8dab1
+30m         Normal    Pulled                  pod/dr-restore-helper                         Container image "ghcr.io/rkvibhanshu27/dr-test-app@sha256:60bab2acc98f0a5139040e92df79c7e7d7a30496bd86dfe7bd7574f81b92ad44" already present on machine and can be accessed by the pod
+30m         Normal    Started                 pod/dr-restore-helper                         Container started
+30m         Normal    Created                 pod/dr-restore-helper                         Container created
+30m         Normal    Killing                 pod/dr-restore-helper                         Stopping container restore
+29m         Normal    SuccessfulCreate        replicaset/dr-test-app-6994464d9d             Created pod: dr-test-app-6994464d9d-tcfvq
+29m         Normal    ScalingReplicaSet       deployment/dr-test-app                        Scaled up replica set dr-test-app-6994464d9d from 0 to 1
+29m         Normal    Started                 pod/dr-test-app-6994464d9d-tcfvq              Container started
+29m         Normal    Created                 pod/dr-test-app-6994464d9d-tcfvq              Container created
+29m         Normal    Pulled                  pod/dr-test-app-6994464d9d-tcfvq              Container image "ghcr.io/rkvibhanshu27/dr-test-app@sha256:60bab2acc98f0a5139040e92df79c7e7d7a30496bd86dfe7bd7574f81b92ad44" already present on machine and can be accessed by the pod
+21m         Warning   NodeNotReady            pod/dr-test-app-6994464d9d-tcfvq              Node is not ready
+20m         Normal    SandboxChanged          pod/dr-test-app-6994464d9d-tcfvq              Pod sandbox changed, it will be killed and re-created.
+20m         Normal    TaintManagerEviction    pod/dr-test-app-6994464d9d-tcfvq              Cancelling deletion of Pod thesis-dr/dr-test-app-6994464d9d-tcfvq
+20m         Normal    Pulled                  pod/dr-test-app-6994464d9d-tcfvq              Container image "ghcr.io/rkvibhanshu27/dr-test-app@sha256:60bab2acc98f0a5139040e92df79c7e7d7a30496bd86dfe7bd7574f81b92ad44" already present on machine and can be accessed by the pod
+20m         Normal    Created                 pod/dr-test-app-6994464d9d-tcfvq              Container created
+20m         Normal    Started                 pod/dr-test-app-6994464d9d-tcfvq              Container started
+12m         Normal    Killing                 pod/dr-test-app-6994464d9d-tcfvq              Stopping container app
+12m         Normal    WaitForFirstConsumer    persistentvolumeclaim/dr-test-data-restored   waiting for first consumer to be created before binding
+12m         Normal    ExternalProvisioning    persistentvolumeclaim/dr-test-data-restored   Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+12m         Normal    Provisioning            persistentvolumeclaim/dr-test-data-restored   External provisioner is provisioning volume for claim "thesis-dr/dr-test-data-restored"
+12m         Normal    ProvisioningSucceeded   persistentvolumeclaim/dr-test-data-restored   Successfully provisioned volume pvc-8a22f9ec-aacc-4408-b1b1-87ec0232a173
+12m         Normal    Created                 pod/dr-restore-helper                         Container created
+12m         Normal    Pulled                  pod/dr-restore-helper                         Container image "ghcr.io/rkvibhanshu27/dr-test-app@sha256:60bab2acc98f0a5139040e92df79c7e7d7a30496bd86dfe7bd7574f81b92ad44" already present on machine and can be accessed by the pod
+12m         Normal    Started                 pod/dr-restore-helper                         Container started
+12m         Normal    Killing                 pod/dr-restore-helper                         Stopping container restore
+11m         Normal    SuccessfulCreate        replicaset/dr-test-app-6994464d9d             Created pod: dr-test-app-6994464d9d-x9r87
+11m         Normal    ScalingReplicaSet       deployment/dr-test-app                        Scaled up replica set dr-test-app-6994464d9d from 0 to 1
+11m         Normal    Started                 pod/dr-test-app-6994464d9d-x9r87              Container started
+11m         Normal    Created                 pod/dr-test-app-6994464d9d-x9r87              Container created
+11m         Normal    Pulled                  pod/dr-test-app-6994464d9d-x9r87              Container image "ghcr.io/rkvibhanshu27/dr-test-app@sha256:60bab2acc98f0a5139040e92df79c7e7d7a30496bd86dfe7bd7574f81b92ad44" already present on machine and can be accessed by the pod
+3m43s       Warning   NodeNotReady            pod/dr-test-app-6994464d9d-x9r87              Node is not ready
+2m43s       Normal    TaintManagerEviction    pod/dr-test-app-6994464d9d-x9r87              Cancelling deletion of Pod thesis-dr/dr-test-app-6994464d9d-x9r87
+2m42s       Normal    SandboxChanged          pod/dr-test-app-6994464d9d-x9r87              Pod sandbox changed, it will be killed and re-created.
+2m41s       Normal    Started                 pod/dr-test-app-6994464d9d-x9r87              Container started
+2m41s       Normal    Created                 pod/dr-test-app-6994464d9d-x9r87              Container created
+2m41s       Normal    Pulled                  pod/dr-test-app-6994464d9d-x9r87              Container image "ghcr.io/rkvibhanshu27/dr-test-app@sha256:60bab2acc98f0a5139040e92df79c7e7d7a30496bd86dfe7bd7574f81b92ad44" already present on machine and can be accessed by the pod

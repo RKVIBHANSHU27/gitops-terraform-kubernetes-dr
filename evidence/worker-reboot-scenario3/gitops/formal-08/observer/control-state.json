@@ -1,0 +1,65 @@
+{
+  "trial_id": "gitops-worker-reboot-1m-08",
+  "published_at_utc": "2026-11-10T22:58:01.139547+00:00",
+  "observer_active": false,
+  "writer_active": true,
+  "ready": {
+    "ready_at_utc": "2026-11-10T22:50:56.797+00:00",
+    "pid": 37636,
+    "url": "http://172.31.37.253:30080",
+    "backup_sha256": "7f1e252c183018876980644490896e118df629b37338c171ee8bc4a381078143",
+    "backup_records": 1000060,
+    "note": "Startup verification passed; check live service and recent probes before a fault."
+  },
+  "last_probe": {
+    "event": "healthy",
+    "at_utc": "2026-11-10T22:57:30.830+00:00",
+    "observer_elapsed_seconds": 394.034704,
+    "url": "http://172.31.37.253:30080",
+    "http_status": 200,
+    "started_at_utc": "2026-11-10T22:57:30.828+00:00",
+    "finished_at_utc": "2026-11-10T22:57:30.830+00:00",
+    "duration_seconds": 0.002349
+  },
+  "first_failure": {
+    "event": "unhealthy",
+    "at_utc": "2026-11-10T22:55:41.337+00:00",
+    "observer_elapsed_seconds": 284.541828,
+    "error_type": "URLError",
+    "url": "http://172.31.37.253:30080",
+    "http_status": null,
+    "started_at_utc": "2026-11-10T22:55:36.332+00:00",
+    "finished_at_utc": "2026-11-10T22:55:41.337+00:00",
+    "duration_seconds": 5.005463
+  },
+  "latest_ack_at": "2026-11-10T22:58:00.997+00:00",
+  "timing": {
+    "observer_started_at_utc": "2026-11-10T22:50:56.795+00:00",
+    "initial_url": "http://172.31.37.253:30080",
+    "backup_sha256": "7f1e252c183018876980644490896e118df629b37338c171ee8bc4a381078143",
+    "backup_records": 1000060,
+    "verification_method": "streamed-json-disk-index-v1",
+    "poll_interval_seconds": 0.5,
+    "poll_interval_definition": "Delay after each completed probe; timestamps show the actual spacing.",
+    "request_timeout_seconds": 5.0,
+    "required_healthy_probes": 3,
+    "outcome": "recovered",
+    "failure_detected_at_utc": "2026-11-10T22:55:41.337+00:00",
+    "recovery_verified_at_utc": "2026-11-10T22:57:56.165+00:00",
+    "observed_recovery_seconds": 134.82829,
+    "definition": "From completion of the first failed health probe to successful backup-record verification after consecutive healthy probes.",
+    "limitations": [
+      "This is an external observation, not the exact node-failure or fault-command timestamp.",
+      "Polling and request durations affect detection; probe timestamps are saved separately.",
+      "Updating the URL file and other manual recovery work are included in elapsed recovery time.",
+      "Completion checks HTTP health and reads of all backup records; it does not prove post-recovery write capability.",
+      "Failure and recovery are measured by one process using a monotonic clock; keep the observer running.",
+      "Full export, disk indexing and evidence capture are included in verification time; use this same verifier for both approaches.",
+      "The request timeout limits individual blocking reads, not the total export duration; max-seconds is checked between probes."
+    ],
+    "failure_probe_started_at_utc": "2026-11-10T22:55:36.332+00:00",
+    "last_healthy_probe_finished_at_utc": "2026-11-10T22:55:35.828+00:00",
+    "final_url": "http://172.31.37.253:30080",
+    "observer_finished_at_utc": "2026-11-10T22:57:56.169+00:00"
+  }
+}

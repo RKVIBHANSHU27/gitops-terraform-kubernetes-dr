@@ -1,0 +1,13 @@
+{
+  "trial_id": "gitops-worker-reboot-1m-10",
+  "role": "server",
+  "approach": "gitops",
+  "classification": "formal preparation; no workload or fault started",
+  "seed_records": 1000000,
+  "seed_sha256": "cd395385b7a27a14c48fdffbf42669e7426973f0ab0bb2ad69e6c0eb8de0b617",
+  "application_revision": "855a3412883f48306c9cdc10e1be07bf7ced99fa",
+  "code_revision": "e0b1aa0ae3a1378b2a2c40366d02159cfc147f3f",
+  "pilot_template": "baseline-worker-reboot-1m-pilot-01",
+  "prepared_at_utc": "2026-11-10T23:40:35.991579+00:00",
+  "protocol_note": "Same backup, writer and observer helpers for both approaches; GitOps activation is recorded separately."
+}

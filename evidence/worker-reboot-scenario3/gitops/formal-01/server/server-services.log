@@ -1,0 +1,68 @@
+2026-11-07T00:37:42.775227+00:00 ip-172-31-45-227 systemd[1]: Starting thesis-gitops-worker-reboot-1m-01-backup.service - /bin/bash /home/ubuntu/recovery-evidence/gitops-worker-reboot-1m-01/wait-and-backup.sh...
+2026-11-07T00:37:42.776506+00:00 ip-172-31-45-227 systemd[1]: Started thesis-gitops-worker-reboot-1m-01-backup.service - /bin/bash /home/ubuntu/recovery-evidence/gitops-worker-reboot-1m-01/wait-and-backup.sh.
+2026-11-07T00:37:42.777815+00:00 ip-172-31-45-227 bash[9280]: Waiting for the observer's writer-start timestamp.
+2026-11-07T00:37:49.040537+00:00 ip-172-31-45-227 bash[9368]: {
+2026-11-07T00:37:49.040537+00:00 ip-172-31-45-227 bash[9368]:   "scheduled_at_utc": "2026-11-07T00:38:46.658000+00:00",
+2026-11-07T00:37:49.040537+00:00 ip-172-31-45-227 bash[9368]:   "command": [
+2026-11-07T00:37:49.040537+00:00 ip-172-31-45-227 bash[9368]:     "sudo",
+2026-11-07T00:37:49.040537+00:00 ip-172-31-45-227 bash[9368]:     "-n",
+2026-11-07T00:37:49.040537+00:00 ip-172-31-45-227 bash[9368]:     "bash",
+2026-11-07T00:37:49.040537+00:00 ip-172-31-45-227 bash[9368]:     "scripts/backup-data.sh",
+2026-11-07T00:37:49.040537+00:00 ip-172-31-45-227 bash[9368]:     "s3://thesis-dr-backups-853377042744-eu-west-1/backups/gitops-worker-reboot-1m-01",
+2026-11-07T00:37:49.040537+00:00 ip-172-31-45-227 bash[9368]:     "/home/ubuntu/recovery-evidence/gitops-worker-reboot-1m-01/backup"
+2026-11-07T00:37:49.040537+00:00 ip-172-31-45-227 bash[9368]:   ],
+2026-11-07T00:37:49.040537+00:00 ip-172-31-45-227 bash[9368]:   "working_directory": "/home/ubuntu/gitops-terraform-kubernetes-dr",
+2026-11-07T00:37:49.040537+00:00 ip-172-31-45-227 bash[9368]:   "max_lateness_seconds": 5.0,
+2026-11-07T00:37:49.040537+00:00 ip-172-31-45-227 bash[9368]:   "reference_file": "/home/ubuntu/recovery-evidence/gitops-worker-reboot-1m-01/writer-start.json",
+2026-11-07T00:37:49.040537+00:00 ip-172-31-45-227 bash[9368]:   "reference": {
+2026-11-07T00:37:49.040537+00:00 ip-172-31-45-227 bash[9368]:     "event": "run_start",
+2026-11-07T00:37:49.040537+00:00 ip-172-31-45-227 bash[9368]:     "at": "2026-11-07T00:37:46.658+00:00",
+2026-11-07T00:37:49.040537+00:00 ip-172-31-45-227 bash[9368]:     "url": "http://172.31.37.253:30080",
+2026-11-07T00:37:49.040537+00:00 ip-172-31-45-227 bash[9368]:     "url_file": "/home/ubuntu/recovery-control/app-url.txt",
+2026-11-07T00:37:49.040537+00:00 ip-172-31-45-227 bash[9368]:     "count": null,
+2026-11-07T00:37:49.040537+00:00 ip-172-31-45-227 bash[9368]:     "duration_seconds": 1200.0,
+2026-11-07T00:37:49.040537+00:00 ip-172-31-45-227 bash[9368]:     "interval": 1.0,
+2026-11-07T00:37:49.040537+00:00 ip-172-31-45-227 bash[9368]:     "timeout": 5.0
+2026-11-07T00:37:49.040537+00:00 ip-172-31-45-227 bash[9368]:   },
+2026-11-07T00:37:49.040537+00:00 ip-172-31-45-227 bash[9368]:   "time_field": "at",
+2026-11-07T00:37:49.040537+00:00 ip-172-31-45-227 bash[9368]:   "delay_seconds": 60.0,
+2026-11-07T00:37:49.040537+00:00 ip-172-31-45-227 bash[9368]:   "note": "Command start is a request timestamp, not proof of fault onset or recovery."
+2026-11-07T00:37:49.040537+00:00 ip-172-31-45-227 bash[9368]: }
+2026-11-07T00:38:46.666439+00:00 ip-172-31-45-227 sudo[9896]:   ubuntu : PWD=/home/ubuntu/gitops-terraform-kubernetes-dr ; USER=root ; COMMAND=/usr/bin/bash scripts/backup-data.sh s3://thesis-dr-backups-853377042744-eu-west-1/backups/gitops-worker-reboot-1m-01 /home/ubuntu/recovery-evidence/gitops-worker-reboot-1m-01/backup
+2026-11-07T00:38:46.666867+00:00 ip-172-31-45-227 sudo[9896]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-11-07T00:38:46.958360+00:00 ip-172-31-45-227 bash[9911]: pod/dr-test-app-6994464d9d-s6f4t condition met
+2026-11-07T00:38:50.782652+00:00 ip-172-31-45-227 bash[9958]: /home/ubuntu/recovery-evidence/gitops-worker-reboot-1m-01/backup/records-backup.sqlite3: OK
+2026-11-07T00:38:53.848552+00:00 ip-172-31-45-227 bash[10000]: /home/ubuntu/recovery-evidence/gitops-worker-reboot-1m-01/backup/download-check.sqlite3: OK
+2026-11-07T00:38:53.875584+00:00 ip-172-31-45-227 bash[10002]: {
+2026-11-07T00:38:53.875584+00:00 ip-172-31-45-227 bash[10002]:   "snapshot_started_at_utc": "2026-11-07T00:38:47.420099+00:00",
+2026-11-07T00:38:53.875584+00:00 ip-172-31-45-227 bash[10002]:   "snapshot_finished_at_utc": "2026-11-07T00:38:47.756597+00:00",
+2026-11-07T00:38:53.875584+00:00 ip-172-31-45-227 bash[10002]:   "snapshot_clock": "application pod UTC wall clock",
+2026-11-07T00:38:53.875584+00:00 ip-172-31-45-227 bash[10002]:   "backup_records": 1000060,
+2026-11-07T00:38:53.875584+00:00 ip-172-31-45-227 bash[10002]:   "latest_id": 1000060,
+2026-11-07T00:38:53.875584+00:00 ip-172-31-45-227 bash[10002]:   "latest_record_stored_at": "2026-11-07T00:38:46.813+00:00",
+2026-11-07T00:38:53.875584+00:00 ip-172-31-45-227 bash[10002]:   "backup_sha256": "a7b84f2c3d0ee3e7f08cd15ab1e99ef179eed3b4100574feb7f92e3012b4ebb3",
+2026-11-07T00:38:53.875584+00:00 ip-172-31-45-227 bash[10002]:   "backup_bytes": 89014272,
+2026-11-07T00:38:53.875584+00:00 ip-172-31-45-227 bash[10002]:   "sqlite_integrity_verified": true,
+2026-11-07T00:38:53.875584+00:00 ip-172-31-45-227 bash[10002]:   "measurement_note": "Snapshot start/end bound the backup operation; neither is an exact database commit timestamp or measured RPO.",
+2026-11-07T00:38:53.875584+00:00 ip-172-31-45-227 bash[10002]:   "backup_uri": "s3://thesis-dr-backups-853377042744-eu-west-1/backups/gitops-worker-reboot-1m-01/records-backup.sqlite3",
+2026-11-07T00:38:53.875584+00:00 ip-172-31-45-227 bash[10002]:   "s3_version_id": "BI0pdD4LurBZuVWizYqhXBJ3SalIpa9o",
+2026-11-07T00:38:53.875584+00:00 ip-172-31-45-227 bash[10002]:   "source_pod": "dr-test-app-6994464d9d-s6f4t",
+2026-11-07T00:38:53.875584+00:00 ip-172-31-45-227 bash[10002]:   "s3_download_verified": true,
+2026-11-07T00:38:53.875584+00:00 ip-172-31-45-227 bash[10002]:   "download_verified_at_utc": "2026-11-07T00:38:53.875377+00:00"
+2026-11-07T00:38:53.875584+00:00 ip-172-31-45-227 bash[10002]: }
+2026-11-07T00:38:54.543536+00:00 ip-172-31-45-227 bash[9897]: Backup created and verified: s3://thesis-dr-backups-853377042744-eu-west-1/backups/gitops-worker-reboot-1m-01/records-backup.sqlite3
+2026-11-07T00:38:54.543536+00:00 ip-172-31-45-227 bash[9897]: SHA-256: a7b84f2c3d0ee3e7f08cd15ab1e99ef179eed3b4100574feb7f92e3012b4ebb3
+2026-11-07T00:38:54.543536+00:00 ip-172-31-45-227 bash[9897]: Evidence saved to: /home/ubuntu/recovery-evidence/gitops-worker-reboot-1m-01/backup
+2026-11-07T00:38:54.702145+00:00 ip-172-31-45-227 sudo[9896]: pam_unix(sudo:session): session closed for user root
+2026-11-07T00:38:54.871289+00:00 ip-172-31-45-227 bash[9368]: {
+2026-11-07T00:38:54.871289+00:00 ip-172-31-45-227 bash[9368]:   "outcome": "command_succeeded",
+2026-11-07T00:38:54.871289+00:00 ip-172-31-45-227 bash[9368]:   "scheduled_at_utc": "2026-11-07T00:38:46.658000+00:00",
+2026-11-07T00:38:54.871289+00:00 ip-172-31-45-227 bash[9368]:   "command_started_at_utc": "2026-11-07T00:38:46.658345+00:00",
+2026-11-07T00:38:54.871289+00:00 ip-172-31-45-227 bash[9368]:   "command_finished_at_utc": "2026-11-07T00:38:54.866518+00:00",
+2026-11-07T00:38:54.871289+00:00 ip-172-31-45-227 bash[9368]:   "exit_code": 0,
+2026-11-07T00:38:54.871289+00:00 ip-172-31-45-227 bash[9368]:   "lateness_seconds": 0.000157,
+2026-11-07T00:38:54.871289+00:00 ip-172-31-45-227 bash[9368]:   "pid": 9896,
+2026-11-07T00:38:54.871289+00:00 ip-172-31-45-227 bash[9368]:   "finished_at_utc": "2026-11-07T00:38:54.870980+00:00"
+2026-11-07T00:38:54.871289+00:00 ip-172-31-45-227 bash[9368]: }
+2026-11-07T00:38:54.877764+00:00 ip-172-31-45-227 systemd[1]: thesis-gitops-worker-reboot-1m-01-backup.service: Deactivated successfully.
+2026-11-07T00:38:54.878008+00:00 ip-172-31-45-227 systemd[1]: thesis-gitops-worker-reboot-1m-01-backup.service: Consumed 5.324s CPU time.

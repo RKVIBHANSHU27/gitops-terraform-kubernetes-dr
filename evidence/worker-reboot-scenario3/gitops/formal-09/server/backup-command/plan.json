@@ -1,0 +1,27 @@
+{
+  "scheduled_at_utc": "2026-11-10T23:22:10.346000+00:00",
+  "command": [
+    "sudo",
+    "-n",
+    "bash",
+    "scripts/backup-data.sh",
+    "s3://thesis-dr-backups-853377042744-eu-west-1/backups/gitops-worker-reboot-1m-09",
+    "/home/ubuntu/recovery-evidence/gitops-worker-reboot-1m-09/backup"
+  ],
+  "working_directory": "/home/ubuntu/gitops-terraform-kubernetes-dr",
+  "max_lateness_seconds": 5.0,
+  "reference_file": "/home/ubuntu/recovery-evidence/gitops-worker-reboot-1m-09/writer-start.json",
+  "reference": {
+    "event": "run_start",
+    "at": "2026-11-10T23:21:10.346+00:00",
+    "url": "http://172.31.37.253:30080",
+    "url_file": "/home/ubuntu/recovery-control/app-url.txt",
+    "count": null,
+    "duration_seconds": 1200.0,
+    "interval": 1.0,
+    "timeout": 5.0
+  },
+  "time_field": "at",
+  "delay_seconds": 60.0,
+  "note": "Command start is a request timestamp, not proof of fault onset or recovery."
+}

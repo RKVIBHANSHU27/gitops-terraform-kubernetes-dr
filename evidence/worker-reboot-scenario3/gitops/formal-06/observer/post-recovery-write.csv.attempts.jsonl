@@ -1,0 +1,4 @@
+{"event": "run_start", "at": "2026-11-10T22:16:29.179+00:00", "url": "http://172.31.37.253:30080", "url_file": "/home/ubuntu/recovery-control/app-url.txt", "count": 1, "duration_seconds": null, "interval": 0.0, "timeout": 5.0}
+{"event": "attempt", "client_ref": "14e82576-e0ec-430c-a9f3-a43ab820f9e6", "value": "write-1", "at": "2026-11-10T22:16:29.182+00:00"}
+{"event": "ack", "client_ref": "14e82576-e0ec-430c-a9f3-a43ab820f9e6", "id": 1000396, "stored_at": "2026-11-10T22:16:29.216+00:00", "ack_at": "2026-11-10T22:16:29.222+00:00", "value": "write-1", "http_status": 201, "elapsed_seconds": 0.039269, "url": "http://172.31.37.253:30080"}
+{"event": "run_end", "at": "2026-11-10T22:16:29.225+00:00", "acknowledged": 1, "unacknowledged": 0, "stop_requested": false}

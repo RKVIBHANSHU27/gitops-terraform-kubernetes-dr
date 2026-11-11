@@ -1,0 +1,19 @@
+{
+  "trial_id": "gitops-worker-reboot-1m-07",
+  "classification": "formal",
+  "approach": "gitops",
+  "starting_seed_records": 1000000,
+  "observed_recovery_seconds": 136.220961,
+  "acknowledged_before_fault_request": 355,
+  "verified_pre_fault_records": 355,
+  "missing_acknowledged": 0,
+  "loss_outcome": "no_observed_loss",
+  "unacknowledged_attempts": 28,
+  "configuration_matches": true,
+  "post_recovery_write_read": "passed",
+  "fault_request_lateness_seconds": 0.000539,
+  "fault_request_delay_seconds": 0.001406,
+  "fault_scheduled_at_utc": "2026-11-10T22:33:39.227925+00:00",
+  "matched_small_files": 97,
+  "finalized_at_utc": "2026-11-10T22:42:12.313179+00:00"
+}

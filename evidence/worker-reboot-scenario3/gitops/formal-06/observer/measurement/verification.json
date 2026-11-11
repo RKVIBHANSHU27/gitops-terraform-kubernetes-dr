@@ -1,0 +1,22 @@
+{
+  "backup_records": 1000060,
+  "application_records": 1000371,
+  "missing_client_refs": [],
+  "changed_client_refs": [],
+  "duplicate_client_refs": [],
+  "missing_records": 0,
+  "changed_records": 0,
+  "duplicate_reference_count": 0,
+  "reference_sample_limit": 1000,
+  "reference_lists_truncated": false,
+  "additional_records": 311,
+  "backup_records_verified": true,
+  "checked_at_utc": "2026-11-10T22:15:33.411+00:00",
+  "backup_sha256": "80e5bd3052e704ca6b1e735c8b47617ca10a740bbb6a47b448e64876bb8bb2dd",
+  "fields_checked": [
+    "id",
+    "client_ref",
+    "value",
+    "stored_at"
+  ]
+}

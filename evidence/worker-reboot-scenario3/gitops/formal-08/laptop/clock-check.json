@@ -1,0 +1,20 @@
+[
+    {
+        "sampled_at_utc":  "2026-11-10T22:51:17.4576041+00:00",
+        "aws_date_utc":  "2026-11-10T22:51:17.0000000+00:00",
+        "round_trip_seconds":  0.3800704,
+        "offset_seconds_approx":  0.45760409999999996
+    },
+    {
+        "sampled_at_utc":  "2026-11-10T22:51:17.6958715+00:00",
+        "aws_date_utc":  "2026-11-10T22:51:17.0000000+00:00",
+        "round_trip_seconds":  0.0944759,
+        "offset_seconds_approx":  0.6958715
+    },
+    {
+        "sampled_at_utc":  "2026-11-10T22:51:17.7960504+00:00",
+        "aws_date_utc":  "2026-11-10T22:51:17.0000000+00:00",
+        "round_trip_seconds":  0.1058819,
+        "offset_seconds_approx":  0.79605039999999994
+    }
+]

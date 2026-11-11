@@ -1,0 +1,27 @@
+{
+  "trial_id": "gitops-worker-reboot-1m-01",
+  "published_at_utc": "2026-11-07T00:39:56.171688+00:00",
+  "observer_active": true,
+  "writer_active": true,
+  "ready": {
+    "ready_at_utc": "2026-11-07T00:39:22.663+00:00",
+    "pid": 23079,
+    "url": "http://172.31.37.253:30080",
+    "backup_sha256": "a7b84f2c3d0ee3e7f08cd15ab1e99ef179eed3b4100574feb7f92e3012b4ebb3",
+    "backup_records": 1000060,
+    "note": "Startup verification passed; check live service and recent probes before a fault."
+  },
+  "last_probe": {
+    "event": "healthy",
+    "at_utc": "2026-11-07T00:39:56.045+00:00",
+    "observer_elapsed_seconds": 33.386304,
+    "url": "http://172.31.37.253:30080",
+    "http_status": 200,
+    "started_at_utc": "2026-11-07T00:39:56.043+00:00",
+    "finished_at_utc": "2026-11-07T00:39:56.045+00:00",
+    "duration_seconds": 0.002334
+  },
+  "first_failure": null,
+  "latest_ack_at": "2026-11-07T00:39:56.066+00:00",
+  "timing": null
+}

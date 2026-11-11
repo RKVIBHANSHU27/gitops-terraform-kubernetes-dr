@@ -1,0 +1,7 @@
+{
+  "source_url": "http://172.31.37.253:9100/metrics",
+  "captured_at_utc": "2026-11-10T23:52:14.104259+00:00",
+  "raw_metric": "node_boot_time_seconds 1.794354656e+09",
+  "boot_time_utc": "2026-11-10T23:50:56+00:00",
+  "note": "Worker OS boot time from node-exporter; not Kubernetes Node object age."
+}
