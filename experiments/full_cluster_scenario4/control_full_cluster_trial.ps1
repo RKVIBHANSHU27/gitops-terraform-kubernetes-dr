@@ -72,7 +72,16 @@ foreach ($name in @('instance_id','worker_instance_id','observer_instance_id')) 
     if (!$before.$name.value) { throw "Terraform output $name missing." }
 }
 $planPath = Join-Path $laptop 'replacement.tfplan'
-& terraform -chdir=terraform plan -input=false -replace=aws_instance.server -replace=aws_instance.worker -out=$planPath -no-color
+$planArgs = @(
+    '-chdir=terraform',
+    'plan',
+    '-input=false',
+    '-replace=aws_instance.server',
+    '-replace=aws_instance.worker',
+    "-out=$planPath",
+    '-no-color'
+)
+& terraform @planArgs
 if ($LASTEXITCODE -ne 0) { throw 'Terraform plan failed.' }
 $planJsonPath = Join-Path $laptop 'replacement-plan.private.json'
 & terraform -chdir=terraform show -json $planPath | Set-Content -LiteralPath $planJsonPath
