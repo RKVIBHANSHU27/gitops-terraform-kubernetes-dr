@@ -1,7 +1,9 @@
 # Create the worker in the same subnet as the server.
 resource "aws_instance" "worker" {
-  ami                         = var.ubuntu_ami_id
-  instance_type               = var.worker_instance_type
+  ami           = var.ubuntu_ami_id
+  instance_type = var.worker_instance_type
+  # The replacement worker reads its encrypted join token and repo archive from S3.
+  iam_instance_profile        = aws_iam_instance_profile.backup.name
   subnet_id                   = aws_instance.server.subnet_id
   associate_public_ip_address = true
   vpc_security_group_ids      = [aws_security_group.server.id]
