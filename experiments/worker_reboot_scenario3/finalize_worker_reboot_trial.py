@@ -82,14 +82,14 @@ def require_gitops_state(small):
 
 
 def evaluate(small, large, trial):
-    # Confirm that both locations describe the same completed formal trial.
+    # Confirm that both locations describe the same completed formal trials
     if not PATTERN.fullmatch(trial):
         raise ValueError("Wrong formal worker-reboot ID")
     approach = trial.split("-", 1)[0]
     if not small.is_dir() or not large.is_dir():
         raise ValueError("Evidence locations are missing")
     count = archive_matches(small, large)
-    # Both hosts must identify this same trial and their respective roles.
+    # Both hosts must identify this same trial and their respective roles
     server = load(small, "server/trial.json")
     observer = load(small, "observer/trial.json")
     for role, record in (("server", server), ("observer", observer)):
@@ -104,7 +104,7 @@ def evaluate(small, large, trial):
             or seed.get("additional_records") != 0
             or seed.get("backup_records_verified") is not True):
         raise ValueError("Starting one-million-record seed was not verified")
-    # RTO is the observer's monotonic interval through record verification.
+    # RTO is the observer's monotonic interval through record verification
     timing = load(small, "observer/measurement/timing.json")
     verification = load(small, "observer/measurement/verification.json")
     backup = load(small, "server/backup/backup-metadata.json")
@@ -113,26 +113,26 @@ def evaluate(small, large, trial):
             or timing["observed_recovery_seconds"] <= 0
             or verification.get("backup_records_verified") is not True):
         raise ValueError("Recovery or backup-record verification is incomplete")
-    # The snapshot must contain workload writes and a verified S3 version.
+    # The snapshot must contain workload writes and a verified S3 version
     if (backup.get("backup_records", 0) <= 1_000_000
             or backup.get("backup_sha256") != timing.get("backup_sha256")
             or backup.get("sqlite_integrity_verified") is not True
             or backup.get("s3_download_verified") is not True
             or not backup.get("s3_version_id")):
         raise ValueError("Trial backup verification is incomplete")
-    # Use the laptop's recorded request rather than assuming a reboot occurred.
+    # Use the laptop's recorded request rather than assuming a reboot occurred
     fault = load(small, "laptop/fault/result.json")
     if (fault.get("outcome") != "command_succeeded"
             or not 0 <= fault.get("lateness_seconds", -1) <= 5
             or not fault.get("command_started_at_utc")):
         raise ValueError("Worker reboot request was not valid and timely")
-    # Parse timezone-aware timestamps before comparing independent evidence.
+    # Parse timezone-aware timestamps before comparing independent evidences
     def instant(value):
         stamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
         if stamp.tzinfo is None or stamp.utcoffset() is None:
             raise ValueError("Fault and backup times must include a timezone")
         return stamp
-    # The formal reboot deadline is exactly 300 seconds after snapshot end.
+    # The formal reboot deadline is exactly 300 seconds after snapshot end
     try:
         expected_fault = instant(backup["snapshot_finished_at_utc"]) + timedelta(seconds=300)
         scheduled_fault = instant(fault["scheduled_at_utc"])
@@ -140,7 +140,7 @@ def evaluate(small, large, trial):
         raise ValueError("Backup-relative fault schedule evidence is missing") from exc
     if abs((scheduled_fault - expected_fault).total_seconds()) > 0.001:
         raise ValueError("Reboot was not scheduled 300 seconds after the snapshot")
-    # Check the actual command start against the permitted five-second window.
+    # Check the actual command start against the permitted five second window.
     actual_delay = (instant(fault["command_started_at_utc"]) - scheduled_fault).total_seconds()
     if not 0 <= actual_delay <= 5:
         raise ValueError("Recorded reboot request was outside its scheduled fault window")
@@ -178,7 +178,7 @@ def evaluate(small, large, trial):
     ends = [json.loads(line) for line in events if json.loads(line).get("event") == "run_end"]
     if len(ends) != 1:
         raise ValueError("Writer completion record is missing or duplicated")
-    # Match the separate write acknowledgement to the latest application read.
+    # Match the separate write acknowledgement to the latest application read
     with (small / "observer/post-recovery-write.csv").open(newline="") as stream:
         writes = list(csv.DictReader(stream))
     latest = load(small, "observer/post-recovery-read.json").get("record", {})
@@ -205,7 +205,7 @@ def evaluate(small, large, trial):
 
 
 def main():
-    # Preview is read-only; --finalize is the only file-writing mode.
+    # Preview is read-only, --finalize is the only file-writing mode.
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--trial-id", required=True)
     parser.add_argument("--small", required=True, type=Path)

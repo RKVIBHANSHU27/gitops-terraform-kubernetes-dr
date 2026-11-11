@@ -74,7 +74,7 @@ def prepare(trial, role):
         destination = target / source.name
         with destination.open("x", encoding="utf-8", newline="\n") as stream:
             stream.write(updated)
-        # Syntax-check copied helpers without executing a workload or fault.
+        # Syntax check copied helpers without executing a workload or fault.
         if destination.suffix == ".sh":
             subprocess.run(["bash", "-n", str(destination)], check=True)
         elif destination.suffix == ".py":
@@ -83,7 +83,7 @@ def prepare(trial, role):
     print("No reset, writer, backup, observer or reboot was started.")
 
 
-# Preview is the default; --prepare creates one host's files.
+# Preview is the default, --prepare creates one hosts files.
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--trial-id", type=trial_id, required=True)
