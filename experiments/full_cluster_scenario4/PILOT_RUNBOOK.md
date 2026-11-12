@@ -95,7 +95,57 @@ Keep the terminal open through Terraform apply. Its start time is the fixed
 fault request reference; the observer records the first failed probe
 separately. A missed five-second deadline is a failed attempt.
 
-## Replacement server and worker
+## Repeatable replacement-node bootstrap
+
+Use the same committed `bootstrap_full_cluster_trial.py` for both approaches.
+On **each** replacement node, first install `awscli` if missing, download the
+committed repository archive and `repository-archive.json`, verify its SHA-256,
+and extract it exactly as in the commands below. This first download cannot be
+performed by a script inside the archive that has not been downloaded yet.
+Keep these operator actions and their UTC timestamps in the attempt record.
+
+After the verified extraction, the new server runs the install phase; the
+new worker runs its install phase with the **new** server private IP from
+Terraform; the new server runs the recovery phase. Use the *same order* in
+baseline and GitOps. Each command previews without `--execute`:
+
+```bash
+cd "$HOME/gitops-terraform-kubernetes-dr"
+trial=baseline-full-cluster-1m-pilot-08  # choose a checked, unused ID
+python3 experiments/full_cluster_scenario4/bootstrap_full_cluster_trial.py \
+  --trial-id "$trial" --role server --phase install --execute
+
+# On the new worker, after extracting the same archive:
+trial=baseline-full-cluster-1m-pilot-08  # use the identical ID as the server
+python3 experiments/full_cluster_scenario4/bootstrap_full_cluster_trial.py \
+  --trial-id "$trial" --role worker --phase install \
+  --server-ip NEW_SERVER_PRIVATE_IP --execute
+
+# Back on the new server, only after the worker joins:
+python3 experiments/full_cluster_scenario4/bootstrap_full_cluster_trial.py \
+  --trial-id "$trial" --role server --phase recover --execute
+```
+
+The server installation encrypts the fresh join token and sends only its
+encrypted form to S3. OpenSSL asks for its passphrase on the terminal; enter
+the same passphrase on the worker. The recovery phase prompts for the existing
+registry-config passphrase, and GitOps also prompts for a repository-read token.
+The script uses the existing timestamped step recorder and existing recovery
+scripts. Do not put passphrases or tokens into command arguments, the repo, or
+evidence. It removes local cleartext credential files after use. An interrupted
+phase stays in the attempt record; start a new attempt rather than overwrite it.
+
+This automates the repeated commands **after** repo extraction. Archive
+download, credential entry, and phase launches remain operator actions and
+contribute to observed recovery time. Record them for both approaches. Run a
+new matched 1m pair with this exact procedure before any formal ID; the older
+pilots used a different bootstrap process and remain pilot evidence only.
+
+The individual commands below remain a diagnostic fallback. Do not switch to
+them in one approach during a comparative pilot without repeating the matched
+pair under the same procedure.
+
+## Replacement server and worker: diagnostic steps
 
 Use browser SSH on the **new** instances. Confirm the replacement worker has
 the instance profile before its S3 downloads. First install `awscli` on each new
@@ -238,3 +288,4 @@ and review RTO, missing acknowledged writes, recovery-point gap, backup age,
 configuration and post-recovery write/read. Keep all failed pilot evidence.
 Only after one matched pair passes should you freeze formal IDs and run the
 20-trial matrix. The formal finalizer requires all laptop and host evidence.
+
