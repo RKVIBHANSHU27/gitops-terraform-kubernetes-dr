@@ -1,19 +1,17 @@
 # Scenario 4: full-cluster replacement pilots
 
-I use this checklist for the two matched 1-million-record pilots. The first
+I use this checklist for the two matched 1 million record pilots. The first
 run uses the baseline recovery path; the second uses GitOps. I will use the
-same workload, backup timing, fault request, observer settings, and recovery
+same workload, backup timing, fault request, observer settings and recovery
 steps in both. These are pilots, so their results will not be included in the
 20 formal Scenario 4 trials.
 
-| Run | Trial ID |
-| --- | --- |
-| Baseline | `baseline-full-cluster-1m-pilot-08` |
-| GitOps | `gitops-full-cluster-1m-pilot-10` |
+- Baseline pilot: `baseline-full-cluster-1m-pilot-08`
+- GitOps pilot: `gitops-full-cluster-1m-pilot-10`
 
 The commands below show pilot 08. For pilot 10, change the trial ID in every
 terminal. Keep a failed attempt and use a fresh ID for a retry. Never put a
-token or passphrase in Git, chat, a command argument, or an evidence file.
+token or passphrase in Git, chat, a command argument or an evidence file.
 
 ## Before starting
 
@@ -27,12 +25,12 @@ token or passphrase in Git, chat, a command argument, or an evidence file.
   `cd395385b7a27a14c48fdffbf42669e7426973f0ab0bb2ad69e6c0eb8de0b617`,
   and S3 version `puOeVviGj.aTd6CByi6qgJmhSBd.0bfd`.
 - Check the trial evidence paths and both S3 prefixes are empty. Check that
-  the nodes, application, PVC, clock sync, and observer are healthy.
+  the nodes, application, PVC, clock sync and observer are healthy.
 
 ## 1. Prepare the old server
 
-In the old server checkout, disable Argo CD before the baseline run. The
-coordinator resets the seed, makes the trial backup, and publishes the
+In the old server checkout, stop Argo CD reconciliation before each pilot. The
+coordinator resets the seed, makes the trial backup and publishes the
 repository archive. It does not replace the cluster.
 
 ```bash
@@ -65,9 +63,10 @@ python3 experiments/full_cluster_scenario4/automate_full_cluster_trial.py --tria
 
 ## 3. Replace the cluster from the laptop
 
-Once the observer is healthy and the backup and archive gates pass, preview
-the controller in PowerShell. Review its Terraform plan before running it
-with `-Execute`; only the server and worker should be replaced.
+First preview the laptop controller in PowerShell. The preview only shows
+what it will do; it does not contact AWS or create a Terraform plan. With
+`-Execute`, the controller checks the live observer and backup, builds the
+plan, and stops unless only the server and worker will be replaced.
 
 ```powershell
 Set-Location 'D:\Thesis\gitops-terraform-kubernetes-dr'
