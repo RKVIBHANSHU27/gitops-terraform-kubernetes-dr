@@ -138,6 +138,12 @@ class PassphraseTests(unittest.TestCase):
             self.assertIn("decrypt-registry-config", names)
             self.assertIn("repo-access", names)
             self.assertIn("restore-application", names)
+            self.assertLess(names.index("nodes-ready"),
+                            names.index("install-node-exporter"))
+            self.assertLess(names.index("install-node-exporter"),
+                            names.index("node-exporter-ready"))
+            self.assertLess(names.index("node-exporter-ready"),
+                            names.index("restore-application"))
             self.assertFalse((control / ".join-token-passphrase").exists())
             self.assertFalse((control / ".registry-config-passphrase").exists())
             self.assertFalse((control / "repo-token").exists())

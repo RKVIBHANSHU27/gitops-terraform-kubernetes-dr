@@ -118,6 +118,13 @@ def worker_install(trial, evidence, control, server_ip):
 def server_recover(trial, evidence, control):
     step(evidence, "nodes-ready", "sudo", "-n", "k3s", "kubectl", "wait",
          "--for=condition=Ready", "nodes", "--all", "--timeout=300s")
+    # Restore node metrics on both replacement nodes before application recovery.
+    # This shared path applies the same monitoring step to baseline and GitOps.
+    step(evidence, "install-node-exporter", "sudo", "-n", "k3s", "kubectl",
+         "apply", "-f", REPO / "monitoring/node-exporter.yaml")
+    step(evidence, "node-exporter-ready", "sudo", "-n", "k3s", "kubectl",
+         "-n", "monitoring", "rollout", "status", "daemonset/node-exporter",
+         "--timeout=180s")
     backup_file = control / "backup-metadata.json"
     download(evidence, "fetch-backup-metadata", f"backups/{trial}/backup-metadata.json", backup_file)
     backup = json.loads(backup_file.read_text(encoding="utf-8"))

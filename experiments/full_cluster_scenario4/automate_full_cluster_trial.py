@@ -166,6 +166,72 @@ def live_observer_checks(seed_count):
         raise RuntimeError("The application blackbox probe is down")
 
 
+def wait_replacement_monitoring(directory):
+    """Verify fresh Prometheus scrapes from both replacement nodes."""
+    # Wait for target discovery and Prometheus to observe the new cluster.
+    # The observer timing file is already complete before this check runs.
+    discovery = Path.home() / "thesis-monitoring/targets/nodes.json"
+    deadline = time.monotonic() + 180
+    last_error = "targets not ready"
+
+    while time.monotonic() < deadline:
+        try:
+            # Bind each node role to its discovered EC2 ID and exporter address.
+            groups = json.loads(discovery.read_text(encoding="utf-8"))
+            expected = {
+                group["labels"]["role"]: (
+                    group["labels"]["ec2_instance_id"], group["targets"][0]
+                )
+                for group in groups
+            }
+            if set(expected) != {"server", "worker"} or len(groups) != 2:
+                raise ValueError("Discovery does not identify two nodes")
+
+            # Read active scrape targets rather than relying on an old `up` sample.
+            with urlopen("http://127.0.0.1:9090/api/v1/targets?state=active",
+                         timeout=10) as response:
+                targets = json.load(response)["data"]["activeTargets"]
+
+            # Require one healthy target with the discovered ID and address
+            # for each replacement node.
+            matched = {}
+            for role, (instance_id, address) in expected.items():
+                candidates = [
+                    target for target in targets
+                    if target["labels"].get("job") == "node-resources"
+                    and target["labels"].get("role") == role
+                    and target["labels"].get("ec2_instance_id") == instance_id
+                    and target.get("scrapeUrl") == f"http://{address}/metrics"
+                    and target.get("health") == "up"
+                ]
+                if len(candidates) != 1:
+                    raise ValueError(f"{role} replacement target is not up")
+
+                # Reject a scrape that was successful earlier but is now stale.
+                scrape = datetime.fromisoformat(
+                    candidates[0]["lastScrape"].replace("Z", "+00:00")
+                )
+                age = (datetime.now(timezone.utc) - scrape).total_seconds()
+                if not 0 <= age <= 45:
+                    raise ValueError(f"{role} scrape is not fresh")
+                matched[role] = candidates[0]
+
+            # Save the identities and target state for this trial's evidence.
+            with (directory / "monitoring-after.json").open("x", encoding="utf-8") as out:
+                json.dump(
+                    {"checked_at_utc": datetime.now(timezone.utc).isoformat(),
+                     "expected": expected, "targets": matched},
+                    out, indent=2
+                )
+                out.write("\n")
+            return
+        except (OSError, ValueError, KeyError, IndexError) as exc:
+            last_error = str(exc)
+            time.sleep(5)
+
+    raise RuntimeError(f"Replacement monitoring was not verified: {last_error}")
+
+
 # Trial-specific systemd units keep long-running work independent of the shell.
 def start_unit(trial, role, command):
     """Use the pilot's transient service names and leave logs in journald."""
@@ -499,6 +565,9 @@ def observer(trial, manifest, finish_on_recovery=False):
         timing = directory / "measurement/timing.json"
         if timing.exists():
             outcome = json.loads(timing.read_text(encoding="utf-8")).get("outcome")
+            # Check replacement-node monitoring after RTO is recorded.
+            if outcome == "recovered":
+                wait_replacement_monitoring(directory)
             if outcome == "recovered" and finish_on_recovery:
                 run(sys.executable, "experiments/full_cluster_scenario4/complete_full_cluster_trial.py",
                     "observer", "--trial-id", trial, "--evidence-dir", str(directory), "--execute")

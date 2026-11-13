@@ -1,6 +1,8 @@
 """Offline rejection tests for pre-fault seed and completed backup gates."""
 
 import json
+from datetime import datetime, timedelta, timezone
+from io import BytesIO
 from pathlib import Path
 import sys
 import tempfile
@@ -46,6 +48,85 @@ class CoordinatorGateTests(unittest.TestCase):
             record["backup_records"] += 1
             command.return_value = json.dumps(record)
             automation.wait_verified_backup(self.trial, self.directory, 100_000)
+
+
+    def test_replacement_monitoring_targets(self):
+        # Prepare the discovery file with the replacement nodes' IDs
+        # and exporter addresses.
+        discovery = self.directory / "thesis-monitoring/targets"
+        discovery.mkdir(parents=True)
+        (discovery / "nodes.json").write_text(json.dumps([
+            {"labels": {"role": "server", "ec2_instance_id": "i-new-server"},
+             "targets": ["10.0.0.1:9100"]},
+            {"labels": {"role": "worker", "ec2_instance_id": "i-new-worker"},
+             "targets": ["10.0.0.2:9100"]},
+        ]))
+
+        # Build Prometheus target records with controlled health
+        # and last-scrape times.
+        def target(role, instance_id, address, health="up", age=5):
+            scrape = datetime.now(timezone.utc) - timedelta(seconds=age)
+            return {
+                "labels": {"job": "node-resources", "role": role,
+                           "ec2_instance_id": instance_id},
+                "scrapeUrl": f"http://{address}/metrics",
+                "health": health,
+                "lastScrape": scrape.isoformat(),
+            }
+
+        server = target("server", "i-new-server", "10.0.0.1:9100")
+        worker = target("worker", "i-new-worker", "10.0.0.2:9100")
+
+        # Return a Prometheus API response without contacting the network.
+        def response(targets):
+            payload = {"data": {"activeTargets": targets}}
+            return BytesIO(json.dumps(payload).encode("utf-8"))
+
+        # Accept two fresh replacement targets and save their identities
+        # in the trial evidence.
+        with (
+            patch.object(automation.Path, "home", return_value=self.directory),
+            patch.object(
+                automation, "urlopen",
+                side_effect=lambda *a, **k: response([server, worker])
+            ),
+        ):
+            automation.wait_replacement_monitoring(self.directory)
+
+        saved = json.loads(
+            (self.directory / "monitoring-after.json").read_text()
+        )
+        self.assertEqual(saved["expected"]["server"][0], "i-new-server")
+        self.assertEqual(saved["expected"]["worker"][0], "i-new-worker")
+
+        # Reject a down server, a stale scrape, and an old instance ID.
+        # Advance the mocked clock so each failure exits without waiting.
+        invalid_servers = [
+            target("server", "i-new-server", "10.0.0.1:9100",
+                   health="down"),
+            target("server", "i-new-server", "10.0.0.1:9100",
+                   age=120),
+            target("server", "i-old-server", "10.0.0.1:9100"),
+        ]
+        for index, invalid_server in enumerate(invalid_servers):
+            with (
+                self.subTest(case=index),
+                patch.object(automation.Path, "home",
+                             return_value=self.directory),
+                patch.object(
+                    automation, "urlopen",
+                    side_effect=lambda *a, **k: response(
+                        [invalid_server, worker]
+                    ),
+                ),
+                patch.object(automation.time, "monotonic",
+                             side_effect=[0, 0, 181]),
+                patch.object(automation.time, "sleep"),
+            ):
+                with self.assertRaisesRegex(
+                    RuntimeError, "monitoring was not verified"
+                ):
+                    automation.wait_replacement_monitoring(self.directory)
 
 
 if __name__ == "__main__":
