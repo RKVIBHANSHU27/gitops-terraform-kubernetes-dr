@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the repeatable replacement-node bootstrap after the repo is restored.
+"""Run replacement-node recovery after the repo is restored.
 
 The first download of the committed repository archive remains an operator
 action because this file does not exist on a fresh node until that download.
@@ -7,19 +7,46 @@ Credentials are entered at the terminal and are never command arguments.
 """
 
 import argparse
+from contextlib import contextmanager
 import getpass
+import hmac
 import json
 import os
 from pathlib import Path
 import re
 import subprocess
 import sys
+import time
 
 from prepare_full_cluster_trial import BUCKET, PATTERN
 
 REGION = "eu-west-1"
 REPO = Path(__file__).resolve().parents[2]
 GHCR_OBJECT = "backups/gitops-cluster-1m-pilot-03/recovery-prerequisite/ghcr-pull.enc"
+
+
+# Read secrets at the terminal before the step recorder starts its output pipe.
+# OpenSSL receives only a protected file path; the file never enters evidence.
+@contextmanager
+def passphrase_file(control, purpose, confirm=False):
+    if not sys.stdin.isatty():
+        raise RuntimeError("An interactive terminal is required for passphrases")
+    secret = getpass.getpass(f"{purpose} passphrase: ")
+    if not secret:
+        raise ValueError("An empty passphrase is not allowed")
+    if confirm and not hmac.compare_digest(
+            secret, getpass.getpass(f"Confirm {purpose} passphrase: ")):
+        raise ValueError("Passphrases did not match")
+    path = control / f".{purpose}-passphrase"
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            stream.write(secret + "\n")
+        secret = None
+        yield path
+    finally:
+        secret = None
+        path.unlink(missing_ok=True)
 
 
 # Use the existing recorder for every recovery action. A duplicate stage stops
@@ -48,15 +75,16 @@ def require_clean_node(role, phase):
 
 
 # The new server installs the pinned k3s release, then publishes an encrypted
-# *new* join token. OpenSSL asks for the passphrase on the terminal.
+# *new* join token. The parent reads and confirms its passphrase at the terminal.
 def server_install(trial, evidence, control):
     step(evidence, "k3s-server", "sudo", "-n", "bash", REPO / "scripts/install-k3s-server.sh")
     token = control / "join-token.enc"
     if token.exists():
         raise RuntimeError("Encrypted join token already exists")
-    step(evidence, "encrypt-new-token", "sudo", "-n", "openssl", "enc", "-aes-256-cbc",
-         "-pbkdf2", "-salt", "-in", "/var/lib/rancher/k3s/server/agent-token",
-         "-out", token)
+    with passphrase_file(control, "join-token", confirm=True) as password:
+        step(evidence, "encrypt-new-token", "sudo", "-n", "openssl", "enc", "-aes-256-cbc",
+             "-pbkdf2", "-salt", "-in", "/var/lib/rancher/k3s/server/agent-token",
+             "-out", token, "-pass", f"file:{password}")
     step(evidence, "secure-new-token", "sudo", "-n", "chown", "ubuntu:ubuntu", token)
     os.chmod(token, 0o600)
     step(evidence, "publish-new-token", "aws", "s3api", "put-object", "--bucket", BUCKET,
@@ -71,8 +99,10 @@ def worker_install(trial, evidence, control, server_ip):
     download(evidence, "fetch-new-token", f"backups/{trial}/recovery-prerequisite/join-token.enc", encrypted)
     cleartext = Path("/root/thesis-join-token")
     try:
-        step(evidence, "decrypt-new-token", "sudo", "-n", "openssl", "enc", "-d",
-             "-aes-256-cbc", "-pbkdf2", "-in", encrypted, "-out", cleartext)
+        with passphrase_file(control, "join-token") as password:
+            step(evidence, "decrypt-new-token", "sudo", "-n", "openssl", "enc", "-d",
+                 "-aes-256-cbc", "-pbkdf2", "-in", encrypted, "-out", cleartext,
+                 "-pass", f"file:{password}")
         step(evidence, "k3s-worker", "sudo", "-n", "bash", REPO / "scripts/install-k3s-worker.sh",
              server_ip, cleartext)
     finally:
@@ -104,8 +134,10 @@ def server_recover(trial, evidence, control):
     if config.exists():
         raise RuntimeError("Registry credential file already exists")
     try:
-        step(evidence, "decrypt-registry-config", "openssl", "enc", "-d", "-aes-256-cbc",
-             "-pbkdf2", "-iter", "200000", "-in", encrypted, "-out", config)
+        with passphrase_file(control, "registry-config") as password:
+            step(evidence, "decrypt-registry-config", "openssl", "enc", "-d", "-aes-256-cbc",
+                 "-pbkdf2", "-iter", "200000", "-in", encrypted, "-out", config,
+                 "-pass", f"file:{password}")
         os.chmod(config, 0o600)
         auth = json.loads(config.read_text(encoding="utf-8"))
         if not isinstance(auth.get("auths"), dict) or not auth["auths"]:
@@ -134,15 +166,38 @@ def server_recover(trial, evidence, control):
         config.unlink(missing_ok=True)
 
 
+def wait_for_worker():
+    # A wait on --all succeeds when only the new server exists. Require the
+    # named worker before proceeding to application restoration.
+    deadline = time.monotonic() + 900
+    while time.monotonic() < deadline:
+        if subprocess.run(["sudo", "-n", "k3s", "kubectl", "get", "node/k3s-worker-1"],
+                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+            subprocess.run(["sudo", "-n", "k3s", "kubectl", "wait", "--for=condition=Ready",
+                            "node/k3s-worker-1", "--timeout=300s"], check=True)
+            return
+        time.sleep(2)
+    raise RuntimeError("Replacement worker did not join; preserve this attempt")
+
+
+def finish_server(trial, evidence):
+    step(evidence, "fetch-old-server-evidence", "aws", "s3", "cp",
+         f"s3://{BUCKET}/backups/{trial}/server-evidence/", str(evidence) + "/",
+         "--recursive", "--region", REGION, "--only-show-errors")
+    subprocess.run([sys.executable, str(REPO / "experiments/full_cluster_scenario4/complete_full_cluster_trial.py"),
+                    "server", "--trial-id", trial, "--evidence-dir", str(evidence), "--execute"],
+                   cwd=REPO, check=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--trial-id", required=True)
     parser.add_argument("--role", choices=("server", "worker"), required=True)
-    parser.add_argument("--phase", choices=("install", "recover"), required=True)
+    parser.add_argument("--phase", choices=("install", "recover", "all"), required=True)
     parser.add_argument("--server-ip", help="Terraform replacement server private IP, worker only")
     parser.add_argument("--execute", action="store_true")
     args = parser.parse_args()
-    if not PATTERN.fullmatch(args.trial_id) or (args.role == "worker" and args.phase != "install"):
+    if not PATTERN.fullmatch(args.trial_id) or (args.role == "worker" and args.phase not in ("install", "all")):
         parser.error("Invalid role, phase, or trial ID")
     if args.role == "worker" and not args.server_ip:
         parser.error("Worker installation needs --server-ip")
@@ -156,17 +211,24 @@ def main():
     control = Path.home() / "recovery-control"
     evidence = Path.home() / "recovery-evidence" / args.trial_id
     control.mkdir(mode=0o700, exist_ok=True)
+    os.chmod(control, 0o700)
     evidence.mkdir(mode=0o700, parents=True, exist_ok=True)
-    require_clean_node(args.role, args.phase)
+    require_clean_node(args.role, "install" if args.phase == "all" else args.phase)
     try:
         if args.role == "worker":
             worker_install(args.trial_id, evidence, control, args.server_ip)
         elif args.phase == "install":
             server_install(args.trial_id, evidence, control)
+        elif args.phase == "all":
+            server_install(args.trial_id, evidence, control)
+            print("Server installed; waiting for replacement worker to become Ready.", flush=True)
+            wait_for_worker()
+            server_recover(args.trial_id, evidence, control)
+            finish_server(args.trial_id, evidence)
         else:
             server_recover(args.trial_id, evidence, control)
     except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as exc:
-        parser.exit(2, f"Bootstrap stopped; preserve this attempt: {exc}\n")
+        parser.exit(2, f"Recovery stopped; preserve this attempt: {exc}\n")
     return 0
 
 

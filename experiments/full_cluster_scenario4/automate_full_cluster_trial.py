@@ -13,8 +13,10 @@ An interrupted attempt keeps its evidence. Give any retry a new attempt ID.
 
 import argparse
 from datetime import datetime, timezone
+import getpass
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -310,6 +312,61 @@ def enable_gitops(directory):
     raise RuntimeError(f"ArgoCD did not become ready in five minutes: {last_error}")
 
 
+def prepare_old_cluster():
+    """Restore the same stopped GitOps and monitoring precondition for each run."""
+    kube = ("sudo", "-n", "k3s", "kubectl")
+    run(*kube, "apply", "-f", "monitoring/node-exporter.yaml")
+    run(*kube, "-n", "monitoring", "rollout", "status", "daemonset/node-exporter",
+        "--timeout=180s")
+    namespace = run(*kube, "get", "namespace", "argocd", "--ignore-not-found",
+                    "-o", "name", capture=True)
+    if not namespace:
+        run("sudo", "-n", "bash", "scripts/install-argocd.sh")
+    existing = run(*kube, "-n", "argocd", "get", "secret/thesis-repo",
+                   "--ignore-not-found", "-o", "name", capture=True)
+    if existing:
+        run("sudo", "-n", "bash", "scripts/prepare-argocd-repo.sh")
+    else:
+        control = Path.home() / "recovery-control"
+        control.mkdir(mode=0o700, exist_ok=True)
+        os.chmod(control, 0o700)
+        token_file = control / ".pretrial-repo-token"
+        token = getpass.getpass("Repository read token for pretrial Argo CD setup: ")
+        if not token or any(c.isspace() for c in token):
+            raise RuntimeError("Invalid repository token")
+        fd = os.open(token_file, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as out:
+                out.write(token)
+            token = None
+            run("sudo", "-n", "bash", "scripts/prepare-argocd-repo.sh", str(token_file))
+        finally:
+            token = None
+            token_file.unlink(missing_ok=True)
+    name = run(*kube, "-n", "argocd", "get", "application/dr-test-app",
+               "--ignore-not-found", "-o", "name", capture=True)
+    if name:
+        pinned_gitops_application(json.loads(run(*kube, "-n", "argocd", "get",
+                                              "application/dr-test-app", "-o", "json", capture=True)))
+    else:
+        app = json.loads(run(*kube, "create", "--dry-run=client", "-f",
+                             "argocd/application.yaml", "-o", "json", capture=True))
+        pinned_gitops_application(app)
+        app["spec"]["syncPolicy"]["automated"].update(enabled=False, selfHeal=False)
+        subprocess.run([*kube, "create", "-f", "-"], input=json.dumps(app),
+                       text=True, check=True, cwd=REPO)
+    patch = json.dumps({"spec": {"syncPolicy": {"automated": {
+        "enabled": False, "selfHeal": False, "prune": False}}}})
+    run(*kube, "-n", "argocd", "patch", "application/dr-test-app", "--type=merge", "-p", patch)
+    run(*kube, "-n", "argocd", "scale", "deployment", "--all", "--replicas=0")
+    run(*kube, "-n", "argocd", "scale", "statefulset", "--all", "--replicas=0")
+    for _ in range(90):
+        if not run(*kube, "-n", "argocd", "get", "pods", "-o", "name", capture=True):
+            return
+        time.sleep(2)
+    raise RuntimeError("Argo CD pods remained after stop; preserve this attempt")
+
+
 
 # Each host prepares only its own files from the shared trial metadata.
 def prepare_files(trial, role, manifest, directory):
@@ -330,6 +387,7 @@ def server(trial, manifest):
     require_fresh_attempt(trial, "server")
     record = plan(trial, "server", manifest)
     prepare_files(trial, "server", manifest, directory)
+    prepare_old_cluster()
 
     # The existing reset backs up current data and verifies the selected frozen seed.
     run("bash", "scripts/reset_full_cluster_dataset.sh", trial, "--execute")
@@ -367,6 +425,11 @@ def server(trial, manifest):
         "--key", f"backups/{trial}/recovery-prerequisite/repository.tar.gz",
         "--body", str(archive), "--if-none-match", "*", "--region", REGION)
     archive.unlink()
+    # Fresh nodes fetch this committed entry point before extracting the repo.
+    run("aws", "s3api", "put-object", "--bucket", BUCKET,
+        "--key", f"backups/{trial}/recovery-prerequisite/start_fresh_node.sh",
+        "--body", str(REPO / "experiments/full_cluster_scenario4/start_fresh_node.sh"),
+        "--if-none-match", "*", "--region", REGION)
     # Publish archive readiness only after the S3 copy has completed.
     run("sudo", "-n", "aws", "s3", "cp", str(directory) + "/",
         f"s3://{BUCKET}/backups/{trial}/server-evidence/", "--recursive",
@@ -377,7 +440,7 @@ def server(trial, manifest):
 
 
 # Independent observer: start probes and writes, then retain recovery measurements.
-def observer(trial, manifest):
+def observer(trial, manifest, finish_on_recovery=False):
     # Keep the observer role off the k3s server and use a fresh trial ID.
     if Path("/etc/rancher/k3s/k3s.yaml").exists():
         raise RuntimeError("Run the observer role on the independent observer")
@@ -436,8 +499,13 @@ def observer(trial, manifest):
         timing = directory / "measurement/timing.json"
         if timing.exists():
             outcome = json.loads(timing.read_text(encoding="utf-8")).get("outcome")
-            print(f"Measurement finished: {outcome}. Complete the pilot-style"
-                  " post-recovery checks and archive evidence.", flush=True)
+            if outcome == "recovered" and finish_on_recovery:
+                run(sys.executable, "experiments/full_cluster_scenario4/complete_full_cluster_trial.py",
+                    "observer", "--trial-id", trial, "--evidence-dir", str(directory), "--execute")
+                print("Recovered; observer checks and archive completed.", flush=True)
+            else:
+                print(f"Measurement finished: {outcome}. Complete the pilot-style"
+                      " post-recovery checks and archive evidence.", flush=True)
             return
         # Give the screenshot cue once, after live health and writer readiness.
         state = directory / "control-state.json"
@@ -466,9 +534,13 @@ def main():
     parser.add_argument("--seed-manifest", required=True, type=Path)
     parser.add_argument("--role", choices=("server", "observer"), required=True)
     parser.add_argument("--execute", action="store_true")
+    parser.add_argument("--finish-on-recovery", action="store_true",
+                        help="Finish and archive observer evidence after a recovered measurement")
     args = parser.parse_args()
     if not PATTERN.fullmatch(args.trial_id):
         parser.error("Invalid full-cluster trial ID")
+    if args.finish_on_recovery and args.role != "observer":
+        parser.error("Only the observer can finish observer evidence")
     plan(args.trial_id, args.role, args.seed_manifest)
     if not args.execute:
         print(f"PREVIEW: {args.role} for {args.trial_id}; nothing started.")
@@ -478,7 +550,10 @@ def main():
         return 0
     # Leave all evidence intact on failure so a retry uses a new attempt ID.
     try:
-        (server if args.role == "server" else observer)(args.trial_id, args.seed_manifest)
+        if args.role == "server":
+            server(args.trial_id, args.seed_manifest)
+        else:
+            observer(args.trial_id, args.seed_manifest, args.finish_on_recovery)
         return 0
     except (OSError, ValueError, KeyError, RuntimeError,
             subprocess.CalledProcessError) as exc:

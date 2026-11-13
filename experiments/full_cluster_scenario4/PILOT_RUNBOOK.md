@@ -6,10 +6,10 @@ same workload, backup timing, fault request, observer settings and recovery
 steps in both. These are pilots, so their results will not be included in the
 20 formal Scenario 4 trials.
 
-- Baseline pilot: `baseline-full-cluster-1m-pilot-08`
+- Baseline pilot: `baseline-full-cluster-1m-pilot-08-attempt03`
 - GitOps pilot: `gitops-full-cluster-1m-pilot-10`
 
-The commands below show pilot 08. For pilot 10, change the trial ID in every
+The commands below show the next unused baseline attempt. For pilot 10, change the trial ID in every
 terminal. Keep a failed attempt and use a fresh ID for a retry. Never put a
 token or passphrase in Git, chat, a command argument or an evidence file.
 
@@ -29,22 +29,15 @@ token or passphrase in Git, chat, a command argument or an evidence file.
 
 ## 1. Prepare the old server
 
-In the old server checkout, stop Argo CD reconciliation before each pilot. The
-coordinator resets the seed, makes the trial backup and publishes the
-repository archive. It does not replace the cluster.
+The coordinator prepares node monitoring and a stopped Argo CD installation,
+then resets the seed, makes the backup and publishes the recovery files. It
+will ask for a repository read token if this cluster has no Argo CD secret.
+It does not replace the cluster.
 
 ```bash
 cd /home/ubuntu/gitops-terraform-kubernetes-dr-checkout
-trial=baseline-full-cluster-1m-pilot-08
+trial=baseline-full-cluster-1m-pilot-08-attempt03
 test ! -e "$HOME/recovery-evidence/$trial"
-sudo -n k3s kubectl get nodes
-sudo -n k3s kubectl -n thesis-dr get deployment/dr-test-app pvc/dr-test-data-restored
-sudo -n k3s kubectl -n argocd patch application/dr-test-app --type=merge -p '{"spec":{"syncPolicy":{"automated":{"enabled":false,"selfHeal":false,"prune":false}}}}'
-sudo -n k3s kubectl -n argocd scale deployment --all --replicas=0
-sudo -n k3s kubectl -n argocd scale statefulset --all --replicas=0
-for i in $(seq 1 60); do [ -z "$(sudo -n k3s kubectl -n argocd get pods -o name)" ] && break; sleep 2; done
-sudo -n k3s kubectl -n argocd get application/dr-test-app -o jsonpath='{.spec.syncPolicy.automated.enabled}{" "}{.spec.syncPolicy.automated.selfHeal}{"\n"}'
-sudo -n k3s kubectl -n argocd get deployments,statefulsets,pods
 python3 experiments/full_cluster_scenario4/automate_full_cluster_trial.py --trial-id "$trial" --role server --seed-manifest "$HOME/recovery-control/full-cluster-seeds/seed-1m-manifest.json" --execute
 ```
 
@@ -55,110 +48,77 @@ the observer running during replacement; it records health probes and writes.
 
 ```bash
 cd /home/ubuntu/gitops-terraform-kubernetes-dr
-trial=baseline-full-cluster-1m-pilot-08
+trial=baseline-full-cluster-1m-pilot-08-attempt03
 test ! -e "$HOME/recovery-evidence/$trial"
 timedatectl show --property=NTPSynchronized --value
-python3 experiments/full_cluster_scenario4/automate_full_cluster_trial.py --trial-id "$trial" --role observer --seed-manifest "$HOME/recovery-control/full-cluster-seeds/seed-1m-manifest.json" --execute
+python3 experiments/full_cluster_scenario4/automate_full_cluster_trial.py --trial-id "$trial" --role observer --seed-manifest "$HOME/recovery-control/full-cluster-seeds/seed-1m-manifest.json" --finish-on-recovery --execute
 ```
 
 ## 3. Replace the cluster from the laptop
 
-First preview the laptop controller in PowerShell. The preview only shows
-what it will do; it does not contact AWS or create a Terraform plan. With
-`-Execute`, the controller checks the live observer and backup, builds the
-plan, and stops unless only the server and worker will be replaced.
+Start the laptop operator while the old server and observer are working. It
+waits for the live observer, backup and archive, then runs the existing
+controller. That controller checks the Terraform plan and replaces only the
+server and worker at the scheduled time. Keep PowerShell open.
 
 ```powershell
 Set-Location 'D:\Thesis\gitops-terraform-kubernetes-dr'
-$trial = 'baseline-full-cluster-1m-pilot-08'
+$trial = 'baseline-full-cluster-1m-pilot-08-attempt03'
 $large = "D:\Thesis\recovery-large-artifacts\full-cluster-scenario4\pilots\$trial"
-& .\experiments\full_cluster_scenario4\control_full_cluster_trial.ps1 -TrialId $trial -EvidenceFolder $large
+& .\experiments\full_cluster_scenario4\operate_full_cluster_trial.ps1 -TrialId $trial -EvidenceFolder $large -Execute
 ```
 
-After checking the preview:
+The controller's request time is the fault reference. A request more than
+five seconds late fails the attempt.
 
-```powershell
-& .\experiments\full_cluster_scenario4\control_full_cluster_trial.ps1 -TrialId $trial -EvidenceFolder $large -Execute
-```
+## 4. Start recovery on the new nodes
 
-Keep this terminal open through Terraform apply. The controller's request
-time is the fault reference; a request more than five seconds late fails the
-attempt.
-
-## 4. Recover on the new nodes
-
-Use browser SSH on the replacement server and worker. On **each** node,
-install `awscli` if necessary, then run this block to download and verify
-the committed repository archive. This archive is a source copy, not a Git
-checkout.
+On each fresh node, install the pinned AWS CLI v2 first. The Ubuntu package
+command did not work in the last pilot.
 
 ```bash
-sudo apt-get update && sudo apt-get install -y awscli
-trial=baseline-full-cluster-1m-pilot-08
-bucket=thesis-dr-backups-853377042744-eu-west-1
-mkdir -p "$HOME/recovery-control" "$HOME/gitops-terraform-kubernetes-dr" "$HOME/recovery-evidence/$trial"
-aws s3 cp "s3://$bucket/backups/$trial/server-evidence/repository-archive.json" "$HOME/recovery-control/repository-archive.json" --region eu-west-1
-aws s3 cp "s3://$bucket/backups/$trial/recovery-prerequisite/repository.tar.gz" "$HOME/recovery-control/repository.tar.gz" --region eu-west-1
-python3 - "$HOME/recovery-control/repository.tar.gz" "$HOME/recovery-control/repository-archive.json" <<'PY'
-import hashlib, json, sys
-assert hashlib.sha256(open(sys.argv[1], 'rb').read()).hexdigest() == json.load(open(sys.argv[2]))['sha256']
-PY
-tar -xzf "$HOME/recovery-control/repository.tar.gz" -C "$HOME/gitops-terraform-kubernetes-dr"
-cd "$HOME/gitops-terraform-kubernetes-dr"
+sudo apt-get update && sudo apt-get install -y ca-certificates curl unzip
+curl -fsSL https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.37.9.zip -o /tmp/scenario4-aws.zip
+unzip -q /tmp/scenario4-aws.zip -d /tmp/scenario4-aws
+sudo /tmp/scenario4-aws/aws/install
+aws --version
 ```
 
-Run these phases in order. On the **new server**, install k3s and publish an
-encrypted join token:
+On the **new server**, download the small start script and launch it once.
+It verifies the repository archive, installs k3s, publishes the encrypted
+join token, waits for the worker, restores the app and completes server
+evidence. Enter passphrases when prompted.
 
 ```bash
-python3 experiments/full_cluster_scenario4/run_replacement_recovery.py --trial-id "$trial" --role server --phase install --execute
+trial=baseline-full-cluster-1m-pilot-08-attempt03
+mkdir -p "$HOME/recovery-control"
+aws s3 cp "s3://thesis-dr-backups-853377042744-eu-west-1/backups/$trial/recovery-prerequisite/start_fresh_node.sh" "$HOME/recovery-control/start_fresh_node.sh" --region eu-west-1
+bash "$HOME/recovery-control/start_fresh_node.sh" "$trial" server
 ```
 
-On the **new worker**, use the new server's private IP from Terraform. Enter
-the server's join-token passphrase when prompted:
+Once the server reports that it is waiting for the worker, run the same
+setup and download on the **new worker**. Use the new server private IP from
+the laptop Terraform output and enter the join-token passphrase.
 
 ```bash
-python3 experiments/full_cluster_scenario4/run_replacement_recovery.py --trial-id "$trial" --role worker --phase install --server-ip NEW_SERVER_PRIVATE_IP --execute
+trial=baseline-full-cluster-1m-pilot-08-attempt03
+server_ip=REPLACE_WITH_NEW_SERVER_PRIVATE_IP
+mkdir -p "$HOME/recovery-control"
+aws s3 cp "s3://thesis-dr-backups-853377042744-eu-west-1/backups/$trial/recovery-prerequisite/start_fresh_node.sh" "$HOME/recovery-control/start_fresh_node.sh" --region eu-west-1
+bash "$HOME/recovery-control/start_fresh_node.sh" "$trial" worker "$server_ip"
 ```
 
-Back on the **new server**, recover the app after the worker joins:
+Keep both terminals open until the scripts finish. The observer finishes its
+write/read check and archive when it measures recovery.
 
-```bash
-python3 experiments/full_cluster_scenario4/run_replacement_recovery.py --trial-id "$trial" --role server --phase recover --execute
-```
+## 5. Review and continue
 
-Enter the registry passphrase interactively. GitOps recovery also asks for a
-repository-read token. Record the manual download, credential, and launch
-times in both pilots because they contribute to observed recovery time.
+Keep laptop, server, worker and observer evidence, including stopped attempts.
+Check recovery time, acknowledged write loss, backup age, recovery-point gap
+and configuration. A stopped attempt needs a fresh ID; do not rerun its
+recovery steps. Before the next trial, make a fresh Git checkout on the
+replacement server outside the extracted archive and verify its commit.
 
-## 5. Finish and check the evidence
-
-After recovery, finish the observer record on the **observer**:
-
-```bash
-cd /home/ubuntu/gitops-terraform-kubernetes-dr
-trial=baseline-full-cluster-1m-pilot-08
-python3 experiments/full_cluster_scenario4/complete_full_cluster_trial.py observer --trial-id "$trial" --evidence-dir "$HOME/recovery-evidence/$trial" --execute
-```
-
-Then download the old server evidence and finish on the **new server**:
-
-```bash
-cd "$HOME/gitops-terraform-kubernetes-dr"
-trial=baseline-full-cluster-1m-pilot-08
-bucket=thesis-dr-backups-853377042744-eu-west-1
-s="$HOME/recovery-evidence/$trial"
-aws s3 cp "s3://$bucket/backups/$trial/server-evidence/" "$s/" --recursive --region eu-west-1 --only-show-errors
-python3 experiments/full_cluster_scenario4/complete_full_cluster_trial.py server --trial-id "$trial" --evidence-dir "$s" --execute
-```
-
-Save the laptop, server, worker, and observer evidence. Review recovery time,
-missing acknowledged writes, recovery-point gap, backup age, configuration,
-and a post-recovery write/read. Keep failed attempts. Before the next trial,
-make a fresh Git checkout on the replacement server outside the extracted
-archive and verify its commit.
-
-If both 1m pilots pass with the same method, prepare the pinned 100k seed and
-verify reset and backup without a fault in both approaches. Then freeze the
-formal plan: five runs for each approach at 100k and five for each approach
-at 1m. Use the existing finalizer and keep the large archives outside Git.
+After the matched 1m pilots pass, prepare and verify the frozen 100k seed in
+both approaches without a fault. Then run five formal trials per approach
+at each size. Keep large archives outside Git.
