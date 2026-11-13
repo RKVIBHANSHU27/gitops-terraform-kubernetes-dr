@@ -26,7 +26,7 @@ from prepare_full_cluster_trial import plan, PATTERN
 
 
 # Shared trial settings: both approaches use the same repository, S3 bucket, and app revision.
-REPO = Path("/home/ubuntu/gitops-terraform-kubernetes-dr")
+REPO = Path(__file__).resolve().parents[2]
 BUCKET = "thesis-dr-backups-853377042744-eu-west-1"
 REGION = "eu-west-1"
 REVISION = "855a3412883f48306c9cdc10e1be07bf7ced99fa"
