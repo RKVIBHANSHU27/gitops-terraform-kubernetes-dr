@@ -1,0 +1,34 @@
+{
+    "apiVersion": "argoproj.io/v1alpha1",
+    "kind": "Application",
+    "metadata": {
+        "creationTimestamp": "2026-11-16T16:59:09Z",
+        "generation": 1,
+        "name": "dr-test-app",
+        "namespace": "argocd",
+        "resourceVersion": "2556",
+        "uid": "554e7d03-45ae-416a-988e-6550f5f6c30b"
+    },
+    "spec": {
+        "destination": {
+            "namespace": "thesis-dr",
+            "server": "https://kubernetes.default.svc"
+        },
+        "project": "default",
+        "source": {
+            "directory": {
+                "include": "app.yaml"
+            },
+            "path": "kubernetes",
+            "repoURL": "https://github.com/RKVIBHANSHU27/gitops-terraform-kubernetes-dr.git",
+            "targetRevision": "855a3412883f48306c9cdc10e1be07bf7ced99fa"
+        },
+        "syncPolicy": {
+            "automated": {
+                "enabled": false,
+                "prune": false,
+                "selfHeal": false
+            }
+        }
+    }
+}

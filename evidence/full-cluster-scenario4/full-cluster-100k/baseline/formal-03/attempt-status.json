@@ -1,0 +1,15 @@
+﻿{
+    "trial_id":  "baseline-full-cluster-100k-03",
+    "outcome":  "stopped_preparation",
+    "completed_formal_result":  false,
+    "reason":  "Observer blackbox readiness check failed after seed verification.",
+    "cause":  "Unconfirmed; a later query showed the probe healthy.",
+    "server_wait_cancelled":  true,
+    "trial_services_remaining":  false,
+    "laptop_controller_evidence_created":  false,
+    "observed_recovery_seconds":  null,
+    "recovery_point_gap_seconds":  null,
+    "next_attempt_id":  "baseline-full-cluster-100k-03-attempt02",
+    "classification":  "failed_attempt",
+    "failure_stage":  "preparation: observer blackbox readiness"
+}

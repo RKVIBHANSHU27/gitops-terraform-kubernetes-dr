@@ -1,0 +1,11 @@
+{
+  "seed_records": 100000,
+  "seed_sha256": "a9db0a41500c8ef6fcce1ab3a74a376ac3a1644fad5e48aa9c1ccbcf94354cfe",
+  "seed_uri": "s3://thesis-dr-backups-853377042744-eu-west-1/backups/observer/full-cluster-seeds/seed-100k-a9db0a41.sqlite3",
+  "s3_version_id": "f4VVC.ank1pwhnJoUf0v.S7SJUyu2Tu4",
+  "application_revision": "855a3412883f48306c9cdc10e1be07bf7ced99fa",
+  "sqlite_integrity_verified": true,
+  "s3_download_verified": true,
+  "download_receipt": "/home/ubuntu/recovery-control/full-cluster-seeds/seed-100k-download.json",
+  "verified_at_utc": "2026-11-13T18:14:31.544565+00:00"
+}

@@ -1,0 +1,11 @@
+{
+  "seed_records": 1000000,
+  "seed_sha256": "cd395385b7a27a14c48fdffbf42669e7426973f0ab0bb2ad69e6c0eb8de0b617",
+  "seed_uri": "s3://thesis-dr-backups-853377042744-eu-west-1/backups/capacity-1m-aws-XBV3xL/records-backup.sqlite3",
+  "s3_version_id": "puOeVviGj.aTd6CByi6qgJmhSBd.0bfd",
+  "application_revision": "855a3412883f48306c9cdc10e1be07bf7ced99fa",
+  "sqlite_integrity_verified": true,
+  "s3_download_verified": true,
+  "download_receipt": "/home/ubuntu/recovery-control/full-cluster-seeds/seed-1m-download.json",
+  "verified_at_utc": "2026-11-11T21:35:23.432212+00:00"
+}

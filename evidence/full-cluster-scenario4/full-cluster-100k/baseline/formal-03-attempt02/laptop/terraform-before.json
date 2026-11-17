@@ -1,0 +1,52 @@
+{
+  "backup_bucket_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "thesis-dr-backups-853377042744-eu-west-1"
+  },
+  "instance_id": {
+    "sensitive": false,
+    "type": "string",
+    "value": "i-0dfce1fa5e831cecc"
+  },
+  "observer_instance_id": {
+    "sensitive": false,
+    "type": "string",
+    "value": "i-0884796b907b875b2"
+  },
+  "observer_private_ip": {
+    "sensitive": false,
+    "type": "string",
+    "value": "172.31.40.181"
+  },
+  "observer_public_ip": {
+    "sensitive": false,
+    "type": "string",
+    "value": "34.247.189.247"
+  },
+  "public_ip": {
+    "sensitive": false,
+    "type": "string",
+    "value": "54.171.21.116"
+  },
+  "server_private_ip": {
+    "sensitive": false,
+    "type": "string",
+    "value": "172.31.34.66"
+  },
+  "worker_instance_id": {
+    "sensitive": false,
+    "type": "string",
+    "value": "i-03dd2987d615308a7"
+  },
+  "worker_private_ip": {
+    "sensitive": false,
+    "type": "string",
+    "value": "172.31.43.214"
+  },
+  "worker_public_ip": {
+    "sensitive": false,
+    "type": "string",
+    "value": "108.131.213.231"
+  }
+}

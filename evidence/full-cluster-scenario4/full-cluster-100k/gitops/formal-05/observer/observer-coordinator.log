@@ -1,0 +1,26 @@
+Prepared /home/ubuntu/recovery-evidence/gitops-full-cluster-100k-05; no workload, backup or fault started
+Waiting for the server's seed proof.
+Running as unit: thesis-gitops-full-cluster-100k-05-observer.service; invocation ID: 2b61b9050c234ac29c00430ae3fead3c
+Running as unit: thesis-gitops-full-cluster-100k-05-relay.service; invocation ID: d33e42f8f989484d926d4dce0d62bbbc
+{
+    "ETag": "\"17f234731712c4fb2c4d9fc096e1b111\"",
+    "ChecksumCRC64NVME": "JBsjDhEt0K4=",
+    "ChecksumType": "FULL_OBJECT",
+    "ServerSideEncryption": "AES256",
+    "VersionId": "odrNZ0xs2xyGAAnMKlELn0Yol5OjDIoZ"
+}
+{"status": "ok"}
+Running as unit: thesis-gitops-full-cluster-100k-05-writer.service; invocation ID: 2e0f5cb5d0da4869a6a875b555865238
+Writer started; timestamp delivered to the server.
+{
+  "event": "run_start",
+  "at": "2026-11-15T00:18:23.354+00:00",
+  "url": "http://172.31.45.234:30080",
+  "url_file": "/home/ubuntu/recovery-control/app-url.txt",
+  "count": null,
+  "duration_seconds": 4200.0,
+  "interval": 1.0,
+  "timeout": 5.0
+}
+Writer started. Wait for verified backup and live readiness before the laptop cluster replacement step.
+PRE-FAULT SCREENSHOT CUE: capture the healthy observer and server state in your report document.

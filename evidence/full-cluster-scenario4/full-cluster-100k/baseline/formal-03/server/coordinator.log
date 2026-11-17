@@ -1,0 +1,181 @@
+Prepared /home/ubuntu/recovery-evidence/baseline-full-cluster-100k-03; no workload, backup or fault started
+namespace/monitoring unchanged
+daemonset.apps/node-exporter unchanged
+daemon set "node-exporter" successfully rolled out
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100 1872k  100 1872k    0     0  11.3M      0 --:--:-- --:--:-- --:--:-- 11.3M
+namespace/argocd created
+customresourcedefinition.apiextensions.k8s.io/applications.argoproj.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/applicationsets.argoproj.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/appprojects.argoproj.io serverside-applied
+serviceaccount/argocd-application-controller serverside-applied
+serviceaccount/argocd-applicationset-controller serverside-applied
+serviceaccount/argocd-dex-server serverside-applied
+serviceaccount/argocd-notifications-controller serverside-applied
+serviceaccount/argocd-redis serverside-applied
+serviceaccount/argocd-repo-server serverside-applied
+serviceaccount/argocd-server serverside-applied
+role.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-dex-server serverside-applied
+role.rbac.authorization.k8s.io/argocd-notifications-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-redis serverside-applied
+role.rbac.authorization.k8s.io/argocd-server serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-server serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-dex-server serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-notifications-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-redis serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-server serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-server serverside-applied
+configmap/argocd-cm serverside-applied
+configmap/argocd-cmd-params-cm serverside-applied
+configmap/argocd-gpg-keys-cm serverside-applied
+configmap/argocd-notifications-cm serverside-applied
+configmap/argocd-rbac-cm serverside-applied
+configmap/argocd-ssh-known-hosts-cm serverside-applied
+configmap/argocd-tls-certs-cm serverside-applied
+secret/argocd-notifications-secret serverside-applied
+secret/argocd-secret serverside-applied
+service/argocd-applicationset-controller serverside-applied
+service/argocd-dex-server serverside-applied
+service/argocd-metrics serverside-applied
+service/argocd-notifications-controller-metrics serverside-applied
+service/argocd-redis serverside-applied
+service/argocd-repo-server serverside-applied
+service/argocd-server serverside-applied
+service/argocd-server-metrics serverside-applied
+deployment.apps/argocd-applicationset-controller serverside-applied
+deployment.apps/argocd-dex-server serverside-applied
+deployment.apps/argocd-notifications-controller serverside-applied
+deployment.apps/argocd-redis serverside-applied
+deployment.apps/argocd-repo-server serverside-applied
+deployment.apps/argocd-server serverside-applied
+statefulset.apps/argocd-application-controller serverside-applied
+networkpolicy.networking.k8s.io/argocd-application-controller-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-applicationset-controller-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-dex-server-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-notifications-controller-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-redis-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-repo-server-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-server-network-policy serverside-applied
+deployment.apps/argocd-applicationset-controller condition met
+deployment.apps/argocd-dex-server condition met
+deployment.apps/argocd-notifications-controller condition met
+deployment.apps/argocd-redis condition met
+deployment.apps/argocd-repo-server condition met
+deployment.apps/argocd-server condition met
+partitioned roll out complete: 1 new pods have been updated...
+NAME                                                READY   STATUS    RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+argocd-application-controller-0                     1/1     Running   0          42s   10.42.0.12   k3s-server-1   <none>           <none>
+argocd-applicationset-controller-5cfb86c7b8-pmwtm   1/1     Running   0          43s   10.42.1.6    k3s-worker-1   <none>           <none>
+argocd-dex-server-7b97c47d8d-9dt25                  1/1     Running   0          43s   10.42.0.11   k3s-server-1   <none>           <none>
+argocd-notifications-controller-554c4bbbf5-hpwcn    1/1     Running   0          43s   10.42.1.7    k3s-worker-1   <none>           <none>
+argocd-redis-75485fcc5f-d7ngq                       1/1     Running   0          43s   10.42.0.9    k3s-server-1   <none>           <none>
+argocd-repo-server-6fbd599f8-dd4xm                  1/1     Running   0          42s   10.42.0.10   k3s-server-1   <none>           <none>
+argocd-server-b789667d5-hbwch                       1/1     Running   0          42s   10.42.1.8    k3s-worker-1   <none>           <none>
+ArgoCD v3.5.5 installed and ready.
+secret/thesis-repo created
+ArgoCD repository secret prepared.
+application.argoproj.io/dr-test-app created
+application.argoproj.io/dr-test-app patched (no change)
+deployment.apps/argocd-applicationset-controller scaled
+deployment.apps/argocd-dex-server scaled
+deployment.apps/argocd-notifications-controller scaled
+deployment.apps/argocd-redis scaled
+deployment.apps/argocd-repo-server scaled
+deployment.apps/argocd-server scaled
+statefulset.apps/argocd-application-controller scaled
+{
+  "outcome": "match",
+  "configuration_matches": true,
+  "differences": [],
+  "error": null
+}
+Evidence: /home/ubuntu/recovery-evidence/baseline-full-cluster-100k-03/dataset-reset/configuration-before.json
+node/k3s-worker-1 condition met
+/home/ubuntu/recovery-evidence/baseline-full-cluster-100k-03/dataset-reset/seed.sqlite3: OK
+Seed checksum, count and integrity passed.
+pod/dr-test-app-6994464d9d-g29qm condition met
+/home/ubuntu/recovery-evidence/baseline-full-cluster-100k-03/dataset-reset/before-reset-backup/records-backup.sqlite3: OK
+/home/ubuntu/recovery-evidence/baseline-full-cluster-100k-03/dataset-reset/before-reset-backup/download-check.sqlite3: OK
+{
+  "snapshot_started_at_utc": "2026-11-13T23:55:43.019533+00:00",
+  "snapshot_finished_at_utc": "2026-11-13T23:55:43.086775+00:00",
+  "snapshot_clock": "application pod UTC wall clock",
+  "backup_records": 100071,
+  "latest_id": 100071,
+  "latest_record_stored_at": "2026-11-13T23:38:57.926+00:00",
+  "backup_sha256": "00ccf6053e7e749701d34576c4ed938cb6f5947bc6015ceb1cb2af032d8f13c0",
+  "backup_bytes": 8372224,
+  "sqlite_integrity_verified": true,
+  "measurement_note": "Snapshot start/end bound the backup operation; neither is an exact database commit timestamp or measured RPO.",
+  "backup_uri": "s3://thesis-dr-backups-853377042744-eu-west-1/backups/before-reset/baseline-full-cluster-100k-03/records-backup.sqlite3",
+  "s3_version_id": "2v3FECe7v50nQrdYzQzRFMUZffL3VAGU",
+  "source_pod": "dr-test-app-6994464d9d-g29qm",
+  "s3_download_verified": true,
+  "download_verified_at_utc": "2026-11-13T23:55:45.022153+00:00"
+}
+Backup created and verified: s3://thesis-dr-backups-853377042744-eu-west-1/backups/before-reset/baseline-full-cluster-100k-03/records-backup.sqlite3
+SHA-256: 00ccf6053e7e749701d34576c4ed938cb6f5947bc6015ceb1cb2af032d8f13c0
+Evidence saved to: /home/ubuntu/recovery-evidence/baseline-full-cluster-100k-03/dataset-reset/before-reset-backup
+deployment.apps "dr-test-app" deleted from thesis-dr namespace
+persistentvolumeclaim "dr-test-data-restored" deleted from thesis-dr namespace
+node/k3s-worker-1 condition met
+/tmp/tmp.8gVDLFkS7C/records.sqlite3: OK
+persistentvolumeclaim/dr-test-data-restored created
+pod/dr-restore-helper created
+pod/dr-restore-helper condition met
+PASS: checksum and SQLite integrity verified; 100000 records restored.
+pod "dr-restore-helper" deleted from thesis-dr namespace
+Database restored. The application can now be deployed.
+persistentvolumeclaim/dr-test-data-restored unchanged
+deployment.apps/dr-test-app created
+service/dr-test-app unchanged
+Waiting for deployment "dr-test-app" rollout to finish: 0 of 1 updated replicas are available...
+deployment "dr-test-app" successfully rolled out
+{
+  "backup_records": 100000,
+  "application_records": 100000,
+  "missing_client_refs": [],
+  "changed_client_refs": [],
+  "duplicate_client_refs": [],
+  "missing_records": 0,
+  "changed_records": 0,
+  "duplicate_reference_count": 0,
+  "reference_sample_limit": 1000,
+  "reference_lists_truncated": false,
+  "additional_records": 0,
+  "backup_records_verified": true,
+  "checked_at_utc": "2026-11-13T23:57:05.051237+00:00",
+  "backup_sha256": "a9db0a41500c8ef6fcce1ab3a74a376ac3a1644fad5e48aa9c1ccbcf94354cfe",
+  "fields_checked": [
+    "id",
+    "client_ref",
+    "value",
+    "stored_at"
+  ]
+}
+{
+  "outcome": "match",
+  "configuration_matches": true,
+  "differences": [],
+  "error": null
+}
+Evidence: /home/ubuntu/recovery-evidence/baseline-full-cluster-100k-03/dataset-reset/configuration-after.json
+PASS: exactly 100000 seed records verified. Evidence: /home/ubuntu/recovery-evidence/baseline-full-cluster-100k-03/dataset-reset
+No workload, observer measurement or formal fault was started.
+{
+    "ETag": "\"dd266478b3be19ee1f2be9c9c6646b6e\"",
+    "ChecksumCRC64NVME": "sB5BtGVVyQ8=",
+    "ChecksumType": "FULL_OBJECT",
+    "ServerSideEncryption": "AES256",
+    "VersionId": "ypNPOgUy6r4IeZo4RBmMXud3JgZWplWi"
+}
+Seed verified; waiting for the observer services.

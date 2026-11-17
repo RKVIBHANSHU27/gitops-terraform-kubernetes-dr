@@ -1,0 +1,17 @@
+{
+  "scheduled_at_utc": "2026-11-16T20:53:00.419815+00:00",
+  "command": [
+    "terraform",
+    "-chdir=terraform",
+    "apply",
+    "-input=false",
+    "D:\\Thesis\\recovery-large-artifacts\\full-cluster-scenario4\\full-cluster-1m\\gitops\\formal-03\\laptop\\replacement.tfplan"
+  ],
+  "working_directory": "D:\\Thesis\\gitops-terraform-kubernetes-dr",
+  "max_lateness_seconds": 5.0,
+  "reference_file": null,
+  "reference": null,
+  "time_field": null,
+  "delay_seconds": 0,
+  "note": "Command start is a request timestamp, not proof of fault onset or recovery."
+}

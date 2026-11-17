@@ -1,0 +1,7 @@
+{
+  "trial_id": "gitops-full-cluster-100k-05",
+  "recorded_at_utc": "2026-11-15T00:36:32.904360+00:00",
+  "completion_mode": "operator-invoked existing post-recovery routines",
+  "reason": "Recovery timing exists; coordinator absent and final checks missing. Cause unconfirmed.",
+  "timing_modified": false
+}

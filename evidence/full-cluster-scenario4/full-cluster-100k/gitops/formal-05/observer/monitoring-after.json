@@ -1,0 +1,77 @@
+{
+  "checked_at_utc": "2026-11-15T00:36:32.935450+00:00",
+  "expected": {
+    "server": [
+      "i-02b928d79d3187a21",
+      "172.31.37.190:9100"
+    ],
+    "worker": [
+      "i-019d61fca13770367",
+      "172.31.38.230:9100"
+    ]
+  },
+  "targets": {
+    "server": {
+      "discoveredLabels": {
+        "__address__": "172.31.37.190:9100",
+        "__always_scrape_classic_histograms__": "false",
+        "__convert_classic_histograms_to_nhcb__": "false",
+        "__meta_filepath": "/etc/prometheus/targets/nodes.json",
+        "__metrics_path__": "/metrics",
+        "__scheme__": "http",
+        "__scrape_interval__": "15s",
+        "__scrape_native_histograms__": "false",
+        "__scrape_timeout__": "5s",
+        "ec2_instance_id": "i-02b928d79d3187a21",
+        "job": "node-resources",
+        "role": "server"
+      },
+      "labels": {
+        "ec2_instance_id": "i-02b928d79d3187a21",
+        "instance": "172.31.37.190:9100",
+        "job": "node-resources",
+        "role": "server"
+      },
+      "scrapePool": "node-resources",
+      "scrapeUrl": "http://172.31.37.190:9100/metrics",
+      "globalUrl": "http://172.31.37.190:9100/metrics",
+      "lastError": "",
+      "lastScrape": "2026-11-15T00:36:24.753539077Z",
+      "lastScrapeDuration": 0.005984138,
+      "health": "up",
+      "scrapeInterval": "15s",
+      "scrapeTimeout": "5s"
+    },
+    "worker": {
+      "discoveredLabels": {
+        "__address__": "172.31.38.230:9100",
+        "__always_scrape_classic_histograms__": "false",
+        "__convert_classic_histograms_to_nhcb__": "false",
+        "__meta_filepath": "/etc/prometheus/targets/nodes.json",
+        "__metrics_path__": "/metrics",
+        "__scheme__": "http",
+        "__scrape_interval__": "15s",
+        "__scrape_native_histograms__": "false",
+        "__scrape_timeout__": "5s",
+        "ec2_instance_id": "i-019d61fca13770367",
+        "job": "node-resources",
+        "role": "worker"
+      },
+      "labels": {
+        "ec2_instance_id": "i-019d61fca13770367",
+        "instance": "172.31.38.230:9100",
+        "job": "node-resources",
+        "role": "worker"
+      },
+      "scrapePool": "node-resources",
+      "scrapeUrl": "http://172.31.38.230:9100/metrics",
+      "globalUrl": "http://172.31.38.230:9100/metrics",
+      "lastError": "",
+      "lastScrape": "2026-11-15T00:36:22.379313403Z",
+      "lastScrapeDuration": 0.007574149,
+      "health": "up",
+      "scrapeInterval": "15s",
+      "scrapeTimeout": "5s"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+    "AcceptRanges": "bytes",
+    "LastModified": "2026-10-22T16:17:42+00:00",
+    "ContentLength": 89006080,
+    "ETag": "\"59f6a9f1163523f192193f002beff158-11\"",
+    "ChecksumCRC64NVME": "WT4Zysl6yzU=",
+    "ChecksumType": "FULL_OBJECT",
+    "VersionId": "puOeVviGj.aTd6CByi6qgJmhSBd.0bfd",
+    "ContentType": "application/vnd.sqlite3",
+    "ServerSideEncryption": "AES256",
+    "Metadata": {}
+}

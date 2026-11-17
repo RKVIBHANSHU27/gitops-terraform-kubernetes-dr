@@ -1,0 +1,23 @@
+{
+  "source": "cloudwatch",
+  "start_utc": "2026-11-16T21:40:00+00:00",
+  "end_utc": "2026-11-16T22:04:35+00:00",
+  "step_seconds": 300,
+  "instances": [
+    "server-old=i-08f42686266d7a045",
+    "worker-old=i-0d6bf6cb4724bea55",
+    "server-new=i-0992874401941c484",
+    "worker-new=i-0c3364296b57432b2",
+    "observer=i-0884796b907b875b2"
+  ],
+  "region": "eu-west-1",
+  "outcome": "exported",
+  "issues": [],
+  "notes": [
+    "Supporting monitoring evidence; does not replace observer timing or acknowledgement comparison.",
+    "Prometheus query_range values use an evaluation grid and lookback; they are not raw scrape timestamps.",
+    "Missing series or samples are not zero. Inspect coverage across the fault and both old/new nodes.",
+    "CloudWatch end is exclusive; publication delay and five-minute buckets limit timing precision."
+  ],
+  "exported_at_utc": "2026-11-16T22:05:56.370554+00:00"
+}

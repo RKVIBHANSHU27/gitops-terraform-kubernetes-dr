@@ -1,0 +1,3 @@
+Prepared /home/ubuntu/recovery-evidence/baseline-full-cluster-100k-03; no workload, backup or fault started
+Waiting for the server's seed proof.
+STOP: The application blackbox probe is down. Preserve this attempt; never rerun the same ID.

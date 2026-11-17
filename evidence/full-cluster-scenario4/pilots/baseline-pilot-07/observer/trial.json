@@ -1,0 +1,23 @@
+{
+  "trial_id": "baseline-full-cluster-1m-pilot-07",
+  "approach": "baseline",
+  "size": "1m",
+  "role": "observer",
+  "classification": "pilot",
+  "seed_records": 1000000,
+  "seed_sha256": "cd395385b7a27a14c48fdffbf42669e7426973f0ab0bb2ad69e6c0eb8de0b617",
+  "seed_uri": "s3://thesis-dr-backups-853377042744-eu-west-1/backups/capacity-1m-aws-XBV3xL/records-backup.sqlite3",
+  "seed_s3_version_id": "puOeVviGj.aTd6CByi6qgJmhSBd.0bfd",
+  "application_revision": "855a3412883f48306c9cdc10e1be07bf7ced99fa",
+  "code_revision": "bba586af59ae2f6336c3023b184a5eecf499cbe0",
+  "writer_interval_seconds": 1,
+  "backup_delay_seconds": 60,
+  "fault_after_snapshot_seconds": 300,
+  "max_fault_lateness_seconds": 5,
+  "observer_interval_seconds": 0.5,
+  "observer_timeout_seconds": 5,
+  "healthy_probes_required": 3,
+  "observer_max_seconds": 3600,
+  "prepared_at_utc": "2026-11-11T23:11:01.841196+00:00",
+  "note": "Same seed, backup, writer, observer and cluster bootstrap policy for both approaches."
+}

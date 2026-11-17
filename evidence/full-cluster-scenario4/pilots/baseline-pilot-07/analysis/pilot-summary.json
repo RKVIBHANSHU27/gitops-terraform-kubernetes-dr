@@ -1,0 +1,18 @@
+{
+    "trial_id":  "baseline-full-cluster-1m-pilot-07",
+    "classification":  "pilot",
+    "approach":  "baseline",
+    "seed_records":  1000000,
+    "fault_command_outcome":  "command_succeeded",
+    "fault_command_started_at_utc":  "2026-11-11T23:17:08.049333+00:00",
+    "fault_lateness_seconds":  0.001473,
+    "recovery_outcome":  "recovered",
+    "observed_recovery_seconds":  1304.859921,
+    "loss_outcome":  "trailing_records_lost",
+    "acknowledged_before_failure":  355,
+    "verified_pre_failure_records":  60,
+    "missing_acknowledged_records":  295,
+    "latest_verified_ack_gap_seconds":  300.962,
+    "configuration_matches":  true,
+    "limitation":  "New server bootstrap required manual dependency installation during this pilot."
+}

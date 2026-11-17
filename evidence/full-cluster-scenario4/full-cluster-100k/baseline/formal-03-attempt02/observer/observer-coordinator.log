@@ -1,0 +1,26 @@
+Prepared /home/ubuntu/recovery-evidence/baseline-full-cluster-100k-03-attempt02; no workload, backup or fault started
+Waiting for the server's seed proof.
+Running as unit: thesis-baseline-full-cluster-100k-03-attempt02-observer.service; invocation ID: 670a0d6a32524d1db904628ba4c9e94e
+Running as unit: thesis-baseline-full-cluster-100k-03-attempt02-relay.service; invocation ID: effaaa0fa4f449b39971b0d438bd4451
+{
+    "ETag": "\"b238e393aa624dd5212da6d61d4ed0e4\"",
+    "ChecksumCRC64NVME": "JHXCE2K0WII=",
+    "ChecksumType": "FULL_OBJECT",
+    "ServerSideEncryption": "AES256",
+    "VersionId": "IbGceG43YX.QHjqPghBdZWRohk9AsTEo"
+}
+{"status": "ok"}
+Running as unit: thesis-baseline-full-cluster-100k-03-attempt02-writer.service; invocation ID: 1f3203400bb340c09a87e7732f6b9f3b
+Writer started; timestamp delivered to the server.
+{
+  "event": "run_start",
+  "at": "2026-11-14T00:09:54.839+00:00",
+  "url": "http://172.31.43.214:30080",
+  "url_file": "/home/ubuntu/recovery-control/app-url.txt",
+  "count": null,
+  "duration_seconds": 4200.0,
+  "interval": 1.0,
+  "timeout": 5.0
+}
+Writer started. Wait for verified backup and live readiness before the laptop cluster replacement step.
+PRE-FAULT SCREENSHOT CUE: capture the healthy observer and server state in your report document.

@@ -1,0 +1,42 @@
+/tmp/tmp.himaTBiSoZ/backup.sqlite3: OK
+GHCR credential file structure checked.
+namespace/thesis-dr created
+secret/ghcr-pull created
+Application namespace and registry secret prepared.
+node/k3s-worker-1 condition met
+/tmp/tmp.LfFTXyVitY/records.sqlite3: OK
+persistentvolumeclaim/dr-test-data-restored created
+pod/dr-restore-helper created
+pod/dr-restore-helper condition met
+PASS: checksum and SQLite integrity verified; 1000060 records restored.
+pod "dr-restore-helper" deleted from thesis-dr namespace
+Database restored. The application can now be deployed.
+application.argoproj.io/dr-test-app created
+application.argoproj.io/dr-test-app condition met
+application.argoproj.io/dr-test-app condition met
+application.argoproj.io/dr-test-app condition met
+deployment "dr-test-app" successfully rolled out
+{"status": "ok"}{
+  "backup_records": 1000060,
+  "application_records": 1000061,
+  "missing_client_refs": [],
+  "changed_client_refs": [],
+  "duplicate_client_refs": [],
+  "missing_records": 0,
+  "changed_records": 0,
+  "duplicate_reference_count": 0,
+  "reference_sample_limit": 1000,
+  "reference_lists_truncated": false,
+  "additional_records": 1,
+  "backup_records_verified": true,
+  "checked_at_utc": "2026-11-16T18:49:31.057206+00:00",
+  "backup_sha256": "52858f15a014aaff534777069a29d35754f2cffdb176b57f14623a50b5eec14c",
+  "fields_checked": [
+    "id",
+    "client_ref",
+    "value",
+    "stored_at"
+  ]
+}
+GitOps application recovery verified.
+Evidence saved to: /home/ubuntu/recovery-evidence/gitops-full-cluster-1m-01/recovery-run

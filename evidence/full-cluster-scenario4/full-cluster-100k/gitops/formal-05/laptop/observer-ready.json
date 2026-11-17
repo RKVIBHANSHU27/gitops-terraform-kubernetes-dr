@@ -1,0 +1,27 @@
+{
+  "trial_id": "gitops-full-cluster-100k-05",
+  "published_at_utc": "2026-11-15T00:19:50.352845+00:00",
+  "observer_active": true,
+  "writer_active": true,
+  "ready": {
+    "ready_at_utc": "2026-11-15T00:19:33.825+00:00",
+    "pid": 32922,
+    "url": "http://172.31.45.234:30080",
+    "backup_sha256": "a96bf578335b37702e76abb03f447f320ba6c7fd83c903f6fda24dcd919dc9c1",
+    "backup_records": 100060,
+    "note": "Startup verification passed; check live service and recent probes before a fault."
+  },
+  "last_probe": {
+    "event": "healthy",
+    "at_utc": "2026-11-15T00:19:50.027+00:00",
+    "observer_elapsed_seconds": 16.206422,
+    "url": "http://172.31.45.234:30080",
+    "http_status": 200,
+    "started_at_utc": "2026-11-15T00:19:50.021+00:00",
+    "finished_at_utc": "2026-11-15T00:19:50.027+00:00",
+    "duration_seconds": 0.005883
+  },
+  "first_failure": null,
+  "latest_ack_at": "2026-11-15T00:19:50.104+00:00",
+  "timing": null
+}

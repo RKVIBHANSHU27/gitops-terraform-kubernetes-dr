@@ -1,0 +1,3 @@
+{"name": "fetch-new-token", "at_utc": "2026-11-14T02:54:35.745065+00:00", "finished_at_utc": "2026-11-14T02:54:36.899935+00:00", "exit_code": 0, "command_executable": "aws", "note": "No credentials or command arguments recorded in journal."}
+{"name": "decrypt-new-token", "at_utc": "2026-11-14T02:54:41.419226+00:00", "finished_at_utc": "2026-11-14T02:54:41.450387+00:00", "exit_code": 0, "command_executable": "sudo", "note": "No credentials or command arguments recorded in journal."}
+{"name": "k3s-worker", "at_utc": "2026-11-14T02:54:41.533072+00:00", "finished_at_utc": "2026-11-14T02:54:53.113397+00:00", "exit_code": 0, "command_executable": "sudo", "note": "No credentials or command arguments recorded in journal."}

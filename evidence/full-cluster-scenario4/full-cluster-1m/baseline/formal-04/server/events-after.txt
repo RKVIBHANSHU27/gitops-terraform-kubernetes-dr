@@ -1,0 +1,17 @@
+LAST SEEN   TYPE     REASON                  OBJECT                                        MESSAGE
+3m2s        Normal   Scheduled               pod/dr-restore-helper                         Successfully assigned thesis-dr/dr-restore-helper to k3s-worker-1
+83s         Normal   Scheduled               pod/dr-test-app-6994464d9d-dqvrg              Successfully assigned thesis-dr/dr-test-app-6994464d9d-dqvrg to k3s-worker-1
+3m9s        Normal   WaitForFirstConsumer    persistentvolumeclaim/dr-test-data-restored   waiting for first consumer to be created before binding
+3m9s        Normal   Provisioning            persistentvolumeclaim/dr-test-data-restored   External provisioner is provisioning volume for claim "thesis-dr/dr-test-data-restored"
+3m9s        Normal   ExternalProvisioning    persistentvolumeclaim/dr-test-data-restored   Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+3m4s        Normal   ProvisioningSucceeded   persistentvolumeclaim/dr-test-data-restored   Successfully provisioned volume pvc-b150cf1c-aa26-49c8-85e0-698a355cda8f
+3m2s        Normal   Pulling                 pod/dr-restore-helper                         Pulling image "ghcr.io/rkvibhanshu27/dr-test-app@sha256:60bab2acc98f0a5139040e92df79c7e7d7a30496bd86dfe7bd7574f81b92ad44"
+2m4s        Normal   Started                 pod/dr-restore-helper                         Container started
+2m4s        Normal   Created                 pod/dr-restore-helper                         Container created
+2m4s        Normal   Pulled                  pod/dr-restore-helper                         Successfully pulled image "ghcr.io/rkvibhanshu27/dr-test-app@sha256:60bab2acc98f0a5139040e92df79c7e7d7a30496bd86dfe7bd7574f81b92ad44" in 57.969s (57.969s including waiting). Image size: 43272277 bytes.
+115s        Normal   Killing                 pod/dr-restore-helper                         Stopping container restore
+84s         Normal   SuccessfulCreate        replicaset/dr-test-app-6994464d9d             Created pod: dr-test-app-6994464d9d-dqvrg
+84s         Normal   ScalingReplicaSet       deployment/dr-test-app                        Scaled up replica set dr-test-app-6994464d9d from 0 to 1
+83s         Normal   Created                 pod/dr-test-app-6994464d9d-dqvrg              Container created
+83s         Normal   Started                 pod/dr-test-app-6994464d9d-dqvrg              Container started
+83s         Normal   Pulled                  pod/dr-test-app-6994464d9d-dqvrg              Container image "ghcr.io/rkvibhanshu27/dr-test-app@sha256:60bab2acc98f0a5139040e92df79c7e7d7a30496bd86dfe7bd7574f81b92ad44" already present on machine and can be accessed by the pod

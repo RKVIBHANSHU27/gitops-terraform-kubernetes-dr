@@ -1,0 +1,14 @@
+﻿{
+    "trial_id":  "gitops-full-cluster-100k-pilot-02",
+    "classification":  "pilot",
+    "outcome":  "failed_recovery",
+    "included_in_formal_results":  false,
+    "cluster_replacement":  "succeeded; observer preserved",
+    "failed_step":  "decrypt-registry-config",
+    "error":  "OpenSSL bad decrypt",
+    "exact_cause":  "Unconfirmed; possible incorrect passphrase entry",
+    "recovery_completed_during_attempt":  false,
+    "observed_recovery_seconds":  null,
+    "recovery_point_gap_seconds":  null,
+    "note":  "Observer services were stopped and evidence preserved. Later maintenance restoration is excluded from this attempt."
+}

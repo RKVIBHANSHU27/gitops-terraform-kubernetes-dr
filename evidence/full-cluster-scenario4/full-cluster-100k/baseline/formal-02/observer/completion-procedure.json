@@ -1,0 +1,7 @@
+{
+  "trial_id": "baseline-full-cluster-100k-02",
+  "recorded_at_utc": "2026-11-13T23:38:55.791346+00:00",
+  "completion_mode": "operator-invoked existing post-recovery routines",
+  "reason": "Recovery timing exists; coordinator absent and final checks missing. Cause unconfirmed.",
+  "timing_modified": false
+}

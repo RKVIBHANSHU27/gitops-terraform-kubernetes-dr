@@ -1,0 +1,10 @@
+{
+    "trial_id":  "baseline-full-cluster-100k-03-attempt02",
+    "addresses":  [
+                      "aws_instance.server",
+                      "aws_instance.worker"
+                  ],
+    "actions":  "delete,create",
+    "observer_instance_id":  "i-0884796b907b875b2",
+    "checked_at_utc":  "2026-11-14T00:12:31.0732498+00:00"
+}

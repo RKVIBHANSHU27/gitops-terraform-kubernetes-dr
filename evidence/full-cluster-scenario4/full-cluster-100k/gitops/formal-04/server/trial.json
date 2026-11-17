@@ -1,0 +1,23 @@
+{
+  "trial_id": "gitops-full-cluster-100k-04",
+  "approach": "gitops",
+  "size": "100k",
+  "role": "server",
+  "classification": "formal preparation; no fault started",
+  "seed_records": 100000,
+  "seed_sha256": "a9db0a41500c8ef6fcce1ab3a74a376ac3a1644fad5e48aa9c1ccbcf94354cfe",
+  "seed_uri": "s3://thesis-dr-backups-853377042744-eu-west-1/backups/observer/full-cluster-seeds/seed-100k-a9db0a41.sqlite3",
+  "seed_s3_version_id": "f4VVC.ank1pwhnJoUf0v.S7SJUyu2Tu4",
+  "application_revision": "855a3412883f48306c9cdc10e1be07bf7ced99fa",
+  "code_revision": "9e698988887b9b7a5e08d734b5dd61ba49686d25",
+  "writer_interval_seconds": 1,
+  "backup_delay_seconds": 60,
+  "fault_after_snapshot_seconds": 300,
+  "max_fault_lateness_seconds": 5,
+  "observer_interval_seconds": 0.5,
+  "observer_timeout_seconds": 5,
+  "healthy_probes_required": 3,
+  "observer_max_seconds": 3600,
+  "prepared_at_utc": "2026-11-14T23:21:35.237693+00:00",
+  "note": "Same seed, backup, writer, observer and cluster bootstrap policy for both approaches."
+}

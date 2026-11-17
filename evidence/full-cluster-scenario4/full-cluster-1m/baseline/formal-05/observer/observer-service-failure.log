@@ -1,0 +1,11 @@
+Nov 16 16:03:28 ip-172-31-40-181 systemd[1]: Starting thesis-baseline-full-cluster-1m-05-observer.service - /bin/bash /home/ubuntu/recovery-evidence/baseline-full-cluster-1m-05/wait-and-measure.sh...
+Nov 16 16:03:28 ip-172-31-40-181 systemd[1]: Started thesis-baseline-full-cluster-1m-05-observer.service - /bin/bash /home/ubuntu/recovery-evidence/baseline-full-cluster-1m-05/wait-and-measure.sh.
+Nov 16 16:03:28 ip-172-31-40-181 bash[13245]: Waiting for the completed trial backup.
+Nov 16 16:04:48 ip-172-31-40-181 bash[14562]: /home/ubuntu/recovery-evidence/baseline-full-cluster-1m-05/backup/records-backup.sqlite3: OK
+Nov 16 16:05:10 ip-172-31-40-181 bash[14567]: Initial health and backup records verified.
+Nov 16 16:05:10 ip-172-31-40-181 bash[14567]: Observer ready. Waiting for an outage; no failure is injected by this script.
+Nov 16 16:10:17 ip-172-31-40-181 bash[14567]: Outage observed at 2026-11-16T16:10:17.068+00:00
+Nov 16 16:21:39 ip-172-31-40-181 bash[14567]: Observer failed: database or disk is full
+Nov 16 16:21:39 ip-172-31-40-181 systemd[1]: thesis-baseline-full-cluster-1m-05-observer.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+Nov 16 16:21:39 ip-172-31-40-181 systemd[1]: thesis-baseline-full-cluster-1m-05-observer.service: Failed with result 'exit-code'.
+Nov 16 16:21:39 ip-172-31-40-181 systemd[1]: thesis-baseline-full-cluster-1m-05-observer.service: Consumed 3min 1.750s CPU time.

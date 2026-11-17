@@ -1,0 +1,185 @@
+{
+    "apiVersion": "argoproj.io/v1alpha1",
+    "kind": "Application",
+    "metadata": {
+        "creationTimestamp": "2026-11-16T18:47:56Z",
+        "generation": 10,
+        "name": "dr-test-app",
+        "namespace": "argocd",
+        "resourceVersion": "1402",
+        "uid": "e8208457-3c04-4418-aa1a-0fb049dcbc06"
+    },
+    "spec": {
+        "destination": {
+            "namespace": "thesis-dr",
+            "server": "https://kubernetes.default.svc"
+        },
+        "project": "default",
+        "source": {
+            "directory": {
+                "include": "app.yaml"
+            },
+            "path": "kubernetes",
+            "repoURL": "https://github.com/RKVIBHANSHU27/gitops-terraform-kubernetes-dr.git",
+            "targetRevision": "855a3412883f48306c9cdc10e1be07bf7ced99fa"
+        },
+        "syncPolicy": {
+            "automated": {
+                "enabled": true,
+                "prune": false,
+                "selfHeal": true
+            }
+        }
+    },
+    "status": {
+        "controllerNamespace": "argocd",
+        "health": {
+            "lastTransitionTime": "2026-11-16T18:48:09Z",
+            "status": "Healthy"
+        },
+        "history": [
+            {
+                "deployStartedAt": "2026-11-16T18:48:01Z",
+                "deployedAt": "2026-11-16T18:48:02Z",
+                "id": 0,
+                "initiatedBy": {
+                    "automated": true
+                },
+                "revision": "855a3412883f48306c9cdc10e1be07bf7ced99fa",
+                "source": {
+                    "directory": {
+                        "include": "app.yaml"
+                    },
+                    "path": "kubernetes",
+                    "repoURL": "https://github.com/RKVIBHANSHU27/gitops-terraform-kubernetes-dr.git",
+                    "targetRevision": "855a3412883f48306c9cdc10e1be07bf7ced99fa"
+                }
+            }
+        ],
+        "operationState": {
+            "finishedAt": "2026-11-16T18:48:02Z",
+            "message": "successfully synced (all tasks run)",
+            "operation": {
+                "initiatedBy": {
+                    "automated": true
+                },
+                "retry": {
+                    "limit": 5
+                },
+                "sync": {
+                    "revision": "855a3412883f48306c9cdc10e1be07bf7ced99fa",
+                    "source": {
+                        "directory": {
+                            "include": "app.yaml"
+                        },
+                        "path": "kubernetes",
+                        "repoURL": "https://github.com/RKVIBHANSHU27/gitops-terraform-kubernetes-dr.git",
+                        "targetRevision": "855a3412883f48306c9cdc10e1be07bf7ced99fa"
+                    }
+                }
+            },
+            "phase": "Succeeded",
+            "startedAt": "2026-11-16T18:48:01Z",
+            "syncResult": {
+                "resources": [
+                    {
+                        "group": "",
+                        "hookPhase": "Running",
+                        "kind": "PersistentVolumeClaim",
+                        "message": "persistentvolumeclaim/dr-test-data-restored configured",
+                        "name": "dr-test-data-restored",
+                        "namespace": "thesis-dr",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "",
+                        "hookPhase": "Running",
+                        "kind": "Service",
+                        "message": "service/dr-test-app created",
+                        "name": "dr-test-app",
+                        "namespace": "thesis-dr",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "apps",
+                        "hookPhase": "Running",
+                        "images": [
+                            "ghcr.io/rkvibhanshu27/dr-test-app@sha256:60bab2acc98f0a5139040e92df79c7e7d7a30496bd86dfe7bd7574f81b92ad44"
+                        ],
+                        "kind": "Deployment",
+                        "message": "deployment.apps/dr-test-app created",
+                        "name": "dr-test-app",
+                        "namespace": "thesis-dr",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    }
+                ],
+                "revision": "855a3412883f48306c9cdc10e1be07bf7ced99fa",
+                "source": {
+                    "directory": {
+                        "include": "app.yaml"
+                    },
+                    "path": "kubernetes",
+                    "repoURL": "https://github.com/RKVIBHANSHU27/gitops-terraform-kubernetes-dr.git",
+                    "targetRevision": "855a3412883f48306c9cdc10e1be07bf7ced99fa"
+                }
+            }
+        },
+        "reconciledAt": "2026-11-16T18:48:03Z",
+        "resourceHealthSource": "appTree",
+        "resources": [
+            {
+                "kind": "PersistentVolumeClaim",
+                "name": "dr-test-data-restored",
+                "namespace": "thesis-dr",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "kind": "Service",
+                "name": "dr-test-app",
+                "namespace": "thesis-dr",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "apps",
+                "kind": "Deployment",
+                "name": "dr-test-app",
+                "namespace": "thesis-dr",
+                "status": "Synced",
+                "version": "v1"
+            }
+        ],
+        "sourceHydrator": {},
+        "sourceType": "Directory",
+        "summary": {
+            "images": [
+                "ghcr.io/rkvibhanshu27/dr-test-app@sha256:60bab2acc98f0a5139040e92df79c7e7d7a30496bd86dfe7bd7574f81b92ad44"
+            ]
+        },
+        "sync": {
+            "comparedTo": {
+                "destination": {
+                    "namespace": "thesis-dr",
+                    "server": "https://kubernetes.default.svc"
+                },
+                "source": {
+                    "directory": {
+                        "include": "app.yaml"
+                    },
+                    "path": "kubernetes",
+                    "repoURL": "https://github.com/RKVIBHANSHU27/gitops-terraform-kubernetes-dr.git",
+                    "targetRevision": "855a3412883f48306c9cdc10e1be07bf7ced99fa"
+                }
+            },
+            "revision": "855a3412883f48306c9cdc10e1be07bf7ced99fa",
+            "status": "Synced"
+        }
+    }
+}

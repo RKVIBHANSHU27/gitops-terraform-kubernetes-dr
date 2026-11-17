@@ -1,0 +1,6 @@
+{
+  "at_utc": "2026-11-16T18:51:49.677279+00:00",
+  "procedure": "Operator invoked existing post-recovery completion",
+  "reason": "Recorded recovery exists; coordinator process is absent and post-recovery files are missing. Cause is unconfirmed.",
+  "timing_modified": false
+}

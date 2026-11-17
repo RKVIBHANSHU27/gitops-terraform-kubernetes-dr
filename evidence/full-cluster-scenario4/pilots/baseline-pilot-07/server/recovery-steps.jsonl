@@ -1,0 +1,3 @@
+{"name": "k3s-server", "at_utc": "2026-11-11T23:27:52.839995+00:00", "finished_at_utc": "2026-11-11T23:28:05.975542+00:00", "exit_code": 0, "command_executable": "sudo", "note": "No credentials or command arguments recorded in journal."}
+{"name": "nodes-ready", "at_utc": "2026-11-11T23:37:07.442790+00:00", "finished_at_utc": "2026-11-11T23:37:07.743444+00:00", "exit_code": 0, "command_executable": "sudo", "note": "No credentials or command arguments recorded in journal."}
+{"name": "restore-application", "at_utc": "2026-11-11T23:37:08.552960+00:00", "finished_at_utc": "2026-11-11T23:39:33.337452+00:00", "exit_code": 0, "command_executable": "sudo", "note": "No credentials or command arguments recorded in journal."}

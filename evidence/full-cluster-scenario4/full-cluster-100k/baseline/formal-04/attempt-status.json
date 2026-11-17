@@ -1,0 +1,13 @@
+﻿{
+    "trial_id":  "baseline-full-cluster-100k-04",
+    "classification":  "failed_attempt",
+    "failure_stage":  "Terraform cluster replacement",
+    "completed_formal_result":  false,
+    "replacement_error":  "EC2 RequestExpired during server deletion check",
+    "upload_error":  "ExpiredToken; original fault result subsequently uploaded",
+    "old_nodes":  "Both later confirmed terminated",
+    "recovery_completed_during_attempt":  false,
+    "observed_recovery_seconds":  null,
+    "recovery_point_gap_seconds":  null,
+    "maintenance":  "Separate rebuild; excluded from this attempt"
+}

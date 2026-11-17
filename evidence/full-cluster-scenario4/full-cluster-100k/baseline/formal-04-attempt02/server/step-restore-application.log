@@ -1,0 +1,42 @@
+/tmp/tmp.JYqcqrJYAn/backup.sqlite3: OK
+GHCR credential file structure checked.
+namespace/thesis-dr created
+secret/ghcr-pull created
+Application namespace and registry secret prepared.
+node/k3s-worker-1 condition met
+/tmp/tmp.2hTxsj5anu/records.sqlite3: OK
+persistentvolumeclaim/dr-test-data-restored created
+pod/dr-restore-helper created
+pod/dr-restore-helper condition met
+PASS: checksum and SQLite integrity verified; 100060 records restored.
+pod "dr-restore-helper" deleted from thesis-dr namespace
+Database restored. The application can now be deployed.
+persistentvolumeclaim/dr-test-data-restored unchanged
+deployment.apps/dr-test-app created
+service/dr-test-app created
+Waiting for deployment "dr-test-app" rollout to finish: 0 of 1 updated replicas are available...
+deployment "dr-test-app" successfully rolled out
+{"status": "ok"}{
+  "backup_records": 100060,
+  "application_records": 100060,
+  "missing_client_refs": [],
+  "changed_client_refs": [],
+  "duplicate_client_refs": [],
+  "missing_records": 0,
+  "changed_records": 0,
+  "duplicate_reference_count": 0,
+  "reference_sample_limit": 1000,
+  "reference_lists_truncated": false,
+  "additional_records": 0,
+  "backup_records_verified": true,
+  "checked_at_utc": "2026-11-14T01:47:10.354132+00:00",
+  "backup_sha256": "0c828ec0b04e9c4ba69d4be2dec71491adaf0400ddc7baefb74f3fbeaef6f9fc",
+  "fields_checked": [
+    "id",
+    "client_ref",
+    "value",
+    "stored_at"
+  ]
+}
+Baseline application recovery verified.
+Evidence saved to: /home/ubuntu/recovery-evidence/baseline-full-cluster-100k-04-attempt02/recovery-run

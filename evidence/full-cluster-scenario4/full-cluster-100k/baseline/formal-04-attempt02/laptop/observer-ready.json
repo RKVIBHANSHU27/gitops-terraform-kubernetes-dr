@@ -1,0 +1,27 @@
+{
+  "trial_id": "baseline-full-cluster-100k-04-attempt02",
+  "published_at_utc": "2026-11-14T01:34:43.529301+00:00",
+  "observer_active": true,
+  "writer_active": true,
+  "ready": {
+    "ready_at_utc": "2026-11-14T01:34:18.485+00:00",
+    "pid": 83443,
+    "url": "http://172.31.32.10:30080",
+    "backup_sha256": "0c828ec0b04e9c4ba69d4be2dec71491adaf0400ddc7baefb74f3fbeaef6f9fc",
+    "backup_records": 100060,
+    "note": "Startup verification passed; check live service and recent probes before a fault."
+  },
+  "last_probe": {
+    "event": "healthy",
+    "at_utc": "2026-11-14T01:34:43.282+00:00",
+    "observer_elapsed_seconds": 24.801141,
+    "url": "http://172.31.32.10:30080",
+    "http_status": 200,
+    "started_at_utc": "2026-11-14T01:34:43.280+00:00",
+    "finished_at_utc": "2026-11-14T01:34:43.282+00:00",
+    "duration_seconds": 0.002208
+  },
+  "first_failure": null,
+  "latest_ack_at": "2026-11-14T01:34:43.021+00:00",
+  "timing": null
+}

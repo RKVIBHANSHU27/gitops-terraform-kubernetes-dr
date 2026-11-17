@@ -1,0 +1,77 @@
+{
+  "checked_at_utc": "2026-11-16T18:51:49.794839+00:00",
+  "expected": {
+    "server": [
+      "i-05d1b11d4452b2483",
+      "172.31.40.14:9100"
+    ],
+    "worker": [
+      "i-0264547cf1cf1252c",
+      "172.31.36.29:9100"
+    ]
+  },
+  "targets": {
+    "server": {
+      "discoveredLabels": {
+        "__address__": "172.31.40.14:9100",
+        "__always_scrape_classic_histograms__": "false",
+        "__convert_classic_histograms_to_nhcb__": "false",
+        "__meta_filepath": "/etc/prometheus/targets/nodes.json",
+        "__metrics_path__": "/metrics",
+        "__scheme__": "http",
+        "__scrape_interval__": "15s",
+        "__scrape_native_histograms__": "false",
+        "__scrape_timeout__": "5s",
+        "ec2_instance_id": "i-05d1b11d4452b2483",
+        "job": "node-resources",
+        "role": "server"
+      },
+      "labels": {
+        "ec2_instance_id": "i-05d1b11d4452b2483",
+        "instance": "172.31.40.14:9100",
+        "job": "node-resources",
+        "role": "server"
+      },
+      "scrapePool": "node-resources",
+      "scrapeUrl": "http://172.31.40.14:9100/metrics",
+      "globalUrl": "http://172.31.40.14:9100/metrics",
+      "lastError": "",
+      "lastScrape": "2026-11-16T18:51:36.57821388Z",
+      "lastScrapeDuration": 0.00558061,
+      "health": "up",
+      "scrapeInterval": "15s",
+      "scrapeTimeout": "5s"
+    },
+    "worker": {
+      "discoveredLabels": {
+        "__address__": "172.31.36.29:9100",
+        "__always_scrape_classic_histograms__": "false",
+        "__convert_classic_histograms_to_nhcb__": "false",
+        "__meta_filepath": "/etc/prometheus/targets/nodes.json",
+        "__metrics_path__": "/metrics",
+        "__scheme__": "http",
+        "__scrape_interval__": "15s",
+        "__scrape_native_histograms__": "false",
+        "__scrape_timeout__": "5s",
+        "ec2_instance_id": "i-0264547cf1cf1252c",
+        "job": "node-resources",
+        "role": "worker"
+      },
+      "labels": {
+        "ec2_instance_id": "i-0264547cf1cf1252c",
+        "instance": "172.31.36.29:9100",
+        "job": "node-resources",
+        "role": "worker"
+      },
+      "scrapePool": "node-resources",
+      "scrapeUrl": "http://172.31.36.29:9100/metrics",
+      "globalUrl": "http://172.31.36.29:9100/metrics",
+      "lastError": "",
+      "lastScrape": "2026-11-16T18:51:46.182570917Z",
+      "lastScrapeDuration": 0.00977204,
+      "health": "up",
+      "scrapeInterval": "15s",
+      "scrapeTimeout": "5s"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+﻿{
+    "trial_id":  "gitops-full-cluster-100k-04",
+    "classification":  "failed_attempt",
+    "outcome":  "failed_recovery",
+    "completed_formal_result":  false,
+    "failure_stage":  "decrypt-registry-config",
+    "failed_at_utc":  "2026-11-14T23:37:56.656957+00:00",
+    "error":  "OpenSSL bad decrypt",
+    "cause":  "Unconfirmed; subsequent isolated decryption succeeded.",
+    "recovery_completed_during_attempt":  false,
+    "observed_recovery_seconds":  null,
+    "recovery_point_gap_seconds":  null,
+    "monitoring_window_start_utc":  "2026-11-14T23:20:00Z",
+    "monitoring_window_end_utc":  "2026-11-14T23:38:00Z",
+    "next_attempt_id":  "gitops-full-cluster-100k-04-attempt02"
+}

@@ -1,0 +1,38 @@
+{
+  "trial_id": "gitops-full-cluster-100k-02",
+  "published_at_utc": "2026-11-14T03:26:59.778833+00:00",
+  "observer_active": true,
+  "writer_active": false,
+  "ready": {
+    "ready_at_utc": "2026-11-14T03:12:55.356+00:00",
+    "pid": 126469,
+    "url": "http://172.31.34.83:30080",
+    "backup_sha256": "10d49345ddf18f96446c0fbafe2442e2cc827380ff1e9237322e557a57c9c76e",
+    "backup_records": 100060,
+    "note": "Startup verification passed; check live service and recent probes before a fault."
+  },
+  "last_probe": {
+    "event": "unhealthy",
+    "at_utc": "2026-11-14T03:26:59.376+00:00",
+    "observer_elapsed_seconds": 844.023,
+    "error_type": "URLError",
+    "url": "http://172.31.44.216:30080",
+    "http_status": null,
+    "started_at_utc": "2026-11-14T03:26:59.376+00:00",
+    "finished_at_utc": "2026-11-14T03:26:59.376+00:00",
+    "duration_seconds": 0.000523
+  },
+  "first_failure": {
+    "event": "unhealthy",
+    "at_utc": "2026-11-14T03:18:24.458+00:00",
+    "observer_elapsed_seconds": 329.104446,
+    "error_type": "URLError",
+    "url": "http://172.31.34.83:30080",
+    "http_status": null,
+    "started_at_utc": "2026-11-14T03:18:19.453+00:00",
+    "finished_at_utc": "2026-11-14T03:18:24.458+00:00",
+    "duration_seconds": 5.004965
+  },
+  "latest_ack_at": "2026-11-14T03:18:19.061+00:00",
+  "timing": null
+}

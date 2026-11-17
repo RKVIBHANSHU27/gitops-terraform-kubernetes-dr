@@ -1,0 +1,10 @@
+{
+    "trial_id":  "gitops-full-cluster-100k-03",
+    "addresses":  [
+                      "aws_instance.server",
+                      "aws_instance.worker"
+                  ],
+    "actions":  "delete,create",
+    "observer_instance_id":  "i-0884796b907b875b2",
+    "checked_at_utc":  "2026-11-14T17:08:48.8626733+00:00"
+}

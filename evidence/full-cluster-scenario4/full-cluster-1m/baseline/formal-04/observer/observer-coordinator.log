@@ -1,0 +1,26 @@
+Prepared /home/ubuntu/recovery-evidence/baseline-full-cluster-1m-04; no workload, backup or fault started
+Waiting for the server's seed proof.
+Running as unit: thesis-baseline-full-cluster-1m-04-observer.service; invocation ID: 7ab588f41abd486b9f3616285afa98bc
+Running as unit: thesis-baseline-full-cluster-1m-04-relay.service; invocation ID: 3287eadf93e6455b833ab4c6d2d4ed7f
+{
+    "ETag": "\"e19e0cde637505f1600f87ebf821d5cc\"",
+    "ChecksumCRC64NVME": "NpfLODNWLHM=",
+    "ChecksumType": "FULL_OBJECT",
+    "ServerSideEncryption": "AES256",
+    "VersionId": "pXgK8ttceQT6AN4dBungHsFC80TjFrK5"
+}
+{"status": "ok"}
+Running as unit: thesis-baseline-full-cluster-1m-04-writer.service; invocation ID: 6d481860296c4eb5bc1df0170d22ee49
+Writer started; timestamp delivered to the server.
+{
+  "event": "run_start",
+  "at": "2026-11-16T02:32:08.300+00:00",
+  "url": "http://172.31.46.136:30080",
+  "url_file": "/home/ubuntu/recovery-control/app-url.txt",
+  "count": null,
+  "duration_seconds": 4200.0,
+  "interval": 1.0,
+  "timeout": 5.0
+}
+Writer started. Wait for verified backup and live readiness before the laptop cluster replacement step.
+PRE-FAULT SCREENSHOT CUE: capture the healthy observer and server state in your report document.

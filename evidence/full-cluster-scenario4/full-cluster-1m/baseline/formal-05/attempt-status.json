@@ -1,0 +1,15 @@
+﻿{
+    "trial_id":  "baseline-full-cluster-1m-05",
+    "classification":  "failed_attempt",
+    "outcome":  "invalid_measurement",
+    "completed_formal_result":  false,
+    "failure_stage":  "observer recovery verification",
+    "error_type":  "OperationalError",
+    "error":  "database or disk is full",
+    "observer_finished_at_utc":  "2026-11-16T16:21:39.510+00:00",
+    "server_configuration_verified":  true,
+    "observed_recovery_seconds":  null,
+    "recovery_point_gap_seconds":  null,
+    "note":  "Server recovery passed, but observer verification failed. No valid measured RTO/RPO result.",
+    "next_attempt_id":  "baseline-full-cluster-1m-05-attempt02"
+}

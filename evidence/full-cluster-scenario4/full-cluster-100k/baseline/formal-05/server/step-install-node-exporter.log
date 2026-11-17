@@ -1,0 +1,2 @@
+namespace/monitoring created
+daemonset.apps/node-exporter created
