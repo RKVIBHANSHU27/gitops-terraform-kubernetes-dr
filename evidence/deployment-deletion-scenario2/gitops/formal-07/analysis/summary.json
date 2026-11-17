@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "trial_id": "gitops-deployment-deletion-1m-07",
+  "classification": "formal",
+  "classification_basis": "Existing selected comparison set",
+  "scenario": "deployment-deletion-scenario2",
+  "approach": "gitops",
+  "starting_seed_records": 1000000,
+  "observed_recovery_seconds": 65.471061,
+  "loss_cutoff_at_utc": "2026-11-04T22:20:59.657798+00:00",
+  "fault_requested_at_utc": "2026-11-04T22:20:59.657798+00:00",
+  "loss_cutoff_matches_fault_request": true,
+  "acknowledged_before_loss_cutoff": 356,
+  "verified_pre_cutoff_records": 356,
+  "acknowledged_before_fault_request": 356,
+  "verified_pre_fault_records": 356,
+  "missing_acknowledged": 0,
+  "loss_outcome": "no_observed_loss",
+  "latest_verified_ack_gap_seconds": 0.904,
+  "verified_prefix_ack_gap_seconds": 0.904,
+  "configuration_matches": true,
+  "post_recovery_write_read": "passed",
+  "unacknowledged_attempts": null,
+  "unacknowledged_attempts_note": "Not calculated by this summary generator; the original attempt journal is retained.",
+  "rpo_note": "Acknowledgement-based gaps are estimates; missing acknowledged writes are reported separately.",
+  "derived_at_utc": "2026-11-17T02:37:41.290971+00:00",
+  "sources": {
+    "trial": {
+      "path": "observer/trial.json",
+      "sha256": "7fd3ef6fbe5edeb0316afc55fb75ca9f1e978858178ae74ef28a3572e8879d3e"
+    },
+    "timing": {
+      "path": "observer/measurement/timing.json",
+      "sha256": "506e1cf431d2d2f8fe21efbcf60ab8ef72c0f767784484780e014a4da78f2bcb"
+    },
+    "loss": {
+      "path": "observer/data-loss.json",
+      "sha256": "5032a13914b7e681c0a8ea7cf47a652abcf795d3ad4828a710c97959a9584248"
+    },
+    "configuration": {
+      "path": "server/configuration-verification.json",
+      "sha256": "731b84fe03d47d5eb31da36bccf26d2cae6e0c5c513eb8cd5cd42d4fb0286b24"
+    },
+    "fault": {
+      "path": "observer/fault-requested.json",
+      "sha256": "843a5a623add35bb603cf90694c2935fe622534e8c0ac939c0e88b2834de1cdc"
+    },
+    "write": {
+      "path": "observer/post-recovery-write.csv",
+      "sha256": "c02a7c1d67a00e61e712b975b661c21e97ba6209b65bb30a83a911d8cc0f2460"
+    },
+    "read": {
+      "path": "observer/post-recovery-read.json",
+      "sha256": "b4824c59ba3f01be2b98511ba4a926ced2ac3f43a6e6630ca1ccfbd7579d023d"
+    }
+  }
+}

@@ -1,0 +1,2467 @@
+{
+  "created_at_utc": "2026-11-17T02:05:18.388968+00:00",
+  "status": "reviewed_s3_prefix_inventory_not_frozen",
+  "selected_results": 80,
+  "prefixes": [
+    {
+      "trial_id": "baseline-cluster-pilot-01",
+      "category": "pilot_or_rehearsal_prefix",
+      "included_in_comparison": false,
+      "s3_object_count": 20,
+      "downloaded_small_record_count": 2,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/baseline-cluster-pilot-01/measurement-interrupted-before-fault/timing.json",
+          "outcome": "interrupted",
+          "observer_started_at_utc": "2026-10-19T15:26:31.963+00:00",
+          "failure_detected_at_utc": null,
+          "recovery_verified_at_utc": null,
+          "observer_finished_at_utc": "2026-10-19T15:36:54.319+00:00",
+          "observed_recovery_seconds": null,
+          "error_type": null
+        },
+        {
+          "source": "backups/observer/baseline-cluster-pilot-01/measurement/timing.json",
+          "outcome": "recovered",
+          "observer_started_at_utc": "2026-10-19T19:48:29.124+00:00",
+          "failure_detected_at_utc": "2026-10-19T19:50:38.481+00:00",
+          "recovery_verified_at_utc": "2026-10-19T20:11:30.405+00:00",
+          "observer_finished_at_utc": "2026-10-19T20:11:30.418+00:00",
+          "observed_recovery_seconds": 1251.923094,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/observer/baseline-cluster-pilot-01/measurement-interrupted-before-fault/timing.json",
+          "sha256": "955523616320f7811199a77a8e4b5cf8d5666902254d7d05c0c5f7dc498e1465"
+        },
+        {
+          "s3_key": "backups/observer/baseline-cluster-pilot-01/measurement/timing.json",
+          "sha256": "485a753cb1157f8e081ca33b7a9669c5c4ab4af30dbb1f16153318b87d784b2d"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-deployment-deletion-1m-01",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 124,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-deployment-deletion-1m-02",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 123,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-deployment-deletion-1m-03",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 123,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-deployment-deletion-1m-04",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 123,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-deployment-deletion-1m-05",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 123,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-deployment-deletion-1m-06",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 123,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-deployment-deletion-1m-07",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 123,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-deployment-deletion-1m-08",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 123,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-deployment-deletion-1m-09",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 123,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-deployment-deletion-1m-10",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 123,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-deployment-deletion-1m-pilot-01",
+      "category": "pilot_or_rehearsal_prefix",
+      "included_in_comparison": false,
+      "s3_object_count": 121,
+      "downloaded_small_record_count": 6,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/baseline-deployment-deletion-1m-pilot-01/archive/measurement/timing.json",
+          "outcome": "recovered",
+          "observer_started_at_utc": "2026-11-02T17:16:07.216+00:00",
+          "failure_detected_at_utc": "2026-11-02T17:21:04.309+00:00",
+          "recovery_verified_at_utc": "2026-11-02T17:21:39.250+00:00",
+          "observer_finished_at_utc": "2026-11-02T17:21:39.254+00:00",
+          "observed_recovery_seconds": 34.941119,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/baseline-deployment-deletion-1m-pilot-01/server/configuration-after-first-finalizer-attempt.json",
+          "sha256": "a941cc4d75e1ac81a88a0d02c817429157366b75e8c56ef070e5289ae87c958c"
+        },
+        {
+          "s3_key": "backups/baseline-deployment-deletion-1m-pilot-01/server/trial.json",
+          "sha256": "5db2bfc370393cc38ee03b1c4ae86948f6299f655d23f95b152a4dc3d4da6f32"
+        },
+        {
+          "s3_key": "backups/observer/baseline-deployment-deletion-1m-pilot-01/archive/control-state.json",
+          "sha256": "f5e9675349324a5b0ffc6c60845c99af21d52943115f3765bcd1aa4cbabe8349"
+        },
+        {
+          "s3_key": "backups/observer/baseline-deployment-deletion-1m-pilot-01/archive/measurement/timing.json",
+          "sha256": "050f8c6213dcf5bab99fc8834147a2735b5954b87bea0b7120bcc500b206eb74"
+        },
+        {
+          "s3_key": "backups/observer/baseline-deployment-deletion-1m-pilot-01/archive/trial.json",
+          "sha256": "67faf4335ed371dae418f23757e514bab0845330252b17c2606a7664026b9f23"
+        },
+        {
+          "s3_key": "backups/observer/baseline-deployment-deletion-1m-pilot-01/control-state.json",
+          "sha256": "f5e9675349324a5b0ffc6c60845c99af21d52943115f3765bcd1aa4cbabe8349"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-full-cluster-100k-01",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 128,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-full-cluster-100k-02",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 129,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-full-cluster-100k-03",
+      "category": "nonselected_incomplete_measurement",
+      "included_in_comparison": false,
+      "s3_object_count": 9,
+      "downloaded_small_record_count": 2,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/baseline-full-cluster-100k-03/stopped-preparation/server/trial.json",
+          "sha256": "b0accb49b29bbe864bd4e6306da085a2eeab7d97a6485a5bed368ca7b1b70074"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-100k-03/stopped-preparation/observer/trial.json",
+          "sha256": "d3b19cae7cb6f5c41b473d5a563bfc18b569f2c889fb1e1268d5529ec015663a"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts.",
+      "original_category": "nonselected_attempt_requires_context",
+      "review_note": "No completed timing record found in inspected evidence; recovery outcome and cause are not established."
+    },
+    {
+      "trial_id": "baseline-full-cluster-100k-03-attempt02",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 129,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-full-cluster-100k-04",
+      "category": "nonselected_interrupted",
+      "included_in_comparison": false,
+      "s3_object_count": 80,
+      "downloaded_small_record_count": 5,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/baseline-full-cluster-100k-04/failed-replacement/observer/measurement/timing.json",
+          "outcome": "interrupted",
+          "observer_started_at_utc": "2026-11-14T00:51:04.240+00:00",
+          "failure_detected_at_utc": "2026-11-14T00:56:39.763+00:00",
+          "recovery_verified_at_utc": null,
+          "observer_finished_at_utc": "2026-11-14T01:00:24.108+00:00",
+          "observed_recovery_seconds": null,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/baseline-full-cluster-100k-04/server-evidence/trial.json",
+          "sha256": "d8f2171ea6a6b6b4aa453f4814d6d25e5d5cb7aebfb8632cbb0364e0045be558"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-100k-04/control-state.json",
+          "sha256": "fdc4f88bb021e0ec31a7d198c687fce724bd40b134efcdbe7bf4c7622c0ded8c"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-100k-04/failed-replacement/observer/control-state.json",
+          "sha256": "d241cd8e9417b06d63293d275cb0679ae2e32740d53374c00acc032c3c5e4f8f"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-100k-04/failed-replacement/observer/measurement/timing.json",
+          "sha256": "629f8fdf810d43e404398ebcefab22ad4bbfbae96e2d883773bd2f916ae045f8"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-100k-04/failed-replacement/observer/trial.json",
+          "sha256": "6ff92ddaa886f3e77cfddae5fea6aeb85dd59090a6679081868875d2d787de79"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts.",
+      "original_category": "nonselected_attempt_requires_context",
+      "review_note": "Saved observer timing records an interruption and no verified recovery time."
+    },
+    {
+      "trial_id": "baseline-full-cluster-100k-04-attempt02",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 128,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-full-cluster-100k-05",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 128,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-full-cluster-100k-pilot-01",
+      "category": "pilot_or_rehearsal_prefix",
+      "included_in_comparison": false,
+      "s3_object_count": 127,
+      "downloaded_small_record_count": 7,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/baseline-full-cluster-100k-pilot-01/archive/measurement/timing.json",
+          "outcome": "recovered",
+          "observer_started_at_utc": "2026-11-13T18:25:05.377+00:00",
+          "failure_detected_at_utc": "2026-11-13T18:30:40.229+00:00",
+          "recovery_verified_at_utc": "2026-11-13T18:41:36.310+00:00",
+          "observer_finished_at_utc": "2026-11-13T18:41:36.313+00:00",
+          "observed_recovery_seconds": 656.081444,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/baseline-full-cluster-100k-pilot-01/server-evidence/recovery-steps.jsonl",
+          "sha256": "b0b05b61f9cbaf38ec269d34a9001df0fe3fc6376ea89c9e44b80c35ad1c5469"
+        },
+        {
+          "s3_key": "backups/baseline-full-cluster-100k-pilot-01/server-evidence/trial.json",
+          "sha256": "6074b4b1c40beec8b70c725ed5486bfbf65452d7219fb98ff407624fc04cc2a8"
+        },
+        {
+          "s3_key": "backups/baseline-full-cluster-100k-pilot-01/worker-steps/recovery-steps.jsonl",
+          "sha256": "6fe3759af63295867de538e832a1f8488bb03563ce34ad1cacc95b9e7287657b"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-100k-pilot-01/archive/control-state.json",
+          "sha256": "15d5815d05e16b59a2678ec03b9314a97e919a2a8c2c08103893f4b7ce7d4fde"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-100k-pilot-01/archive/measurement/timing.json",
+          "sha256": "3a8eac2868472e1dc5ede9fa41976927cf05621b62d4d9912d5c6a03242854e5"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-100k-pilot-01/archive/trial.json",
+          "sha256": "705ab48aee27d375bd307c879697cf2ce815c5aa6b1f84c0d1b8e94c013a99c0"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-100k-pilot-01/control-state.json",
+          "sha256": "15d5815d05e16b59a2678ec03b9314a97e919a2a8c2c08103893f4b7ce7d4fde"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-full-cluster-1m-01",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 128,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-full-cluster-1m-02",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 129,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-full-cluster-1m-03",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 128,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-full-cluster-1m-04",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 129,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-full-cluster-1m-05",
+      "category": "nonselected_measurement_error",
+      "included_in_comparison": false,
+      "s3_object_count": 108,
+      "downloaded_small_record_count": 7,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/baseline-full-cluster-1m-05/failed-measurement/observer/measurement/timing.json",
+          "outcome": "observer_error",
+          "observer_started_at_utc": "2026-11-16T16:05:10.229+00:00",
+          "failure_detected_at_utc": "2026-11-16T16:10:17.068+00:00",
+          "recovery_verified_at_utc": null,
+          "observer_finished_at_utc": "2026-11-16T16:21:39.510+00:00",
+          "observed_recovery_seconds": null,
+          "error_type": "OperationalError"
+        }
+      ],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/baseline-full-cluster-1m-05/server-evidence/recovery-steps.jsonl",
+          "sha256": "005c9f43ac5005aa56c2238f213f54ced1b976b03f1ce1d56b085ea6f4a7c705"
+        },
+        {
+          "s3_key": "backups/baseline-full-cluster-1m-05/server-evidence/trial.json",
+          "sha256": "2eefc1a550785c7fb96273e5788005e5c500fd7a6812e8cbb6aa9fc8e34019f2"
+        },
+        {
+          "s3_key": "backups/baseline-full-cluster-1m-05/worker-steps/recovery-steps.jsonl",
+          "sha256": "12f24587930320f74a47d0f16554587845d9f7ca02e8463dd34218d404766bbc"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-1m-05/control-state.json",
+          "sha256": "bc3898d275c04dd883f35a10ad613271dbf970efc181588199e5353d726d05c8"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-1m-05/failed-measurement/observer/control-state.json",
+          "sha256": "bc3898d275c04dd883f35a10ad613271dbf970efc181588199e5353d726d05c8"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-1m-05/failed-measurement/observer/measurement/timing.json",
+          "sha256": "984f43ffe5108b3de49c122c85c6f91add6863afef729c466c60165ac9d111ac"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-1m-05/failed-measurement/observer/trial.json",
+          "sha256": "aac96550836fdcefc7bf257abe8dd19505436ae1f3b94addf5eaf038de250e58"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts.",
+      "original_category": "nonselected_attempt_requires_context",
+      "review_note": "Saved timing records observer_error with OperationalError; no valid observed recovery duration was produced."
+    },
+    {
+      "trial_id": "baseline-full-cluster-1m-05-attempt02",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 129,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-full-cluster-1m-pilot-04",
+      "category": "pilot_or_rehearsal_prefix",
+      "included_in_comparison": false,
+      "s3_object_count": 56,
+      "downloaded_small_record_count": 2,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/baseline-full-cluster-1m-pilot-04/server-evidence/trial.json",
+          "sha256": "2739fcf1f994da57b4370940bf64cb26a94453168203f969feeb943cf74dcd36"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-1m-pilot-04/control-state.json",
+          "sha256": "57583b36cb5e2060a003ec5c76550222e26160c329a751b90c0962cb3be1f011"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-full-cluster-1m-pilot-05",
+      "category": "pilot_or_rehearsal_prefix",
+      "included_in_comparison": false,
+      "s3_object_count": 56,
+      "downloaded_small_record_count": 2,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/baseline-full-cluster-1m-pilot-05/server-evidence/trial.json",
+          "sha256": "12ae89cf6e744b5b1e4f2fb920ef171864ee84d3d070541777acc892b3e06245"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-1m-pilot-05/control-state.json",
+          "sha256": "3d62dd034eb5475158efcb4b8135ee3c11c386944b084aba1072169daae45db6"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-full-cluster-1m-pilot-06",
+      "category": "pilot_or_rehearsal_prefix",
+      "included_in_comparison": false,
+      "s3_object_count": 56,
+      "downloaded_small_record_count": 2,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/baseline-full-cluster-1m-pilot-06/server-evidence/trial.json",
+          "sha256": "31fd9ad752a54973562be4fbf00155d02b6b49f0373b18aab26157f4d96842d6"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-1m-pilot-06/control-state.json",
+          "sha256": "3ef1940aad40c58ad7bca1a04d419f80003d5c5ff2d7318af9c7cd6c325fe764"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-full-cluster-1m-pilot-07",
+      "category": "pilot_or_rehearsal_prefix",
+      "included_in_comparison": false,
+      "s3_object_count": 101,
+      "downloaded_small_record_count": 7,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/baseline-full-cluster-1m-pilot-07/archive/measurement/timing.json",
+          "outcome": "recovered",
+          "observer_started_at_utc": "2026-11-11T23:12:43.057+00:00",
+          "failure_detected_at_utc": "2026-11-11T23:17:49.241+00:00",
+          "recovery_verified_at_utc": "2026-11-11T23:39:34.101+00:00",
+          "observer_finished_at_utc": "2026-11-11T23:39:34.104+00:00",
+          "observed_recovery_seconds": 1304.859921,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/baseline-full-cluster-1m-pilot-07/server-evidence/recovery-steps.jsonl",
+          "sha256": "669c898c1fac4a49a5c3e9f397ba727845cdb531a765dc3737ff6edfeb8f6359"
+        },
+        {
+          "s3_key": "backups/baseline-full-cluster-1m-pilot-07/server-evidence/trial.json",
+          "sha256": "726962a0be3382ba39d1920c98ae94fa7858f50b7045ccd4bd13bda67924121a"
+        },
+        {
+          "s3_key": "backups/baseline-full-cluster-1m-pilot-07/worker-steps/recovery-steps.jsonl",
+          "sha256": "1c4375946051c1015d37c2f70d7b039a32f5c06d415b64bfb15a5b1ec38bee20"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-1m-pilot-07/archive/control-state.json",
+          "sha256": "e44577553691852b80aa02d479b82436feb7e759f5a98f8b085c2b1dc61c23c7"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-1m-pilot-07/archive/measurement/timing.json",
+          "sha256": "f20b3fb2a5e8a0de4e828c7a7c3e79e7e66e8e6534d748cbe7674ae64154c438"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-1m-pilot-07/archive/trial.json",
+          "sha256": "1a9fe82737e1dbe4a9a68a8e40417cf3960dc3d14ce5994ec471d76259830e8d"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-1m-pilot-07/control-state.json",
+          "sha256": "e44577553691852b80aa02d479b82436feb7e759f5a98f8b085c2b1dc61c23c7"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-full-cluster-1m-pilot-08",
+      "category": "pilot_or_rehearsal_prefix",
+      "included_in_comparison": false,
+      "s3_object_count": 1,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-full-cluster-1m-pilot-08-attempt01",
+      "category": "pilot_or_rehearsal_prefix",
+      "included_in_comparison": false,
+      "s3_object_count": 55,
+      "downloaded_small_record_count": 2,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/baseline-full-cluster-1m-pilot-08-attempt01/server-evidence/trial.json",
+          "sha256": "abee461f586d558014412a7c59a2b34c493f7a76d53c9f7630c4432886e350d8"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-1m-pilot-08-attempt01/control-state.json",
+          "sha256": "566ae269d914cc7b2597007e0454d6a52a07b4c1cfe91db68e5c50dc1246f9c7"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-full-cluster-1m-pilot-08-attempt02",
+      "category": "pilot_or_rehearsal_prefix",
+      "included_in_comparison": false,
+      "s3_object_count": 104,
+      "downloaded_small_record_count": 7,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/baseline-full-cluster-1m-pilot-08-attempt02/archive/measurement/timing.json",
+          "outcome": "recovered",
+          "observer_started_at_utc": "2026-11-13T01:49:34.199+00:00",
+          "failure_detected_at_utc": "2026-11-13T01:54:42.872+00:00",
+          "recovery_verified_at_utc": "2026-11-13T02:16:17.674+00:00",
+          "observer_finished_at_utc": "2026-11-13T02:16:17.680+00:00",
+          "observed_recovery_seconds": 1294.801262,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [
+        {
+          "source": "backups/baseline-full-cluster-1m-pilot-08-attempt02/server-evidence/recovery-steps.jsonl",
+          "step": "encrypt-new-token",
+          "at_utc": "2026-11-13T02:02:52.643718+00:00",
+          "exit_code": 1
+        }
+      ],
+      "source_records": [
+        {
+          "s3_key": "backups/baseline-full-cluster-1m-pilot-08-attempt02/server-evidence/recovery-steps.jsonl",
+          "sha256": "92f8ae1ac91520cc92f63ade9bfa3dc507dfdd361e39d3c5ffae75eafa1c2723"
+        },
+        {
+          "s3_key": "backups/baseline-full-cluster-1m-pilot-08-attempt02/server-evidence/trial.json",
+          "sha256": "ef6d477df34a464c1c58988eaeeaca285709d20757569cefb2f0f15168a92120"
+        },
+        {
+          "s3_key": "backups/baseline-full-cluster-1m-pilot-08-attempt02/worker-steps/recovery-steps.jsonl",
+          "sha256": "fedeead318611113012cf7ad6b199dc92760758ad27e07a5bb6fa563b7f64d6f"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-1m-pilot-08-attempt02/archive/control-state.json",
+          "sha256": "eeb2f3f2b7e1d62872c17e9897dd08b41b683eb371335bd43186813358e61c0e"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-1m-pilot-08-attempt02/archive/measurement/timing.json",
+          "sha256": "bfb6a41dd5046ec22f7b7e4c8db47b7ff1d900d7697db289a8a92033d910591d"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-1m-pilot-08-attempt02/archive/trial.json",
+          "sha256": "d4a3ef7df667a809e89a9a3dbfb4e02e4707afd6c489adee07abff999e31b257"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-1m-pilot-08-attempt02/control-state.json",
+          "sha256": "eeb2f3f2b7e1d62872c17e9897dd08b41b683eb371335bd43186813358e61c0e"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-full-cluster-1m-pilot-08-attempt03",
+      "category": "pilot_or_rehearsal_prefix",
+      "included_in_comparison": false,
+      "s3_object_count": 113,
+      "downloaded_small_record_count": 7,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/baseline-full-cluster-1m-pilot-08-attempt03/archive/measurement/timing.json",
+          "outcome": "recovered",
+          "observer_started_at_utc": "2026-11-13T13:07:25.421+00:00",
+          "failure_detected_at_utc": "2026-11-13T13:12:23.759+00:00",
+          "recovery_verified_at_utc": "2026-11-13T13:23:00.521+00:00",
+          "observer_finished_at_utc": "2026-11-13T13:23:00.526+00:00",
+          "observed_recovery_seconds": 636.761841,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/baseline-full-cluster-1m-pilot-08-attempt03/server-evidence/recovery-steps.jsonl",
+          "sha256": "6e7c57825e34f7d39fa7cbb582393b6174f775a7d25efbf52b74c2e5e1ae0c6b"
+        },
+        {
+          "s3_key": "backups/baseline-full-cluster-1m-pilot-08-attempt03/server-evidence/trial.json",
+          "sha256": "ef4e77f5b70898750945f41e90a59a1278c9ab974b7a47fb3b765618a55b69ef"
+        },
+        {
+          "s3_key": "backups/baseline-full-cluster-1m-pilot-08-attempt03/worker-steps/recovery-steps.jsonl",
+          "sha256": "4a2c9b0dd9b23c0426baedbc310408a01cd0996bd295ed5a06d595193b66ebf7"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-1m-pilot-08-attempt03/archive/control-state.json",
+          "sha256": "2901771c8ca12ab4cdb801842efd3ebcae1b1b365dd952a04644ef2e0a36e124"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-1m-pilot-08-attempt03/archive/measurement/timing.json",
+          "sha256": "402642dcf4f267e2435925abc8851267cf3b216e8e6a6fe8baf77f2b4df97306"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-1m-pilot-08-attempt03/archive/trial.json",
+          "sha256": "5bcaa9db3dd2297185bfd426962541af892eb3f58f9fda0803b090982ac09ac1"
+        },
+        {
+          "s3_key": "backups/observer/baseline-full-cluster-1m-pilot-08-attempt03/control-state.json",
+          "sha256": "2901771c8ca12ab4cdb801842efd3ebcae1b1b365dd952a04644ef2e0a36e124"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-service-rehearsal-01",
+      "category": "pilot_or_rehearsal_prefix",
+      "included_in_comparison": false,
+      "s3_object_count": 81,
+      "downloaded_small_record_count": 2,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/baseline-service-rehearsal-01/measurement/timing.json",
+          "outcome": "recovered",
+          "observer_started_at_utc": "2026-10-24T21:03:24.656+00:00",
+          "failure_detected_at_utc": "2026-10-24T21:07:47.473+00:00",
+          "recovery_verified_at_utc": "2026-10-24T21:08:21.621+00:00",
+          "observer_finished_at_utc": "2026-10-24T21:08:21.625+00:00",
+          "observed_recovery_seconds": 34.147804,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/observer/baseline-service-rehearsal-01/control-state.json",
+          "sha256": "9a2e7e7073fb18cd029662a327f429a0ff7aa6ac4ae5bdaa67baaa8bfee23326"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-rehearsal-01/measurement/timing.json",
+          "sha256": "e2e7163bcac16764ddd74c52898d5372a314cf4fe4350d0bd01c6cb9658af6bf"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-01",
+      "category": "superseded_two_second_series",
+      "included_in_comparison": false,
+      "s3_object_count": 106,
+      "downloaded_small_record_count": 4,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/baseline-service-selector-fault-1m-01/measurement/timing.json",
+          "outcome": "recovered",
+          "observer_started_at_utc": "2026-10-28T00:21:55.706+00:00",
+          "failure_detected_at_utc": "2026-10-28T00:26:24.612+00:00",
+          "recovery_verified_at_utc": "2026-10-28T00:26:58.787+00:00",
+          "observer_finished_at_utc": "2026-10-28T00:26:58.791+00:00",
+          "observed_recovery_seconds": 34.174784,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/baseline-service-selector-fault-1m-01/server/trial.json",
+          "sha256": "bc1fc8fc794083ea2ad0606917c33e5a8089dfa84edf1834ddee23448ca6aace"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-01/control-state.json",
+          "sha256": "72c44f0e560ec0da040cb8ebebee81f789ad9609f8560fb3ef8d02f3addcd547"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-01/measurement/timing.json",
+          "sha256": "53b47802b81c72cbc1243d7fd1c675ed61bd317af77f87cde88579f8564dad8a"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-01/trial.json",
+          "sha256": "4e29834b86bfd53713b2181fc2c6cce5deb4de6f4cae18c7e2cd9d4086b6d8f6"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-02",
+      "category": "superseded_two_second_series",
+      "included_in_comparison": false,
+      "s3_object_count": 107,
+      "downloaded_small_record_count": 4,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/baseline-service-selector-fault-1m-02/measurement/timing.json",
+          "outcome": "recovered",
+          "observer_started_at_utc": "2026-10-28T02:05:21.542+00:00",
+          "failure_detected_at_utc": "2026-10-28T02:09:46.453+00:00",
+          "recovery_verified_at_utc": "2026-10-28T02:10:20.787+00:00",
+          "observer_finished_at_utc": "2026-10-28T02:10:20.792+00:00",
+          "observed_recovery_seconds": 34.334486,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/baseline-service-selector-fault-1m-02/server/trial.json",
+          "sha256": "6439cc8b4df0bc30b5ef02477324d37f2ed5ee240ea064c3fe0c512a455f7cb3"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-02/control-state.json",
+          "sha256": "79a6808f43c41813bd3eb248138204f0d0382a2e067c9feddd956949cc4c5edc"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-02/measurement/timing.json",
+          "sha256": "108bb276f5db42e77d261f23701c1c8b9ed24192fb349a07fe301b44618f5413"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-02/trial.json",
+          "sha256": "c2c81450b5c959aa6df290f747f844bc9d0d6f5b865dd58bb5e63d857d26706c"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-03",
+      "category": "superseded_two_second_series",
+      "included_in_comparison": false,
+      "s3_object_count": 107,
+      "downloaded_small_record_count": 4,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/baseline-service-selector-fault-1m-03/measurement/timing.json",
+          "outcome": "recovered",
+          "observer_started_at_utc": "2026-10-28T02:44:43.191+00:00",
+          "failure_detected_at_utc": "2026-10-28T02:49:14.104+00:00",
+          "recovery_verified_at_utc": "2026-10-28T02:49:46.250+00:00",
+          "observer_finished_at_utc": "2026-10-28T02:49:46.254+00:00",
+          "observed_recovery_seconds": 32.146582,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/baseline-service-selector-fault-1m-03/server/trial.json",
+          "sha256": "fa392dd04f4ff030f76dec5fa1dcf905d9bb65fd8ac0610144c38b330e4f9827"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-03/control-state.json",
+          "sha256": "962ff91f0a28c0985162000e034c0b9ec951c110cf5685cc46890013b94693b8"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-03/measurement/timing.json",
+          "sha256": "793535150c7253fa0b507ec2dc823379e6e06017b6ef8f011fcd26e13d1d56c2"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-03/trial.json",
+          "sha256": "f1c25a2348b39dc0d90e421b54a15b37ea07487178bdb1864adbf417221d2bce"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-04",
+      "category": "superseded_two_second_series",
+      "included_in_comparison": false,
+      "s3_object_count": 115,
+      "downloaded_small_record_count": 4,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/baseline-service-selector-fault-1m-04/measurement/timing.json",
+          "outcome": "recovered",
+          "observer_started_at_utc": "2026-10-28T17:44:35.268+00:00",
+          "failure_detected_at_utc": "2026-10-28T17:49:06.109+00:00",
+          "recovery_verified_at_utc": "2026-10-28T17:49:37.543+00:00",
+          "observer_finished_at_utc": "2026-10-28T17:49:37.548+00:00",
+          "observed_recovery_seconds": 31.433539,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/baseline-service-selector-fault-1m-04/server/trial.json",
+          "sha256": "0c77d8ee0b65d055cd8ea2cf8d1ad4564e3338c8b01c53d7969389cb7db7f3c2"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-04/control-state.json",
+          "sha256": "beaea0b886a0992918fbdc85fc7f017bfd4074ee5119e63eb271a3e34366cf69"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-04/measurement/timing.json",
+          "sha256": "c647ce212986c029e79e459b8cef69d41eae123ebe62367179d5c75923dcd1c6"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-04/trial.json",
+          "sha256": "b7753931b2f149cebeba3afcf38196d8ddbec7c4f7eb61eb214166f6a4b3cc7d"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-05",
+      "category": "superseded_two_second_series",
+      "included_in_comparison": false,
+      "s3_object_count": 115,
+      "downloaded_small_record_count": 4,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/baseline-service-selector-fault-1m-05/measurement/timing.json",
+          "outcome": "recovered",
+          "observer_started_at_utc": "2026-10-28T18:17:41.668+00:00",
+          "failure_detected_at_utc": "2026-10-28T18:22:12.526+00:00",
+          "recovery_verified_at_utc": "2026-10-28T18:22:43.590+00:00",
+          "observer_finished_at_utc": "2026-10-28T18:22:43.594+00:00",
+          "observed_recovery_seconds": 31.064212,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/baseline-service-selector-fault-1m-05/server/trial.json",
+          "sha256": "1c1b1978c16f6dbfc0e2c079ed06f4c1730ecb7a5d2aea6fc5d690ac04227e50"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-05/control-state.json",
+          "sha256": "5b5ad19e41c06dd8c2053d93a809bf643cd7105c3a45de216821ce6cbda8e6cf"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-05/measurement/timing.json",
+          "sha256": "11cbeff12053b7d5f13ffc1bf45ffb80c169bdb9fed7450713d6336285b2453c"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-05/trial.json",
+          "sha256": "465ed265aacd8430acd4aa28a7e99ff2f27eaa7a3497e07a297e7ce9a17b45d3"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-06",
+      "category": "superseded_two_second_series",
+      "included_in_comparison": false,
+      "s3_object_count": 118,
+      "downloaded_small_record_count": 5,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/baseline-service-selector-fault-1m-06/archive/measurement/timing.json",
+          "outcome": "recovered",
+          "observer_started_at_utc": "2026-10-28T22:15:39.189+00:00",
+          "failure_detected_at_utc": "2026-10-28T22:20:07.867+00:00",
+          "recovery_verified_at_utc": "2026-10-28T22:20:38.278+00:00",
+          "observer_finished_at_utc": "2026-10-28T22:20:38.282+00:00",
+          "observed_recovery_seconds": 30.410794,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/baseline-service-selector-fault-1m-06/server/trial.json",
+          "sha256": "1237fbb7d6c3ada3b7b539daf4f2b4b60843065280fd5a3a2f78f2eea7b30260"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-06/archive/control-state.json",
+          "sha256": "c437df2e94437ada2ab2fcfa9c7f1d3bc7c0a0254bf682b6afdc2ad4b2d22de1"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-06/archive/measurement/timing.json",
+          "sha256": "396760e9e5298a104b370494a7901b10c2f3851a4ba046a73238278a30b0dfe1"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-06/archive/trial.json",
+          "sha256": "6d6549ed86f325a9a7db964af3385c60c32fa4ca48474af629d2880119cfdcf9"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-06/control-state.json",
+          "sha256": "c437df2e94437ada2ab2fcfa9c7f1d3bc7c0a0254bf682b6afdc2ad4b2d22de1"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-07",
+      "category": "superseded_two_second_series",
+      "included_in_comparison": false,
+      "s3_object_count": 118,
+      "downloaded_small_record_count": 5,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/baseline-service-selector-fault-1m-07/archive/measurement/timing.json",
+          "outcome": "recovered",
+          "observer_started_at_utc": "2026-10-28T22:39:49.323+00:00",
+          "failure_detected_at_utc": "2026-10-28T22:44:20.123+00:00",
+          "recovery_verified_at_utc": "2026-10-28T22:44:53.096+00:00",
+          "observer_finished_at_utc": "2026-10-28T22:44:53.099+00:00",
+          "observed_recovery_seconds": 32.972536,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/baseline-service-selector-fault-1m-07/server/trial.json",
+          "sha256": "753f9b4ca3fe0d1c3b85a8948121bbe72ba200b1ef1c8272f8260d63330cb7a2"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-07/archive/control-state.json",
+          "sha256": "1a01283b52577fe6c75388b164edcea48d00d5b1b7f1c29979592499f3761e77"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-07/archive/measurement/timing.json",
+          "sha256": "ff8e7188da5fc3591a53899bcb31a04c3697d06e6978901942b6a80772de0a9a"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-07/archive/trial.json",
+          "sha256": "2ee06685de10a405e881f801c4b742b8914575ce7b8adebddb01bbf7b7089ebc"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-07/control-state.json",
+          "sha256": "1a01283b52577fe6c75388b164edcea48d00d5b1b7f1c29979592499f3761e77"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-08",
+      "category": "superseded_two_second_series",
+      "included_in_comparison": false,
+      "s3_object_count": 118,
+      "downloaded_small_record_count": 5,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/baseline-service-selector-fault-1m-08/archive/measurement/timing.json",
+          "outcome": "recovered",
+          "observer_started_at_utc": "2026-10-28T23:02:10.563+00:00",
+          "failure_detected_at_utc": "2026-10-28T23:06:41.230+00:00",
+          "recovery_verified_at_utc": "2026-10-28T23:07:14.786+00:00",
+          "observer_finished_at_utc": "2026-10-28T23:07:14.792+00:00",
+          "observed_recovery_seconds": 33.55608,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/baseline-service-selector-fault-1m-08/server/trial.json",
+          "sha256": "bb09a0bb6e4c5f28f1ed650d3f0f83ffbb0224eb6a27d997e489482af75d382c"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-08/archive/control-state.json",
+          "sha256": "54a413a223f02eec16416183615176a56973a2df8a52530d3261a59a0105f0de"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-08/archive/measurement/timing.json",
+          "sha256": "d5e6e9b47a5259c63d22d43838a56d811749bfb36621802365e8adb7f10ddfce"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-08/archive/trial.json",
+          "sha256": "a89a43f54f6730b0c6c599d13558a00e2b267eb565c1f30ae964c9b13287d275"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-08/control-state.json",
+          "sha256": "54a413a223f02eec16416183615176a56973a2df8a52530d3261a59a0105f0de"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-09",
+      "category": "superseded_two_second_series",
+      "included_in_comparison": false,
+      "s3_object_count": 118,
+      "downloaded_small_record_count": 5,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/baseline-service-selector-fault-1m-09/archive/measurement/timing.json",
+          "outcome": "recovered",
+          "observer_started_at_utc": "2026-10-28T23:19:42.169+00:00",
+          "failure_detected_at_utc": "2026-10-28T23:24:14.937+00:00",
+          "recovery_verified_at_utc": "2026-10-28T23:24:47.320+00:00",
+          "observer_finished_at_utc": "2026-10-28T23:24:47.324+00:00",
+          "observed_recovery_seconds": 32.383107,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/baseline-service-selector-fault-1m-09/server/trial.json",
+          "sha256": "ddc7552973e83d2abc24ba97c923127605e47117d9725bb034de25f628509872"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-09/archive/control-state.json",
+          "sha256": "b5ffca3c747616e15a035df2591205f4d73b344b66eeeedd336db64f05a6677a"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-09/archive/measurement/timing.json",
+          "sha256": "89707a49199e23f55788ce2e27a9a2a8d620318e1de9f6d039e0a7ff68425b4c"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-09/archive/trial.json",
+          "sha256": "f58244782a090a3ff0f829e7b79d7f70d22d5205a752448159d60eb82116d438"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-09/control-state.json",
+          "sha256": "b5ffca3c747616e15a035df2591205f4d73b344b66eeeedd336db64f05a6677a"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-10",
+      "category": "superseded_two_second_series",
+      "included_in_comparison": false,
+      "s3_object_count": 118,
+      "downloaded_small_record_count": 5,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/baseline-service-selector-fault-1m-10/archive/measurement/timing.json",
+          "outcome": "recovered",
+          "observer_started_at_utc": "2026-10-28T23:38:29.547+00:00",
+          "failure_detected_at_utc": "2026-10-28T23:43:00.334+00:00",
+          "recovery_verified_at_utc": "2026-10-28T23:43:29.834+00:00",
+          "observer_finished_at_utc": "2026-10-28T23:43:29.839+00:00",
+          "observed_recovery_seconds": 29.500663,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/baseline-service-selector-fault-1m-10/server/trial.json",
+          "sha256": "1a5839c31844b70e99fda0b7667b76a9f4ede45cbd30637e8786b859ea2a4100"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-10/archive/control-state.json",
+          "sha256": "857e5174dcda6a2cfb0bb91d9c8d2b1e64cc0201c52129a5cf8a43fd28256083"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-10/archive/measurement/timing.json",
+          "sha256": "691262dff34cb267c5dfdb2b1142d4e6ea419c8258facb33a2adbbee85d1f725"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-10/archive/trial.json",
+          "sha256": "2091b07b0129617523f25f92d17f6b7c1a39d962d14278a7bdc6ef857801d944"
+        },
+        {
+          "s3_key": "backups/observer/baseline-service-selector-fault-1m-10/control-state.json",
+          "sha256": "857e5174dcda6a2cfb0bb91d9c8d2b1e64cc0201c52129a5cf8a43fd28256083"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-11",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 119,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-12",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 119,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-13",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 119,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-14",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 119,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-15",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 119,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-16",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 120,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-17",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 119,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-18",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 119,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-19",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 119,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-20",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 119,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-01-attempt02",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 102,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-02-attempt02",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 102,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-03",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 102,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-04",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 102,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-05-attempt02",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 102,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-06",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 102,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-07",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 102,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-08",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 102,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-09",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 102,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-10",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 101,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-pilot-01",
+      "category": "pilot_or_rehearsal_prefix",
+      "included_in_comparison": false,
+      "s3_object_count": 98,
+      "downloaded_small_record_count": 4,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/baseline-worker-reboot-1m-pilot-01/measurement/timing.json",
+          "outcome": "recovered",
+          "observer_started_at_utc": "2026-11-05T22:44:42.823+00:00",
+          "failure_detected_at_utc": "2026-11-05T22:49:29.353+00:00",
+          "recovery_verified_at_utc": "2026-11-05T22:51:40.729+00:00",
+          "observer_finished_at_utc": "2026-11-05T22:51:40.733+00:00",
+          "observed_recovery_seconds": 131.376345,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/baseline-worker-reboot-1m-pilot-01/server/trial.json",
+          "sha256": "143a9092d37e33f514ad3d9d413bc1ca9da292a2701d5544f89e1199f82260e1"
+        },
+        {
+          "s3_key": "backups/observer/baseline-worker-reboot-1m-pilot-01/control-state.json",
+          "sha256": "dbc6ec89daa9bf75cfe25fbf2a2d0f7c2896fc859f50a85e28e9e79faf752343"
+        },
+        {
+          "s3_key": "backups/observer/baseline-worker-reboot-1m-pilot-01/measurement/timing.json",
+          "sha256": "76ef9a7b0999c7b0d3be6eb8b940349d1258e04914f953a508258446ae0261ed"
+        },
+        {
+          "s3_key": "backups/observer/baseline-worker-reboot-1m-pilot-01/trial.json",
+          "sha256": "2a342113bb9c4b1d0cf4ec7d1c87d1bd70633626071126d656238f9744a8e7b4"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-cluster-1m-pilot-03",
+      "category": "pilot_or_rehearsal_prefix",
+      "included_in_comparison": false,
+      "s3_object_count": 1,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-cluster-pilot-01",
+      "category": "pilot_or_rehearsal_prefix",
+      "included_in_comparison": false,
+      "s3_object_count": 3,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-cluster-pilot-02",
+      "category": "pilot_or_rehearsal_prefix",
+      "included_in_comparison": false,
+      "s3_object_count": 19,
+      "downloaded_small_record_count": 1,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/gitops-cluster-pilot-02/measurement/timing.json",
+          "outcome": "recovered",
+          "observer_started_at_utc": "2026-10-19T22:07:18.941+00:00",
+          "failure_detected_at_utc": "2026-10-19T22:11:52.668+00:00",
+          "recovery_verified_at_utc": "2026-10-19T22:31:05.500+00:00",
+          "observer_finished_at_utc": "2026-10-19T22:31:05.514+00:00",
+          "observed_recovery_seconds": 1152.832073,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/observer/gitops-cluster-pilot-02/measurement/timing.json",
+          "sha256": "b157b7aed097bae5067ef9a2453b0b4e4abed501751719d37ed0401bd3b07038"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-deployment-deletion-1m-01",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 127,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-deployment-deletion-1m-02",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 127,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-deployment-deletion-1m-03",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 127,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-deployment-deletion-1m-04",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 130,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-deployment-deletion-1m-05",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 130,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-deployment-deletion-1m-06",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 130,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-deployment-deletion-1m-07",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 130,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-deployment-deletion-1m-08",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 130,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-deployment-deletion-1m-09",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 130,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-deployment-deletion-1m-10",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 130,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-deployment-deletion-1m-pilot-01",
+      "category": "pilot_or_rehearsal_prefix",
+      "included_in_comparison": false,
+      "s3_object_count": 124,
+      "downloaded_small_record_count": 5,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/gitops-deployment-deletion-1m-pilot-01/archive/measurement/timing.json",
+          "outcome": "recovered",
+          "observer_started_at_utc": "2026-11-02T18:09:57.493+00:00",
+          "failure_detected_at_utc": "2026-11-02T18:14:54.993+00:00",
+          "recovery_verified_at_utc": "2026-11-02T18:15:30.562+00:00",
+          "observer_finished_at_utc": "2026-11-02T18:15:30.565+00:00",
+          "observed_recovery_seconds": 35.569136,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/gitops-deployment-deletion-1m-pilot-01/server/trial.json",
+          "sha256": "44da61d747553af79094512738d54e2178f72b56f6091727ecc348f962ee8474"
+        },
+        {
+          "s3_key": "backups/observer/gitops-deployment-deletion-1m-pilot-01/archive/control-state.json",
+          "sha256": "8601fbe3f40834f0a5e797f3064d543bb97c699e6884a32a426d7e1807d3a5b7"
+        },
+        {
+          "s3_key": "backups/observer/gitops-deployment-deletion-1m-pilot-01/archive/measurement/timing.json",
+          "sha256": "966d9dc07cd389e69246e5e94e94ea00de9d4e80158129e671b73414f75d2b25"
+        },
+        {
+          "s3_key": "backups/observer/gitops-deployment-deletion-1m-pilot-01/archive/trial.json",
+          "sha256": "914a2b77b5badd2e5ebc4d8644a8bb2cf463927e3bf73b7e5106a3e264b7b3c1"
+        },
+        {
+          "s3_key": "backups/observer/gitops-deployment-deletion-1m-pilot-01/control-state.json",
+          "sha256": "8601fbe3f40834f0a5e797f3064d543bb97c699e6884a32a426d7e1807d3a5b7"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-full-cluster-100k-01",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 139,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-full-cluster-100k-02",
+      "category": "nonselected_interrupted",
+      "included_in_comparison": false,
+      "s3_object_count": 94,
+      "downloaded_small_record_count": 7,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/gitops-full-cluster-100k-02/failed-recovery/observer/measurement/timing.json",
+          "outcome": "interrupted",
+          "observer_started_at_utc": "2026-11-14T03:12:55.353+00:00",
+          "failure_detected_at_utc": "2026-11-14T03:18:24.458+00:00",
+          "recovery_verified_at_utc": null,
+          "observer_finished_at_utc": "2026-11-14T03:27:01.444+00:00",
+          "observed_recovery_seconds": null,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [
+        {
+          "source": "backups/gitops-full-cluster-100k-02/failed-recovery-essential/recovery-steps.jsonl",
+          "step": "decrypt-registry-config",
+          "at_utc": "2026-11-14T03:24:12.185888+00:00",
+          "exit_code": 1
+        }
+      ],
+      "source_records": [
+        {
+          "s3_key": "backups/gitops-full-cluster-100k-02/failed-recovery-essential/recovery-steps.jsonl",
+          "sha256": "b3bf8a6da8cd366f6fb271534f702000bc1eb0d6b1136c6c3e1694b3cddabc2e"
+        },
+        {
+          "s3_key": "backups/gitops-full-cluster-100k-02/server-evidence/trial.json",
+          "sha256": "3a6c301d61e6018c8d8efdff7ffe49b5e7a46f42a30cc1f0aa6d2c54433f1e01"
+        },
+        {
+          "s3_key": "backups/gitops-full-cluster-100k-02/worker-steps/recovery-steps.jsonl",
+          "sha256": "5c01ffcc6b1183c546590f0f4accc7b74faaea4e6871e1964e4dc43eda3a6714"
+        },
+        {
+          "s3_key": "backups/observer/gitops-full-cluster-100k-02/control-state.json",
+          "sha256": "0ee26c272e0fcd230d028505e345ceb81a47de6efbbdfeeb7170e1256cff5121"
+        },
+        {
+          "s3_key": "backups/observer/gitops-full-cluster-100k-02/failed-recovery/observer/control-state.json",
+          "sha256": "0ee26c272e0fcd230d028505e345ceb81a47de6efbbdfeeb7170e1256cff5121"
+        },
+        {
+          "s3_key": "backups/observer/gitops-full-cluster-100k-02/failed-recovery/observer/measurement/timing.json",
+          "sha256": "4d127742beb43a02d2d3bce0e6c541c95a3a4f0d57c1f03431c5dc8744bca83d"
+        },
+        {
+          "s3_key": "backups/observer/gitops-full-cluster-100k-02/failed-recovery/observer/trial.json",
+          "sha256": "cf1118160d8f087b558a3aac5f7856d28f1b449b091c60fadc7b79d15b6b15ff"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts.",
+      "original_category": "nonselected_attempt_requires_context",
+      "review_note": "Saved timing records interruption; recovery journal records decrypt-registry-config exiting with code 1."
+    },
+    {
+      "trial_id": "gitops-full-cluster-100k-02-attempt02",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 139,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-full-cluster-100k-03",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 140,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-full-cluster-100k-04",
+      "category": "nonselected_interrupted",
+      "included_in_comparison": false,
+      "s3_object_count": 94,
+      "downloaded_small_record_count": 7,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/gitops-full-cluster-100k-04/failed-recovery/observer/measurement/timing.json",
+          "outcome": "interrupted",
+          "observer_started_at_utc": "2026-11-14T23:26:59.009+00:00",
+          "failure_detected_at_utc": "2026-11-14T23:32:33.315+00:00",
+          "recovery_verified_at_utc": null,
+          "observer_finished_at_utc": "2026-11-14T23:39:18.943+00:00",
+          "observed_recovery_seconds": null,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [
+        {
+          "source": "backups/gitops-full-cluster-100k-04/failed-recovery-essential/recovery-steps.jsonl",
+          "step": "decrypt-registry-config",
+          "at_utc": "2026-11-14T23:37:56.559851+00:00",
+          "exit_code": 1
+        }
+      ],
+      "source_records": [
+        {
+          "s3_key": "backups/gitops-full-cluster-100k-04/failed-recovery-essential/recovery-steps.jsonl",
+          "sha256": "539db7d734e523b9741a6950dea5cccf6c70b9f6290cfba7afcc1c61f7528654"
+        },
+        {
+          "s3_key": "backups/gitops-full-cluster-100k-04/server-evidence/trial.json",
+          "sha256": "74745ec2684b5b49a2c51af3db91c7d3b5838c55717c3a5bebca23dffa470767"
+        },
+        {
+          "s3_key": "backups/gitops-full-cluster-100k-04/worker-steps/recovery-steps.jsonl",
+          "sha256": "0b12025b4b63403e53a8ff830fca70f4e2cde33b25ade8312a2207ba76f95cba"
+        },
+        {
+          "s3_key": "backups/observer/gitops-full-cluster-100k-04/control-state.json",
+          "sha256": "1dd10ba5c155bb689aa5fafe372dfb7c9b97825a0954cd37cb8f2f374ff19df0"
+        },
+        {
+          "s3_key": "backups/observer/gitops-full-cluster-100k-04/failed-recovery/observer/control-state.json",
+          "sha256": "1dd10ba5c155bb689aa5fafe372dfb7c9b97825a0954cd37cb8f2f374ff19df0"
+        },
+        {
+          "s3_key": "backups/observer/gitops-full-cluster-100k-04/failed-recovery/observer/measurement/timing.json",
+          "sha256": "f063d2d359d974e32c9cecd6b116260d34903a279593d7f951855d992716d240"
+        },
+        {
+          "s3_key": "backups/observer/gitops-full-cluster-100k-04/failed-recovery/observer/trial.json",
+          "sha256": "0302d81b3347f5921637d8c582684c2ecc46edad8e55c105f2cfd95ee9c648e6"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts.",
+      "original_category": "nonselected_attempt_requires_context",
+      "review_note": "Saved timing records interruption; recovery journal records decrypt-registry-config exiting with code 1."
+    },
+    {
+      "trial_id": "gitops-full-cluster-100k-04-attempt02",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 139,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-full-cluster-100k-05",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 140,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-full-cluster-100k-pilot-01",
+      "category": "pilot_or_rehearsal_prefix",
+      "included_in_comparison": false,
+      "s3_object_count": 85,
+      "downloaded_small_record_count": 5,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/gitops-full-cluster-100k-pilot-01/interrupted-archive/measurement/timing.json",
+          "outcome": "interrupted",
+          "observer_started_at_utc": "2026-11-13T19:16:44.825+00:00",
+          "failure_detected_at_utc": null,
+          "recovery_verified_at_utc": null,
+          "observer_finished_at_utc": "2026-11-13T19:21:37.191+00:00",
+          "observed_recovery_seconds": null,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/gitops-full-cluster-100k-pilot-01/server-evidence/trial.json",
+          "sha256": "da579e8cd76500c84a3eee12a21f3577bfff757663550c91dec75448d5f22556"
+        },
+        {
+          "s3_key": "backups/observer/gitops-full-cluster-100k-pilot-01/control-state.json",
+          "sha256": "a5416d435405d04b481737af44d904639c7ca23b04b53450a8a71b2dec9e1d92"
+        },
+        {
+          "s3_key": "backups/observer/gitops-full-cluster-100k-pilot-01/interrupted-archive/control-state.json",
+          "sha256": "a5416d435405d04b481737af44d904639c7ca23b04b53450a8a71b2dec9e1d92"
+        },
+        {
+          "s3_key": "backups/observer/gitops-full-cluster-100k-pilot-01/interrupted-archive/measurement/timing.json",
+          "sha256": "1385278a502a35d0a8b6357b685a2980f308c0bdd10929007e468fb9dc7c0936"
+        },
+        {
+          "s3_key": "backups/observer/gitops-full-cluster-100k-pilot-01/interrupted-archive/trial.json",
+          "sha256": "80d6ce492ad761bb4fd99f6f37bb5092bdcc08b27644fd27cfb95b3e0342a59b"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-full-cluster-100k-pilot-02",
+      "category": "pilot_or_rehearsal_prefix",
+      "included_in_comparison": false,
+      "s3_object_count": 92,
+      "downloaded_small_record_count": 6,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [
+        {
+          "source": "backups/gitops-full-cluster-100k-pilot-02/failed-recovery-essential/recovery-steps.jsonl",
+          "step": "decrypt-registry-config",
+          "at_utc": "2026-11-13T20:05:20.530091+00:00",
+          "exit_code": 1
+        }
+      ],
+      "source_records": [
+        {
+          "s3_key": "backups/gitops-full-cluster-100k-pilot-02/failed-recovery-essential/recovery-steps.jsonl",
+          "sha256": "14826252d315de92bddcd4097790805bff1d294cdf151f59a8177e1d068ca3aa"
+        },
+        {
+          "s3_key": "backups/gitops-full-cluster-100k-pilot-02/server-evidence/trial.json",
+          "sha256": "7df2b2c38cacbd64f0353ada55d32d1e7f9a192b9d2af8936b558689138af262"
+        },
+        {
+          "s3_key": "backups/gitops-full-cluster-100k-pilot-02/worker-steps/recovery-steps.jsonl",
+          "sha256": "c0ec027a9986cadb86cd779d9d825be18af31289da4dae957095999069d3dc5b"
+        },
+        {
+          "s3_key": "backups/observer/gitops-full-cluster-100k-pilot-02/control-state.json",
+          "sha256": "5061acab630b182cceb6c21367e6f4d48e1428dad54b5f39255fc3fd0c419708"
+        },
+        {
+          "s3_key": "backups/observer/gitops-full-cluster-100k-pilot-02/interrupted-observer-20261113T201102Z/control-state.json",
+          "sha256": "5061acab630b182cceb6c21367e6f4d48e1428dad54b5f39255fc3fd0c419708"
+        },
+        {
+          "s3_key": "backups/observer/gitops-full-cluster-100k-pilot-02/interrupted-observer-20261113T201102Z/trial.json",
+          "sha256": "76b963ae97d20ad5ee35ffac22bc613527b2a90f4c758b59e85f9f2ea06924a6"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-full-cluster-100k-pilot-03",
+      "category": "pilot_or_rehearsal_prefix",
+      "included_in_comparison": false,
+      "s3_object_count": 138,
+      "downloaded_small_record_count": 7,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/gitops-full-cluster-100k-pilot-03/archive/measurement/timing.json",
+          "outcome": "recovered",
+          "observer_started_at_utc": "2026-11-13T20:35:04.260+00:00",
+          "failure_detected_at_utc": "2026-11-13T20:40:33.007+00:00",
+          "recovery_verified_at_utc": "2026-11-13T20:48:30.369+00:00",
+          "observer_finished_at_utc": "2026-11-13T20:48:30.376+00:00",
+          "observed_recovery_seconds": 477.361917,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/gitops-full-cluster-100k-pilot-03/server-evidence/recovery-steps.jsonl",
+          "sha256": "58f50749716663933a594fb2b63b5a5a2618577576a3c68625a024b3c1382350"
+        },
+        {
+          "s3_key": "backups/gitops-full-cluster-100k-pilot-03/server-evidence/trial.json",
+          "sha256": "5b48c626241008be7434656984bd10cb793e415fcc1ad5c58c4e099d17b60a02"
+        },
+        {
+          "s3_key": "backups/gitops-full-cluster-100k-pilot-03/worker-steps/recovery-steps.jsonl",
+          "sha256": "edca002a5aa7d72cd5444ff0ae35cc322398077b1e3e0c599d3deae37b5ec68e"
+        },
+        {
+          "s3_key": "backups/observer/gitops-full-cluster-100k-pilot-03/archive/control-state.json",
+          "sha256": "e26eb35ec3e941d92b35cb3d9fcfbafd799c5bf9528f1d743be584a34e155b78"
+        },
+        {
+          "s3_key": "backups/observer/gitops-full-cluster-100k-pilot-03/archive/measurement/timing.json",
+          "sha256": "f8b9272271768a39afbce0f679232cebe0b857d1d43f232189685f7fbc931ae5"
+        },
+        {
+          "s3_key": "backups/observer/gitops-full-cluster-100k-pilot-03/archive/trial.json",
+          "sha256": "11f157b40df5524bca86b9438abcfb4744f057ccdba2e38bb0f4d6601e8ae0b2"
+        },
+        {
+          "s3_key": "backups/observer/gitops-full-cluster-100k-pilot-03/control-state.json",
+          "sha256": "e26eb35ec3e941d92b35cb3d9fcfbafd799c5bf9528f1d743be584a34e155b78"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-full-cluster-1m-01",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 140,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-full-cluster-1m-02",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 139,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-full-cluster-1m-03",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 139,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-full-cluster-1m-04",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 139,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-full-cluster-1m-05",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 139,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-full-cluster-1m-pilot-08",
+      "category": "pilot_or_rehearsal_prefix",
+      "included_in_comparison": false,
+      "s3_object_count": 1,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-full-cluster-1m-pilot-09",
+      "category": "pilot_or_rehearsal_prefix",
+      "included_in_comparison": false,
+      "s3_object_count": 111,
+      "downloaded_small_record_count": 7,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/gitops-full-cluster-1m-pilot-09/archive/measurement/timing.json",
+          "outcome": "recovered",
+          "observer_started_at_utc": "2026-11-12T01:39:57.229+00:00",
+          "failure_detected_at_utc": "2026-11-12T01:45:01.204+00:00",
+          "recovery_verified_at_utc": "2026-11-12T01:58:55.501+00:00",
+          "observer_finished_at_utc": "2026-11-12T01:58:55.504+00:00",
+          "observed_recovery_seconds": 834.296954,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/gitops-full-cluster-1m-pilot-09/server-evidence/recovery-steps.jsonl",
+          "sha256": "aee3254dcc16e6197e257308dd011d6358201e43ca8b41d5f8dbce876ab91c29"
+        },
+        {
+          "s3_key": "backups/gitops-full-cluster-1m-pilot-09/server-evidence/trial.json",
+          "sha256": "9a170f7234a3541b15f2582c6b9edfa84416aa4ad32d0cd1e8ffbd0d736debf3"
+        },
+        {
+          "s3_key": "backups/gitops-full-cluster-1m-pilot-09/worker-steps/recovery-steps.jsonl",
+          "sha256": "96e6210bc70f8fb5849fbac9985e8c01197a92089d2a9dbd54d67ed7f986576d"
+        },
+        {
+          "s3_key": "backups/observer/gitops-full-cluster-1m-pilot-09/archive/control-state.json",
+          "sha256": "37da018a63c09d58723f811f30a143a7934407f50155c92f46fa294788dd4618"
+        },
+        {
+          "s3_key": "backups/observer/gitops-full-cluster-1m-pilot-09/archive/measurement/timing.json",
+          "sha256": "22cdc35c226c17b4e077d45d431f048dc42dc1929dff2db08e7b34c3abe7e61b"
+        },
+        {
+          "s3_key": "backups/observer/gitops-full-cluster-1m-pilot-09/archive/trial.json",
+          "sha256": "4ac45bb5b62c3b42ed1bad80935efcb21bdac82f51b06fc273a3781db94124a4"
+        },
+        {
+          "s3_key": "backups/observer/gitops-full-cluster-1m-pilot-09/control-state.json",
+          "sha256": "37da018a63c09d58723f811f30a143a7934407f50155c92f46fa294788dd4618"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-full-cluster-1m-pilot-10",
+      "category": "pilot_or_rehearsal_prefix",
+      "included_in_comparison": false,
+      "s3_object_count": 138,
+      "downloaded_small_record_count": 7,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/gitops-full-cluster-1m-pilot-10/archive/measurement/timing.json",
+          "outcome": "recovered",
+          "observer_started_at_utc": "2026-11-13T17:14:13.827+00:00",
+          "failure_detected_at_utc": "2026-11-13T17:19:21.928+00:00",
+          "recovery_verified_at_utc": "2026-11-13T17:31:20.824+00:00",
+          "observer_finished_at_utc": "2026-11-13T17:31:20.829+00:00",
+          "observed_recovery_seconds": 718.89595,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/gitops-full-cluster-1m-pilot-10/server-evidence/recovery-steps.jsonl",
+          "sha256": "3d70a25e6a35b0a2a11be0e6e10ccbab1aa1bd6b6596c6212ae4aab2d7f5d01e"
+        },
+        {
+          "s3_key": "backups/gitops-full-cluster-1m-pilot-10/server-evidence/trial.json",
+          "sha256": "99868bdd7c9c2da6062cf8373243c94c3f813624fb8bdf08201ea1425194635b"
+        },
+        {
+          "s3_key": "backups/gitops-full-cluster-1m-pilot-10/worker-steps/recovery-steps.jsonl",
+          "sha256": "d5b13df1e3451a552217ae161a4b299b96398b28cc3d6a3a3523bc973e04f28a"
+        },
+        {
+          "s3_key": "backups/observer/gitops-full-cluster-1m-pilot-10/archive/control-state.json",
+          "sha256": "d0ce531d5d687f968c5d754f612a51408002bf360054a456145c66459c9d5756"
+        },
+        {
+          "s3_key": "backups/observer/gitops-full-cluster-1m-pilot-10/archive/measurement/timing.json",
+          "sha256": "6b59e5b937b99ed91afd25639a560fd177b80956e4f81dd1d46ba7f586c2d0a5"
+        },
+        {
+          "s3_key": "backups/observer/gitops-full-cluster-1m-pilot-10/archive/trial.json",
+          "sha256": "7f1a24f14db5f6423895ec7d2b95393888e38039cd11c227398998933ac0e20a"
+        },
+        {
+          "s3_key": "backups/observer/gitops-full-cluster-1m-pilot-10/control-state.json",
+          "sha256": "d0ce531d5d687f968c5d754f612a51408002bf360054a456145c66459c9d5756"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-service-rehearsal-01",
+      "category": "pilot_or_rehearsal_prefix",
+      "included_in_comparison": false,
+      "s3_object_count": 79,
+      "downloaded_small_record_count": 2,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/gitops-service-rehearsal-01/measurement/timing.json",
+          "outcome": "recovered",
+          "observer_started_at_utc": "2026-10-25T23:58:47.043+00:00",
+          "failure_detected_at_utc": "2026-10-26T00:03:12.184+00:00",
+          "recovery_verified_at_utc": "2026-10-26T00:03:47.564+00:00",
+          "observer_finished_at_utc": "2026-10-26T00:03:47.568+00:00",
+          "observed_recovery_seconds": 35.380399,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/observer/gitops-service-rehearsal-01/control-state.json",
+          "sha256": "ba3c878a0a837d802a1c02be87ed4ed8f1f3f65016270c82c390c3fae63002ac"
+        },
+        {
+          "s3_key": "backups/observer/gitops-service-rehearsal-01/measurement/timing.json",
+          "sha256": "5e085361b680753eb7e1b6151ea1f228428283ab0ebfe50059e54d53fd40620f"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-service-selector-fault-1m-01",
+      "category": "nonselected_no_outage_observed",
+      "included_in_comparison": false,
+      "s3_object_count": 7,
+      "downloaded_small_record_count": 1,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/observer/gitops-service-selector-fault-1m-01/control-state.json",
+          "sha256": "bd1eb32ec8c493ebb23ecd99793a4490eac6980406f1541604cb7dde0ee6dcf6"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts.",
+      "original_category": "nonselected_attempt_requires_context",
+      "review_note": "Nested control-state timing records no_outage_observed with a two-second probe delay and no recovery duration.",
+      "supplemental_control_state_evidence": [
+        {
+          "path": "D:\\Thesis\\recovery-large-artifacts\\audit\\attempt-inventory-20261117T0145034217244Z\\s3\\backups\\observer\\gitops-service-selector-fault-1m-01\\control-state.json",
+          "sha256": "bd1eb32ec8c493ebb23ecd99793a4490eac6980406f1541604cb7dde0ee6dcf6",
+          "timing": {
+            "observer_started_at_utc": "2026-10-29T19:42:57.944+00:00",
+            "initial_url": "http://172.31.37.253:30080",
+            "backup_sha256": "48613d7127c6e4b096cc5b6873c3a2e51ba98bcd3212ab0ab7bcd88ed1f5d79c",
+            "backup_records": 1000060,
+            "verification_method": "streamed-json-disk-index-v1",
+            "poll_interval_seconds": 2.0,
+            "request_timeout_seconds": 5.0,
+            "required_healthy_probes": 3,
+            "outcome": "no_outage_observed",
+            "failure_detected_at_utc": null,
+            "recovery_verified_at_utc": null,
+            "observed_recovery_seconds": null,
+            "definition": "From completion of the first failed health probe to successful backup-record verification after consecutive healthy probes.",
+            "limitations": [
+              "This is an external observation, not the exact node-failure or fault-command timestamp.",
+              "Polling and request durations affect detection; probe timestamps are saved separately.",
+              "Updating the URL file and other manual recovery work are included in elapsed recovery time.",
+              "Completion checks HTTP health and reads of all backup records; it does not prove post-recovery write capability.",
+              "Failure and recovery are measured by one process using a monotonic clock; keep the observer running.",
+              "Full export, disk indexing and evidence capture are included in verification time; use this same verifier for both approaches.",
+              "The request timeout limits individual blocking reads, not the total export duration; max-seconds is checked between probes."
+            ],
+            "observer_finished_at_utc": "2026-10-29T19:57:58.714+00:00"
+          }
+        }
+      ]
+    },
+    {
+      "trial_id": "gitops-service-selector-fault-1m-02",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 123,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-service-selector-fault-1m-03",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 123,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-service-selector-fault-1m-04",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 123,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-service-selector-fault-1m-05",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 123,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-service-selector-fault-1m-06",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 125,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-service-selector-fault-1m-07",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 123,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-service-selector-fault-1m-08",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 123,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-service-selector-fault-1m-09",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 123,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-service-selector-fault-1m-10",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 124,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-service-selector-fault-1m-99",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 122,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-01",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 106,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-02-attempt02",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 106,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-03",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 106,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-04",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 106,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-05",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 106,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-06",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 107,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-07",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 107,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-08",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 107,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-09",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 107,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-10",
+      "category": "selected_formal_result",
+      "included_in_comparison": true,
+      "s3_object_count": 107,
+      "downloaded_small_record_count": 0,
+      "measurement_sessions": [],
+      "recorded_failed_steps": [],
+      "source_records": [],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-pilot-02",
+      "category": "pilot_or_rehearsal_prefix",
+      "included_in_comparison": false,
+      "s3_object_count": 52,
+      "downloaded_small_record_count": 1,
+      "measurement_sessions": [
+        {
+          "source": "backups/observer/gitops-worker-reboot-1m-pilot-02/archive/measurement/timing.json",
+          "outcome": "recovered",
+          "observer_started_at_utc": "2026-11-05T20:36:18.331+00:00",
+          "failure_detected_at_utc": "2026-11-05T20:39:18.972+00:00",
+          "recovery_verified_at_utc": "2026-11-05T20:41:42.030+00:00",
+          "observer_finished_at_utc": "2026-11-05T20:41:42.034+00:00",
+          "observed_recovery_seconds": 143.058117,
+          "error_type": null
+        }
+      ],
+      "recorded_failed_steps": [],
+      "source_records": [
+        {
+          "s3_key": "backups/observer/gitops-worker-reboot-1m-pilot-02/archive/measurement/timing.json",
+          "sha256": "d00b2acafe935744f8a201722d36954d583b24ceab14da1df4303acf11a16cce"
+        }
+      ],
+      "caution": "Prefix inventory; not a definitive count of executed attempts."
+    }
+  ],
+  "reviewed_at_utc": "2026-11-17T02:44:04.583133+00:00",
+  "source_register": {
+    "path": "D:\\Thesis\\recovery-large-artifacts\\audit\\attempt-inventory-20261117T0145034217244Z\\provisional-prefix-register.json",
+    "sha256": "c317a4ba02526a1d954b70e032d6a33f61a57db77d32d79e125f39460b616240"
+  },
+  "category_counts": {
+    "pilot_or_rehearsal_prefix": 25,
+    "selected_formal_result": 80,
+    "nonselected_incomplete_measurement": 1,
+    "nonselected_interrupted": 3,
+    "nonselected_measurement_error": 1,
+    "superseded_two_second_series": 10,
+    "nonselected_no_outage_observed": 1
+  },
+  "coverage_notes": [
+    "This inventories 121 distinct S3 prefixes, not 121 executed trials.",
+    "A prefix may contain preparation only or multiple measurement sessions.",
+    "Missing timing evidence does not establish a failed recovery.",
+    "Recovered pilots and superseded measurements remain outside the selected comparison.",
+    "Local-only attempts and sessions within selected prefixes require separate coverage review."
+  ]
+}

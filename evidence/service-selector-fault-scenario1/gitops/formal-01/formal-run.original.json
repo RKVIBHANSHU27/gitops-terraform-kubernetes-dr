@@ -1,0 +1,6 @@
+{
+    "formal_result":  "GitOps Service selector run 01",
+    "probe_interval_seconds":  0.5,
+    "note":  "Pilot included after its result was observed; original trial ID retained.",
+    "evidence_trial_id":  "gitops-service-selector-fault-1m-99"
+}

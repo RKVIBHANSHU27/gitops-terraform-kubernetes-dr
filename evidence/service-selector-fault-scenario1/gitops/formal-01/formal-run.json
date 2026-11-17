@@ -1,6 +1,9 @@
 {
     "formal_result":  "GitOps Service selector run 01",
     "probe_interval_seconds":  0.5,
-    "note":  "Pilot included after its result was observed; original trial ID retained.",
-    "evidence_trial_id":  "gitops-service-selector-fault-1m-99"
+    "note":  "Operator clarification: this run was designated as the first formal GitOps Service-selector trial before workload and fault execution. Trial ID 99 was used because the earlier ID was already occupied; the original trial ID is retained.",
+    "evidence_trial_id":  "gitops-service-selector-fault-1m-99",
+    "correction_recorded_at_utc":  "2026-11-17T00:25:05.7282793+00:00",
+    "correction_basis":  "Operator clarification provided on 17 November 2026; this correction is not a contemporaneous pre-run record.",
+    "original_record":  "formal-run.original.json"
 }

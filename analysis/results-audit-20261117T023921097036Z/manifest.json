@@ -1,0 +1,580 @@
+{
+  "status": "provisional_not_frozen",
+  "created_at_utc": "2026-11-17T02:39:21.099260+00:00",
+  "selected_trials": 80,
+  "selected_ids_source": "D:\\Thesis\\recovery-large-artifacts\\audit\\attempt-inventory-20261117T0145034217244Z\\selected-trial-ids.json",
+  "selected_ids_sha256": "53d28b7a34ed9658eb905317f28e939bc285c830d9fc1b2e17478548f00a4588",
+  "notes": [
+    "Blank values mean unavailable in the source summary, not zero.",
+    "Unacknowledged attempts are not established data loss.",
+    "Acknowledgement-based recovery-point gaps are estimates.",
+    "Recovery durations include the work covered by the original observer definition.",
+    "Attempt-register completion and final review remain outstanding."
+  ],
+  "sources": [
+    {
+      "trial_id": "gitops-worker-reboot-1m-10",
+      "metadata_path": "evidence/worker-reboot-scenario3/gitops/formal-10/observer/trial.json",
+      "metadata_sha256": "30745ce2df06bd4493a8f92ebdf9cdd5f80f7accd117058f4dd0ff6356cc329e",
+      "summary_path": "evidence/worker-reboot-scenario3/gitops/formal-10/analysis/summary.json",
+      "summary_sha256": "29d980a13cc50821beb1aef95619449f7691ae7e27b8dc6117511a975c4e19f2"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-09",
+      "metadata_path": "evidence/worker-reboot-scenario3/gitops/formal-09/observer/trial.json",
+      "metadata_sha256": "f63972a5d9b805825cc97b888d04e72650f7f6131932529b9c3c9eb7f902c842",
+      "summary_path": "evidence/worker-reboot-scenario3/gitops/formal-09/analysis/summary.json",
+      "summary_sha256": "5fc6575d573825e4ffbb7b46445aff2ec165e8fd0d7b6709bb7e76b67970afcc"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-08",
+      "metadata_path": "evidence/worker-reboot-scenario3/gitops/formal-08/observer/trial.json",
+      "metadata_sha256": "caeae279d1d0d9aeafd232e3c3e81c40a238163caa3840c99ee7d1c9e638af0c",
+      "summary_path": "evidence/worker-reboot-scenario3/gitops/formal-08/analysis/summary.json",
+      "summary_sha256": "449aec69a57f9ec48e45a2fb963b122dafc902f9475159bcbe5275e4fb8b5345"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-07",
+      "metadata_path": "evidence/worker-reboot-scenario3/gitops/formal-07/observer/trial.json",
+      "metadata_sha256": "383f4791d6946e541d58a19777ae171832cfa4f376e01db19cdd6c87023a4978",
+      "summary_path": "evidence/worker-reboot-scenario3/gitops/formal-07/analysis/summary.json",
+      "summary_sha256": "cc0b032bc7c7000ef0119651cc9669718d9c5c1ec06c0399db6c4312d46e3838"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-06",
+      "metadata_path": "evidence/worker-reboot-scenario3/gitops/formal-06/observer/trial.json",
+      "metadata_sha256": "a12947cf029fb7c94617fcd6a574385768a46fef5b19b454d921c84c8cc75551",
+      "summary_path": "evidence/worker-reboot-scenario3/gitops/formal-06/analysis/summary.json",
+      "summary_sha256": "e6c3fcb8bbf6cee42782c67fc0d824177a32282df0513ed18a0aa8f8cb8ac448"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-05",
+      "metadata_path": "evidence/worker-reboot-scenario3/gitops/formal-05/observer/trial.json",
+      "metadata_sha256": "fce8c62cf72e7c9759d3255272ac02d933e28e9ed12ef1bae65ac6ef5493837b",
+      "summary_path": "evidence/worker-reboot-scenario3/gitops/formal-05/analysis/summary.json",
+      "summary_sha256": "190b99520a8b26f61bd409ff2994a0794e4062dff3663c24cfc3adc335af7b6b"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-04",
+      "metadata_path": "evidence/worker-reboot-scenario3/gitops/formal-04/observer/trial.json",
+      "metadata_sha256": "1844831c19e0306ac862fd762022fa558c9035f6f873b9206cf690995f397f79",
+      "summary_path": "evidence/worker-reboot-scenario3/gitops/formal-04/analysis/summary.json",
+      "summary_sha256": "20f44786559255c35d3e5de38738a8e5e38c1b7863fa949b07837cad9096da21"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-03",
+      "metadata_path": "evidence/worker-reboot-scenario3/gitops/formal-03/observer/trial.json",
+      "metadata_sha256": "3c6e80e8d502eb9a5974372d4d2e92e53292bd2f0573f7c7a4ca0662fce4d0ce",
+      "summary_path": "evidence/worker-reboot-scenario3/gitops/formal-03/analysis/summary.json",
+      "summary_sha256": "4bd2dbd5fda401e39083a9cd200441494b51b1e66b1bb954825f1403083c5bd0"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-02-attempt02",
+      "metadata_path": "evidence/worker-reboot-scenario3/gitops/formal-02/observer/trial.json",
+      "metadata_sha256": "74e56397a2c98c448e1fcd97b391b8b71fdac3a33f109221db6f7ae81df3ed59",
+      "summary_path": "evidence/worker-reboot-scenario3/gitops/formal-02/analysis/summary.json",
+      "summary_sha256": "9885e3f1c0f8deea06ef4d340f6213b1221f2fa7941224337efaf91d5d99e267"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-01",
+      "metadata_path": "evidence/worker-reboot-scenario3/gitops/formal-01/observer/trial.json",
+      "metadata_sha256": "7fcd32e2b19209583c680fa62646e1b8e877e3381e38bae1e10cd4847704e5b5",
+      "summary_path": "evidence/worker-reboot-scenario3/gitops/formal-01/analysis/summary.json",
+      "summary_sha256": "70f72aaffe4e899d09b4069bee3b543526407ed305fdc1ef22994e7c5051c342"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-10",
+      "metadata_path": "evidence/worker-reboot-scenario3/baseline/formal-10/observer/trial.json",
+      "metadata_sha256": "592a35d745a44fe4f800d23a7beab5f60767a7215ff78730bf7ff2c8007a717f",
+      "summary_path": "evidence/worker-reboot-scenario3/baseline/formal-10/analysis/summary.json",
+      "summary_sha256": "0b1140d0acb78dbc0703b9cd01332ad71ac2b0016c2ccc0947f82e814ca219ed"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-09",
+      "metadata_path": "evidence/worker-reboot-scenario3/baseline/formal-09/observer/trial.json",
+      "metadata_sha256": "88bc49414e0d63d957c5cc0a1c5ffa756cc0b0e052863db5291216ed89906d9a",
+      "summary_path": "evidence/worker-reboot-scenario3/baseline/formal-09/analysis/summary.json",
+      "summary_sha256": "cbf6902d59a0733da1a1f82b5fa6ba589825a26d7b8a8b5538b26062f581d577"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-08",
+      "metadata_path": "evidence/worker-reboot-scenario3/baseline/formal-08/observer/trial.json",
+      "metadata_sha256": "9cd8259463722ae7eac096a85576b6c368bc6063e72d29556e086c2599b1be20",
+      "summary_path": "evidence/worker-reboot-scenario3/baseline/formal-08/analysis/summary.json",
+      "summary_sha256": "d43c04634f7d9327abd952dd146d35d1190bb2189d3f13aa2e214d90a31938a0"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-07",
+      "metadata_path": "evidence/worker-reboot-scenario3/baseline/formal-07/observer/trial.json",
+      "metadata_sha256": "9225bf6eb612e7d978bda26f0d4c4ea67c9e4eb8cfe4d79dc8234e2c82a312d6",
+      "summary_path": "evidence/worker-reboot-scenario3/baseline/formal-07/analysis/summary.json",
+      "summary_sha256": "45337d5282137feaed5bd12db2b7df4f6e87979399438821ce172697c8dd8134"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-06",
+      "metadata_path": "evidence/worker-reboot-scenario3/baseline/formal-06/observer/trial.json",
+      "metadata_sha256": "3e24aafc68dfe5cd92fd6866be1622a6348902ce831d6ad5d1a9eca92c27366a",
+      "summary_path": "evidence/worker-reboot-scenario3/baseline/formal-06/analysis/summary.json",
+      "summary_sha256": "dfc161eefa4d9efd9d63ed5a14d82bdc2beffc856031a047ef5146cbf6d7b103"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-05-attempt02",
+      "metadata_path": "evidence/worker-reboot-scenario3/baseline/formal-05/observer/trial.json",
+      "metadata_sha256": "89a59d5369b7610bd1f2015652069db8f8fe89fecf61257904a0e5b0cf4cfc3d",
+      "summary_path": "evidence/worker-reboot-scenario3/baseline/formal-05/analysis/summary.json",
+      "summary_sha256": "de81c2bc350ab93d651d1766aacfda16d6e80194e9cebd8a8412b57f03e27afc"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-04",
+      "metadata_path": "evidence/worker-reboot-scenario3/baseline/formal-04/observer/trial.json",
+      "metadata_sha256": "cce212eccab30122317ae824e48acd51f05f66e2ee6165c1a10d55e2b8084422",
+      "summary_path": "evidence/worker-reboot-scenario3/baseline/formal-04/analysis/summary.json",
+      "summary_sha256": "044f324a67cc6d1076387727889de95002324347510b7dc0cbe75d5052b876a7"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-03",
+      "metadata_path": "evidence/worker-reboot-scenario3/baseline/formal-03/observer/trial.json",
+      "metadata_sha256": "098df7b7210f03313ffd5901ce08f0f7b4b09f1ed870252f43b7ff351c3eb958",
+      "summary_path": "evidence/worker-reboot-scenario3/baseline/formal-03/analysis/summary.json",
+      "summary_sha256": "23e537223beb3113a830fb3f60161f2f85360a6db3bf28b324a7b1871488cd3d"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-02-attempt02",
+      "metadata_path": "evidence/worker-reboot-scenario3/baseline/formal-02/observer/trial.json",
+      "metadata_sha256": "c9256e51a043863c993492f301b8e39b0c24965d7896c1634c4ca405410bc361",
+      "summary_path": "evidence/worker-reboot-scenario3/baseline/formal-02/analysis/summary.json",
+      "summary_sha256": "1647a974e80b0a1cb5cf28510da413702d0d626d1df1bf533c300c9691b51063"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-01-attempt02",
+      "metadata_path": "evidence/worker-reboot-scenario3/baseline/formal-01/observer/trial.json",
+      "metadata_sha256": "fdf461b213e93fb3123ccb9115fa04606c4e75f47288d8361e71ffb2de5802dd",
+      "summary_path": "evidence/worker-reboot-scenario3/baseline/formal-01/analysis/summary.json",
+      "summary_sha256": "2888a7f6a9fee36b505ec70447004ebd5022de05f2f830c0fc3b66f51183d08e"
+    },
+    {
+      "trial_id": "gitops-service-selector-fault-1m-10",
+      "metadata_path": "evidence/service-selector-fault-scenario1/gitops/formal-10/observer/trial.json",
+      "metadata_sha256": "34eaa40d69c98bf90ee0c4241a6a39d72527115ec6501170a44cf1fabdd3c32e",
+      "summary_path": "evidence/service-selector-fault-scenario1/gitops/formal-10/analysis/summary.json",
+      "summary_sha256": "7c15cf91a96d53cc3483e62740fff2c49c6ce009c83139976351b49e30927761"
+    },
+    {
+      "trial_id": "gitops-service-selector-fault-1m-09",
+      "metadata_path": "evidence/service-selector-fault-scenario1/gitops/formal-09/observer/trial.json",
+      "metadata_sha256": "1d9a4a0bfb22dd5abba85aa8db6db7a2788a01d434527e03b61582ebd339648d",
+      "summary_path": "evidence/service-selector-fault-scenario1/gitops/formal-09/analysis/summary.json",
+      "summary_sha256": "25a6801f79ba78dd3aa17d05a9a453afccb5e27f737d39b10a962114f14c9f31"
+    },
+    {
+      "trial_id": "gitops-service-selector-fault-1m-08",
+      "metadata_path": "evidence/service-selector-fault-scenario1/gitops/formal-08/observer/trial.json",
+      "metadata_sha256": "5868d8aec35713c98c3b3b1b78a47c1fdada00e5fcb4530bfb3ad9040d9fbba3",
+      "summary_path": "evidence/service-selector-fault-scenario1/gitops/formal-08/analysis/summary.json",
+      "summary_sha256": "343c3a71171547e0dfd0a9d4b7a9746df3fca021ff95d3395df5ca9680a4f473"
+    },
+    {
+      "trial_id": "gitops-service-selector-fault-1m-07",
+      "metadata_path": "evidence/service-selector-fault-scenario1/gitops/formal-07/observer/trial.json",
+      "metadata_sha256": "5558c13cf961262a72f031a4174d5645e63b94535ea939120b10fb4c2de0bc3b",
+      "summary_path": "evidence/service-selector-fault-scenario1/gitops/formal-07/analysis/summary.json",
+      "summary_sha256": "565237824bb1b7acca55feb7762b7787f91603d731e3c76b2e279b870279dded"
+    },
+    {
+      "trial_id": "gitops-service-selector-fault-1m-06",
+      "metadata_path": "evidence/service-selector-fault-scenario1/gitops/formal-06/observer/trial.json",
+      "metadata_sha256": "a0b69a1fd6a9802b5ae43eeb30ae18610f39191903c6d5ada2af1f52a2264364",
+      "summary_path": "evidence/service-selector-fault-scenario1/gitops/formal-06/analysis/summary.json",
+      "summary_sha256": "41df075ae896070606161de01033e608b317a2c0cd92145af8474dafac07fd58"
+    },
+    {
+      "trial_id": "gitops-service-selector-fault-1m-05",
+      "metadata_path": "evidence/service-selector-fault-scenario1/gitops/formal-05/observer/trial.json",
+      "metadata_sha256": "db12f31e5968ae4531047488b0911f97d2b738dc1783cb5ed1d77233124f917e",
+      "summary_path": "evidence/service-selector-fault-scenario1/gitops/formal-05/analysis/summary.json",
+      "summary_sha256": "7cab9a23084670d608fe588232d5bd350db49f1319a8029740916a1c6bafb2c6"
+    },
+    {
+      "trial_id": "gitops-service-selector-fault-1m-04",
+      "metadata_path": "evidence/service-selector-fault-scenario1/gitops/formal-04/observer/trial.json",
+      "metadata_sha256": "ce45dc9a97cd48bdb78d1b9d169ff9ae21801d2e0783eebd89de0695f56b72ed",
+      "summary_path": "evidence/service-selector-fault-scenario1/gitops/formal-04/analysis/summary.json",
+      "summary_sha256": "4ab7b4427880884c4c70e3399d65e13114a1350de14d12920029836bf8feed7b"
+    },
+    {
+      "trial_id": "gitops-service-selector-fault-1m-03",
+      "metadata_path": "evidence/service-selector-fault-scenario1/gitops/formal-03/observer/trial.json",
+      "metadata_sha256": "76bcc0569877c338f652bc3a9c3fcaaed8a09c68e26619b0fb4c8e053b76ae87",
+      "summary_path": "evidence/service-selector-fault-scenario1/gitops/formal-03/analysis/summary.json",
+      "summary_sha256": "746d0ed617842114bb05e1f705ff4263fc45ae030d073b17d01f3cd4d4121e60"
+    },
+    {
+      "trial_id": "gitops-service-selector-fault-1m-02",
+      "metadata_path": "evidence/service-selector-fault-scenario1/gitops/formal-02/observer/trial.json",
+      "metadata_sha256": "5cd7ef551405b6de3627947834281b37ba60edf4225bef5fc5ed3318ae099817",
+      "summary_path": "evidence/service-selector-fault-scenario1/gitops/formal-02/analysis/summary.json",
+      "summary_sha256": "4c7ea795324240d757fdb56aa06f5afe2d4dcd61b100a5e15fbfb972a5a807a1"
+    },
+    {
+      "trial_id": "gitops-service-selector-fault-1m-99",
+      "metadata_path": "evidence/service-selector-fault-scenario1/gitops/formal-01/observer/trial.json",
+      "metadata_sha256": "b838804f7db82abc1e8bb2cbb70a8554a35ec23358a18fa210584f55014fa135",
+      "summary_path": "evidence/service-selector-fault-scenario1/gitops/formal-01/analysis/summary.json",
+      "summary_sha256": "9b1c0022643a297742c26e8e6c416f22d72f9faa4c699a3053de169bcea264f5"
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-20",
+      "metadata_path": "evidence/service-selector-fault-scenario1/baseline/formal-10/observer/trial.json",
+      "metadata_sha256": "c39467d6f0b3a2df0cb0075a9922555ecda38754186284ca42f8e8a1fd191658",
+      "summary_path": "evidence/service-selector-fault-scenario1/baseline/formal-10/analysis/summary.json",
+      "summary_sha256": "51930cc3ce4396a5c0378fc6da8f9f9dac5a82d4b673ed7281e5e71d8d9e7c5e"
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-19",
+      "metadata_path": "evidence/service-selector-fault-scenario1/baseline/formal-09/observer/trial.json",
+      "metadata_sha256": "c845495ac23d08c926c40f7abaddb04cb7e0fadffbe5714c26fe009ea3562208",
+      "summary_path": "evidence/service-selector-fault-scenario1/baseline/formal-09/analysis/summary.json",
+      "summary_sha256": "625a5dd60b4bedca2320fea9437d37c70f8671d78ed8253bbe4383d67de01c12"
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-18",
+      "metadata_path": "evidence/service-selector-fault-scenario1/baseline/formal-08/observer/trial.json",
+      "metadata_sha256": "7c7e5b64392237f484b6c657f16823ba7a06a3506a26fec87fdcab3b9af4912a",
+      "summary_path": "evidence/service-selector-fault-scenario1/baseline/formal-08/analysis/summary.json",
+      "summary_sha256": "26a0c27a0e1aa60c44f41646228a5a9d4269fa781b50dbaff5f4de342ec410a9"
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-17",
+      "metadata_path": "evidence/service-selector-fault-scenario1/baseline/formal-07/observer/trial.json",
+      "metadata_sha256": "4fca8e7655ec332a9c4eea96a0f6b97343c1924e9f9da54ae8fdb17f97cb6965",
+      "summary_path": "evidence/service-selector-fault-scenario1/baseline/formal-07/analysis/summary.json",
+      "summary_sha256": "faa5d5cb56692163a82fd3cf65cb62bf42b965823c5614d32c68b44e16e6b877"
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-16",
+      "metadata_path": "evidence/service-selector-fault-scenario1/baseline/formal-06/observer/trial.json",
+      "metadata_sha256": "9e2433c2115be6c86c20ebf4923d0bd5727a59ef2f69e85656fd860ca3b6b572",
+      "summary_path": "evidence/service-selector-fault-scenario1/baseline/formal-06/analysis/summary.json",
+      "summary_sha256": "46ed4a4e9d8c8f0ba8611eb5d2d31461bd9da75ec1ff5cb2724c8e134169f8e6"
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-15",
+      "metadata_path": "evidence/service-selector-fault-scenario1/baseline/formal-05/observer/trial.json",
+      "metadata_sha256": "9d308fc7dc0ebdcdc593f02fb7ae3480c2924d0a4501c68b068471e48c3942ae",
+      "summary_path": "evidence/service-selector-fault-scenario1/baseline/formal-05/analysis/summary.json",
+      "summary_sha256": "bf708d94987c8ac0d0148d93eebe35384dd515c26e5f5d0f1c779193b7c59875"
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-14",
+      "metadata_path": "evidence/service-selector-fault-scenario1/baseline/formal-04/observer/trial.json",
+      "metadata_sha256": "da391c1eb14d1e885281aa7cfce4a39f3eef316b52c61e5e7c867db380469dc0",
+      "summary_path": "evidence/service-selector-fault-scenario1/baseline/formal-04/analysis/summary.json",
+      "summary_sha256": "e834d9c686760174306d4dbe92b88aaa2027ee2591d629196c3c8c869e5a5673"
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-13",
+      "metadata_path": "evidence/service-selector-fault-scenario1/baseline/formal-03/observer/trial.json",
+      "metadata_sha256": "2049c5702b26ab0a518469d058373808a6c6fc39a692ec7badb4a014c8f1f335",
+      "summary_path": "evidence/service-selector-fault-scenario1/baseline/formal-03/analysis/summary.json",
+      "summary_sha256": "0cb497206e7c375534b5778898cc96cbfd9e9886cbbe0b71df8b70b772f1967e"
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-12",
+      "metadata_path": "evidence/service-selector-fault-scenario1/baseline/formal-02/observer/trial.json",
+      "metadata_sha256": "8e28f7c1eaaedde0310c09702588bd2f85e4104e32bd08df1f1fc2ad67979eb3",
+      "summary_path": "evidence/service-selector-fault-scenario1/baseline/formal-02/analysis/summary.json",
+      "summary_sha256": "162dc658b06618d279dcb713fe4e925b82ecf1be16aacffb539d0b23ef1c226e"
+    },
+    {
+      "trial_id": "baseline-service-selector-fault-1m-11",
+      "metadata_path": "evidence/service-selector-fault-scenario1/baseline/formal-01/observer/trial.json",
+      "metadata_sha256": "441e8a3f42ee35423f0d0fe576b7dd6a0748d05aa9c3eb1ea2af95b726eb7a5e",
+      "summary_path": "evidence/service-selector-fault-scenario1/baseline/formal-01/analysis/summary.json",
+      "summary_sha256": "744c6f82a732a8af124f68a22ae0a5f492f6d7134b9d4415024fdeb53b0714ed"
+    },
+    {
+      "trial_id": "gitops-full-cluster-1m-05",
+      "metadata_path": "evidence/full-cluster-scenario4/full-cluster-1m/gitops/formal-05/observer/trial.json",
+      "metadata_sha256": "8e78c11abc24699d11c44f8c766625af638169a1e1ee451aaf411dc6fbc54f09",
+      "summary_path": "evidence/full-cluster-scenario4/full-cluster-1m/gitops/formal-05/analysis/summary.json",
+      "summary_sha256": "66d721ef6d0a53063ffaec46d5ae7d6f48662bbf63df87c1436d59ff156546c7"
+    },
+    {
+      "trial_id": "gitops-full-cluster-1m-04",
+      "metadata_path": "evidence/full-cluster-scenario4/full-cluster-1m/gitops/formal-04/observer/trial.json",
+      "metadata_sha256": "29d97edd3186f05750c0ce24184ff635dc29ff7c9d6aefb912cfc926b8fe5809",
+      "summary_path": "evidence/full-cluster-scenario4/full-cluster-1m/gitops/formal-04/analysis/summary.json",
+      "summary_sha256": "dc100ff7a9a00bb3b21de82c02c5fa13a00d5950ed70bf85fcdca670187b9ce6"
+    },
+    {
+      "trial_id": "gitops-full-cluster-1m-03",
+      "metadata_path": "evidence/full-cluster-scenario4/full-cluster-1m/gitops/formal-03/observer/trial.json",
+      "metadata_sha256": "669ebb4b6f809c1cbb25bc7750c691e5c37907c820577727db13c3d6f0cd3649",
+      "summary_path": "evidence/full-cluster-scenario4/full-cluster-1m/gitops/formal-03/analysis/summary.json",
+      "summary_sha256": "0454a1cbe79b0922e8443afbb27dd297b99c08fe78a2904079489d36396cc561"
+    },
+    {
+      "trial_id": "gitops-full-cluster-1m-02",
+      "metadata_path": "evidence/full-cluster-scenario4/full-cluster-1m/gitops/formal-02/observer/trial.json",
+      "metadata_sha256": "33c702f1f8ff907e97ad2290eab0520afa06d08286f8403fae59e76f4e427607",
+      "summary_path": "evidence/full-cluster-scenario4/full-cluster-1m/gitops/formal-02/analysis/summary.json",
+      "summary_sha256": "660da5221d9ca6af4e08e0a864febae5aea470e0e40c22f6cf4a814512c4d8a4"
+    },
+    {
+      "trial_id": "gitops-full-cluster-1m-01",
+      "metadata_path": "evidence/full-cluster-scenario4/full-cluster-1m/gitops/formal-01/observer/trial.json",
+      "metadata_sha256": "081e1eeb6d842ae12c34b2d60276cca34a37a9cc643cb16c2eba2868950d7346",
+      "summary_path": "evidence/full-cluster-scenario4/full-cluster-1m/gitops/formal-01/analysis/summary.json",
+      "summary_sha256": "8e1b770d403136084e9b9dd496ea42c47dd3046365f24007688e186a1339a57e"
+    },
+    {
+      "trial_id": "baseline-full-cluster-1m-05-attempt02",
+      "metadata_path": "evidence/full-cluster-scenario4/full-cluster-1m/baseline/formal-05-attempt02/observer/trial.json",
+      "metadata_sha256": "41291471630f538ac9bfc9b7589f40810e88e22893449854b8e1fa4fc56ebcd1",
+      "summary_path": "evidence/full-cluster-scenario4/full-cluster-1m/baseline/formal-05-attempt02/analysis/summary.json",
+      "summary_sha256": "9cca1bb82fd1c3dd5480acd97fc14f508c58bb1056ee18c5ebb62c8854dab9bb"
+    },
+    {
+      "trial_id": "baseline-full-cluster-1m-04",
+      "metadata_path": "evidence/full-cluster-scenario4/full-cluster-1m/baseline/formal-04/observer/trial.json",
+      "metadata_sha256": "db032a3a6dbe2f2898a050ad394dd9109ed599c158ae169d39fa6fb10d933b33",
+      "summary_path": "evidence/full-cluster-scenario4/full-cluster-1m/baseline/formal-04/analysis/summary.json",
+      "summary_sha256": "9244d5f21a3f53f4ae434e62320f1415ffc338290cf337c214b8e3b0d86c0fb3"
+    },
+    {
+      "trial_id": "baseline-full-cluster-1m-03",
+      "metadata_path": "evidence/full-cluster-scenario4/full-cluster-1m/baseline/formal-03/observer/trial.json",
+      "metadata_sha256": "2e3aecb9c6ccd0a54245df427f325b820e06bdd2e4bb80dc5c6af5d8c2a93e41",
+      "summary_path": "evidence/full-cluster-scenario4/full-cluster-1m/baseline/formal-03/analysis/summary.json",
+      "summary_sha256": "c5194b4b25ab28c9cad055749c10cb76b13e2920c9eec1803ce433e2bcd1ff3c"
+    },
+    {
+      "trial_id": "baseline-full-cluster-1m-02",
+      "metadata_path": "evidence/full-cluster-scenario4/full-cluster-1m/baseline/formal-02/observer/trial.json",
+      "metadata_sha256": "011f81211775580a9cd163ed473bb7bcdf5a0926f485f689bcf8bc778a9e3f17",
+      "summary_path": "evidence/full-cluster-scenario4/full-cluster-1m/baseline/formal-02/analysis/summary.json",
+      "summary_sha256": "41796159f7b79c81188450f3ff85cf1feb287465c81417550fd95e7697c9de90"
+    },
+    {
+      "trial_id": "baseline-full-cluster-1m-01",
+      "metadata_path": "evidence/full-cluster-scenario4/full-cluster-1m/baseline/formal-01/observer/trial.json",
+      "metadata_sha256": "351755b06e344b9b9f3c0db74aff664e2cb93284b134f2bf031b41684c89968a",
+      "summary_path": "evidence/full-cluster-scenario4/full-cluster-1m/baseline/formal-01/analysis/summary.json",
+      "summary_sha256": "562d7851cbe8d39decb308f318676b32608e1d1dcf125496d849d6953997ae51"
+    },
+    {
+      "trial_id": "gitops-full-cluster-100k-05",
+      "metadata_path": "evidence/full-cluster-scenario4/full-cluster-100k/gitops/formal-05/observer/trial.json",
+      "metadata_sha256": "ccf4ff637a89fdbfe092447f540f97d2e025a9ae0dadfeb109ca758e5b019822",
+      "summary_path": "evidence/full-cluster-scenario4/full-cluster-100k/gitops/formal-05/analysis/summary.json",
+      "summary_sha256": "4b437b94b842e9011b275b136d0b284e5eca3880a54ee02eb818e1fda2f8d289"
+    },
+    {
+      "trial_id": "gitops-full-cluster-100k-04-attempt02",
+      "metadata_path": "evidence/full-cluster-scenario4/full-cluster-100k/gitops/formal-04-attempt02/observer/trial.json",
+      "metadata_sha256": "4be03554a174f154b00c6a94d45206736996d5e7f4c099714975c8ee19578f93",
+      "summary_path": "evidence/full-cluster-scenario4/full-cluster-100k/gitops/formal-04-attempt02/analysis/summary.json",
+      "summary_sha256": "4396c360b9a92843e9665b010cad1de2a3dab89b10b91c094d1987656f4baadb"
+    },
+    {
+      "trial_id": "gitops-full-cluster-100k-03",
+      "metadata_path": "evidence/full-cluster-scenario4/full-cluster-100k/gitops/formal-03/observer/trial.json",
+      "metadata_sha256": "70ffb63a006fcd813417e385a98003d0e78d0f20022e5577f425b93270f4dd9e",
+      "summary_path": "evidence/full-cluster-scenario4/full-cluster-100k/gitops/formal-03/analysis/summary.json",
+      "summary_sha256": "6a71f7a071843b7fb559668e97ca1709b2a121cf5b5710d753935531ae18a73c"
+    },
+    {
+      "trial_id": "gitops-full-cluster-100k-02-attempt02",
+      "metadata_path": "evidence/full-cluster-scenario4/full-cluster-100k/gitops/formal-02-attempt02/observer/trial.json",
+      "metadata_sha256": "6469019a1f2b015c8a28554d81e14647944ff0e7b559ab07ae29883d79055ad8",
+      "summary_path": "evidence/full-cluster-scenario4/full-cluster-100k/gitops/formal-02-attempt02/analysis/summary.json",
+      "summary_sha256": "ba331250f9ff90d7df36562c320d83e9c38cbc1acd6ba524c113a8b8d1932a4b"
+    },
+    {
+      "trial_id": "gitops-full-cluster-100k-01",
+      "metadata_path": "evidence/full-cluster-scenario4/full-cluster-100k/gitops/formal-01/observer/trial.json",
+      "metadata_sha256": "64a8a539d5afef33fa4b991bbb4ad67200f89fb44f590fc9fa6c351d383457d4",
+      "summary_path": "evidence/full-cluster-scenario4/full-cluster-100k/gitops/formal-01/analysis/summary.json",
+      "summary_sha256": "f9445365ebbc1def771fe55b70bbd0a8586c7910731e448535dcfbd3751cb249"
+    },
+    {
+      "trial_id": "baseline-full-cluster-100k-05",
+      "metadata_path": "evidence/full-cluster-scenario4/full-cluster-100k/baseline/formal-05/observer/trial.json",
+      "metadata_sha256": "5c2d966bf6cd6c66bf7f90552cf9dbcef18f240941bd3880b33b488bf70e0d42",
+      "summary_path": "evidence/full-cluster-scenario4/full-cluster-100k/baseline/formal-05/analysis/summary.json",
+      "summary_sha256": "b21a8aac9652850f86d656aba92b799ad3effb6a4db9333719d6613f8eba7af2"
+    },
+    {
+      "trial_id": "baseline-full-cluster-100k-04-attempt02",
+      "metadata_path": "evidence/full-cluster-scenario4/full-cluster-100k/baseline/formal-04-attempt02/observer/trial.json",
+      "metadata_sha256": "48fb0c505a52997e44939bbde9b0f5a19cd866de37a3e4a9b97af5ce299ae26c",
+      "summary_path": "evidence/full-cluster-scenario4/full-cluster-100k/baseline/formal-04-attempt02/analysis/summary.json",
+      "summary_sha256": "cd1da31451f56fc60ce4ffb76b11d95a1f539a3b968a9b3e7771332a637d55d7"
+    },
+    {
+      "trial_id": "baseline-full-cluster-100k-03-attempt02",
+      "metadata_path": "evidence/full-cluster-scenario4/full-cluster-100k/baseline/formal-03-attempt02/observer/trial.json",
+      "metadata_sha256": "5bbfd2dbeb93d4f05b2141311276815519df03cafac34c0a28455905cf80c5c4",
+      "summary_path": "evidence/full-cluster-scenario4/full-cluster-100k/baseline/formal-03-attempt02/analysis/summary.json",
+      "summary_sha256": "582a6e8a9e7d5d64ed4b095760c7c9b56062ea18e0b3254e590acbd565d84e01"
+    },
+    {
+      "trial_id": "baseline-full-cluster-100k-02",
+      "metadata_path": "evidence/full-cluster-scenario4/full-cluster-100k/baseline/formal-02/observer/trial.json",
+      "metadata_sha256": "3a9a9b0a6b17f63a8a3677f16490e66b9b2aece2a3d0df22176068abb842f82f",
+      "summary_path": "evidence/full-cluster-scenario4/full-cluster-100k/baseline/formal-02/analysis/summary.json",
+      "summary_sha256": "da69748e167eab1f80a851f1c18ab4141b0df8fd654a78d8fb0f8af3f8fb2271"
+    },
+    {
+      "trial_id": "baseline-full-cluster-100k-01",
+      "metadata_path": "evidence/full-cluster-scenario4/full-cluster-100k/baseline/formal-01/observer/trial.json",
+      "metadata_sha256": "676a79e8ba5f4efa4fa2db9bb7721317a594e7a994d18c0565094e7429aebae8",
+      "summary_path": "evidence/full-cluster-scenario4/full-cluster-100k/baseline/formal-01/analysis/summary.json",
+      "summary_sha256": "b7ae89b975cbf9df898fb0fbc7b316196fec05fc84014ecd9d30f8424a7c060e"
+    },
+    {
+      "trial_id": "gitops-deployment-deletion-1m-10",
+      "metadata_path": "evidence/deployment-deletion-scenario2/gitops/formal-10/observer/trial.json",
+      "metadata_sha256": "78e895151d4868bee650478d23a164a018a0c1a7cbe5e3ab275b5d156746f16f",
+      "summary_path": "evidence/deployment-deletion-scenario2/gitops/formal-10/analysis/summary.json",
+      "summary_sha256": "21fc49e416886536b404b7f6e9bd28626a55d33fb48283bb77d2f648dbdbaf2f"
+    },
+    {
+      "trial_id": "gitops-deployment-deletion-1m-09",
+      "metadata_path": "evidence/deployment-deletion-scenario2/gitops/formal-09/observer/trial.json",
+      "metadata_sha256": "da3d76880616c096c6b1bc0af6cfc1ecdb3ee33114926b4fad2fa39aee6fac29",
+      "summary_path": "evidence/deployment-deletion-scenario2/gitops/formal-09/analysis/summary.json",
+      "summary_sha256": "3f552dee96373d43687b33df56e3a3418c3c6958440b45264977c9ed6b35e121"
+    },
+    {
+      "trial_id": "gitops-deployment-deletion-1m-08",
+      "metadata_path": "evidence/deployment-deletion-scenario2/gitops/formal-08/observer/trial.json",
+      "metadata_sha256": "7786beb8a5413e1c8ffd005848b4275a21d41e255b608a7f9b0a767bef82389f",
+      "summary_path": "evidence/deployment-deletion-scenario2/gitops/formal-08/analysis/summary.json",
+      "summary_sha256": "6eafe69bf2f79944be4766fe1170c310cd352a56f03cccdf46a5c123e613d874"
+    },
+    {
+      "trial_id": "gitops-deployment-deletion-1m-07",
+      "metadata_path": "evidence/deployment-deletion-scenario2/gitops/formal-07/observer/trial.json",
+      "metadata_sha256": "7fd3ef6fbe5edeb0316afc55fb75ca9f1e978858178ae74ef28a3572e8879d3e",
+      "summary_path": "evidence/deployment-deletion-scenario2/gitops/formal-07/analysis/summary.json",
+      "summary_sha256": "637c7169ca0f9e7a9cd8b944da7d0056588b02ba7b9b27b8c6b9e4a275599285"
+    },
+    {
+      "trial_id": "gitops-deployment-deletion-1m-06",
+      "metadata_path": "evidence/deployment-deletion-scenario2/gitops/formal-06/observer/trial.json",
+      "metadata_sha256": "b24c39f9fee8d563a73e0e2b45c4762b79f21de06bb5122627f489138e1b019f",
+      "summary_path": "evidence/deployment-deletion-scenario2/gitops/formal-06/analysis/summary.json",
+      "summary_sha256": "7c96770c4db088f18e4e76ca5516798ee067eb3c166c593320e69c1e9c5d5e9e"
+    },
+    {
+      "trial_id": "gitops-deployment-deletion-1m-05",
+      "metadata_path": "evidence/deployment-deletion-scenario2/gitops/formal-05/observer/trial.json",
+      "metadata_sha256": "7308ed079c191e5f047f68af5152f354d2d96c32cee42e366e1a607ebdbccda8",
+      "summary_path": "evidence/deployment-deletion-scenario2/gitops/formal-05/analysis/summary.json",
+      "summary_sha256": "c50d6d1fb3edd51f9ad819fc111513d069baeab2c3942fc2625ff85bdc59c051"
+    },
+    {
+      "trial_id": "gitops-deployment-deletion-1m-04",
+      "metadata_path": "evidence/deployment-deletion-scenario2/gitops/formal-04/observer/trial.json",
+      "metadata_sha256": "ba9495d5b8649d6cec870b089d1ae13d80044ade55ab26d345b7abb4e25e592e",
+      "summary_path": "evidence/deployment-deletion-scenario2/gitops/formal-04/analysis/summary.json",
+      "summary_sha256": "d5c6795271eac22b18f673bc9bb3ce31c91f4b8400ff4d44f00a8d4501f0dbf3"
+    },
+    {
+      "trial_id": "gitops-deployment-deletion-1m-03",
+      "metadata_path": "evidence/deployment-deletion-scenario2/gitops/formal-03/observer/trial.json",
+      "metadata_sha256": "029596e063f09ffbb040cb43ee6790679dbc18b28a3e40803d1be12280d0e9c7",
+      "summary_path": "evidence/deployment-deletion-scenario2/gitops/formal-03/analysis/summary.json",
+      "summary_sha256": "2f5d010e23682c75f888f548255c00469a72a471122eb0e55d00f273f29fdb62"
+    },
+    {
+      "trial_id": "gitops-deployment-deletion-1m-02",
+      "metadata_path": "evidence/deployment-deletion-scenario2/gitops/formal-02/observer/trial.json",
+      "metadata_sha256": "c4ae6bad390ca679bd7f78c9529f2e146c780bcae8cf435b6246a404f986dba0",
+      "summary_path": "evidence/deployment-deletion-scenario2/gitops/formal-02/analysis/summary.json",
+      "summary_sha256": "92f9f4b2bb0217030d4381cdcef4322ca4abd79989f7ea4c00f38bfe862ff5ad"
+    },
+    {
+      "trial_id": "gitops-deployment-deletion-1m-01",
+      "metadata_path": "evidence/deployment-deletion-scenario2/gitops/formal-01/observer/trial.json",
+      "metadata_sha256": "9ad762bf1861f5755bd5a5e95c1b6c551cf8a00f5a553dbef740a439e298a91a",
+      "summary_path": "evidence/deployment-deletion-scenario2/gitops/formal-01/analysis/summary.json",
+      "summary_sha256": "698c994f22cbfa14414e3fb4915b35742f2b01314831b1ebe1811bf65486f56d"
+    },
+    {
+      "trial_id": "baseline-deployment-deletion-1m-10",
+      "metadata_path": "evidence/deployment-deletion-scenario2/baseline/formal-10/observer/trial.json",
+      "metadata_sha256": "e36ef3927b94746b0dd74aa84288d4fa1c110e57eb3c393e5a9d256e4a59481a",
+      "summary_path": "evidence/deployment-deletion-scenario2/baseline/formal-10/analysis/summary.json",
+      "summary_sha256": "4374c132f7cc1a13c2f8cb52ae862fe04a74d61f04f0a2c77808e0d9c0b94ab5"
+    },
+    {
+      "trial_id": "baseline-deployment-deletion-1m-09",
+      "metadata_path": "evidence/deployment-deletion-scenario2/baseline/formal-09/observer/trial.json",
+      "metadata_sha256": "675cfba67bc0e21f090b1b07ddfb1e2d2995a18b55892c19f01377f3e367397b",
+      "summary_path": "evidence/deployment-deletion-scenario2/baseline/formal-09/analysis/summary.json",
+      "summary_sha256": "b9c4cbebd9da52d4dcb62e9b21f2b1c14412912ca33f2587caaad4ac950de389"
+    },
+    {
+      "trial_id": "baseline-deployment-deletion-1m-08",
+      "metadata_path": "evidence/deployment-deletion-scenario2/baseline/formal-08/observer/trial.json",
+      "metadata_sha256": "314d27d302250aac614e2741da496c76ec2b38d11f84e6f8c952e4cc2906116e",
+      "summary_path": "evidence/deployment-deletion-scenario2/baseline/formal-08/analysis/summary.json",
+      "summary_sha256": "ca6b771dadd45512f80bdcfa781e74352e796e578e38f8849fc7fc332381263c"
+    },
+    {
+      "trial_id": "baseline-deployment-deletion-1m-07",
+      "metadata_path": "evidence/deployment-deletion-scenario2/baseline/formal-07/observer/trial.json",
+      "metadata_sha256": "c7e231fa09cf90a8d67bf9805377b30db6948c670ac477915cc69bd9bd77778e",
+      "summary_path": "evidence/deployment-deletion-scenario2/baseline/formal-07/analysis/summary.json",
+      "summary_sha256": "19aebccc6b8b065105134a2dd6dc73a0f899651e376350eac70ab7918ea95348"
+    },
+    {
+      "trial_id": "baseline-deployment-deletion-1m-06",
+      "metadata_path": "evidence/deployment-deletion-scenario2/baseline/formal-06/observer/trial.json",
+      "metadata_sha256": "062d1dd9a7fa1324047514765fdca1409124467d251174ba3f81d4e86ed1ab74",
+      "summary_path": "evidence/deployment-deletion-scenario2/baseline/formal-06/analysis/summary.json",
+      "summary_sha256": "55d3d338ce6f7ade150ed676bf8b9b15d442dadf2acee754b869214ea99b9dd6"
+    },
+    {
+      "trial_id": "baseline-deployment-deletion-1m-05",
+      "metadata_path": "evidence/deployment-deletion-scenario2/baseline/formal-05/observer/trial.json",
+      "metadata_sha256": "0c8bd4feea8d1b491097dd0ecf729506d787985e2bb4c658a504a0ae440ceaa1",
+      "summary_path": "evidence/deployment-deletion-scenario2/baseline/formal-05/analysis/summary.json",
+      "summary_sha256": "c1efdc824e5dea9e97eb9019520a926e3b7d4cc85c790749e3653553e6864cb2"
+    },
+    {
+      "trial_id": "baseline-deployment-deletion-1m-04",
+      "metadata_path": "evidence/deployment-deletion-scenario2/baseline/formal-04/observer/trial.json",
+      "metadata_sha256": "c4f83bbfa1fd5e8ba3cbcd3d173f1aafb73a993050334c4da5784db4b7ca7e53",
+      "summary_path": "evidence/deployment-deletion-scenario2/baseline/formal-04/analysis/summary.json",
+      "summary_sha256": "cb5d2da9c18ad9e545a0347463443fe74820572be280fb6e124380775a5480ed"
+    },
+    {
+      "trial_id": "baseline-deployment-deletion-1m-03",
+      "metadata_path": "evidence/deployment-deletion-scenario2/baseline/formal-03/observer/trial.json",
+      "metadata_sha256": "056e8e979715afd76e10d62a4b779430cf7f92b52552c96a2c8ce0b38216a0d8",
+      "summary_path": "evidence/deployment-deletion-scenario2/baseline/formal-03/analysis/summary.json",
+      "summary_sha256": "8e1047fda8e7ec9947c49363193942786b73cb4460232a952802474506e80a62"
+    },
+    {
+      "trial_id": "baseline-deployment-deletion-1m-02",
+      "metadata_path": "evidence/deployment-deletion-scenario2/baseline/formal-02/observer/trial.json",
+      "metadata_sha256": "b1cb1f6f94dc26e1f71397950bfbcaacd0a041fc7c44f5514006e10f6b4d9dd6",
+      "summary_path": "evidence/deployment-deletion-scenario2/baseline/formal-02/analysis/summary.json",
+      "summary_sha256": "af74181ab68b7449f9d9b1677c86858b5a2b40c6e2a600b0c7ca17b29f2b7bea"
+    },
+    {
+      "trial_id": "baseline-deployment-deletion-1m-01",
+      "metadata_path": "evidence/deployment-deletion-scenario2/baseline/formal-01/observer/trial.json",
+      "metadata_sha256": "5138bc7d16e6eec1361704378bfce5382689700db76f9b5c7f52b3891779359d",
+      "summary_path": "evidence/deployment-deletion-scenario2/baseline/formal-01/analysis/summary.json",
+      "summary_sha256": "35d7223b676a8b4549ac7eada01ded4ee3965d2fe5d388acb226c6493c328458"
+    }
+  ],
+  "outputs": {
+    "selected-results.csv": "5b3adaec219c566b309477e0debae0d15f7d6e1dd7a1fe5a25c93bd9f02de93c",
+    "recovery-statistics.csv": "27100c4af7124b8979969ad90a32c736d897eef62e96ae02a48b77c8636b6286"
+  }
+}
