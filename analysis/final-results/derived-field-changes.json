@@ -1,0 +1,372 @@
+{
+  "changes": [
+    {
+      "trial_id": "baseline-worker-reboot-1m-01-attempt02",
+      "field": "latest_verified_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.875",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/baseline/formal-01/observer/loss.json",
+      "source_sha256_git_bytes": "f8e0d7e49b2e33ef5737eee91914e69b5b3e5bd1cf95567c0b47623f772227fe"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-01-attempt02",
+      "field": "verified_prefix_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.875",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/baseline/formal-01/observer/loss.json",
+      "source_sha256_git_bytes": "f8e0d7e49b2e33ef5737eee91914e69b5b3e5bd1cf95567c0b47623f772227fe"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-02-attempt02",
+      "field": "latest_verified_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.83",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/baseline/formal-02/observer/loss.json",
+      "source_sha256_git_bytes": "08eade495689b50898fb2e5471c9f40a140f3d8868977a31399c8001d1268b7e"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-02-attempt02",
+      "field": "verified_prefix_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.83",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/baseline/formal-02/observer/loss.json",
+      "source_sha256_git_bytes": "08eade495689b50898fb2e5471c9f40a140f3d8868977a31399c8001d1268b7e"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-03",
+      "field": "latest_verified_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.481",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/baseline/formal-03/observer/loss.json",
+      "source_sha256_git_bytes": "5813d96fdd1ecc0a73ff64fa4966e599988dcda11041825e4942b95b2b84234d"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-03",
+      "field": "verified_prefix_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.481",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/baseline/formal-03/observer/loss.json",
+      "source_sha256_git_bytes": "5813d96fdd1ecc0a73ff64fa4966e599988dcda11041825e4942b95b2b84234d"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-04",
+      "field": "latest_verified_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.805",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/baseline/formal-04/observer/loss.json",
+      "source_sha256_git_bytes": "90205ec27eac21dea52ea4de98700cff1665a2b6cf3d1a856612f0bd6bcf7358"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-04",
+      "field": "verified_prefix_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.805",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/baseline/formal-04/observer/loss.json",
+      "source_sha256_git_bytes": "90205ec27eac21dea52ea4de98700cff1665a2b6cf3d1a856612f0bd6bcf7358"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-05-attempt02",
+      "field": "latest_verified_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "1.004",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/baseline/formal-05/observer/loss.json",
+      "source_sha256_git_bytes": "dcc707002e226e042c0b183bc85f6459f17b7f74bd202567a07a7034162beaac"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-05-attempt02",
+      "field": "verified_prefix_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "1.004",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/baseline/formal-05/observer/loss.json",
+      "source_sha256_git_bytes": "dcc707002e226e042c0b183bc85f6459f17b7f74bd202567a07a7034162beaac"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-06",
+      "field": "latest_verified_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.689",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/baseline/formal-06/observer/loss.json",
+      "source_sha256_git_bytes": "582ec1a6e61bfaf8662609583af3c3a01e111bec48bbe3583fd6cee279bb2960"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-06",
+      "field": "verified_prefix_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.689",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/baseline/formal-06/observer/loss.json",
+      "source_sha256_git_bytes": "582ec1a6e61bfaf8662609583af3c3a01e111bec48bbe3583fd6cee279bb2960"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-07",
+      "field": "latest_verified_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.071",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/baseline/formal-07/observer/loss.json",
+      "source_sha256_git_bytes": "60c00b4bee4f565ab6c82d4eb67c0d12be64d695c98e399a51324808a4a1ebdd"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-07",
+      "field": "verified_prefix_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.071",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/baseline/formal-07/observer/loss.json",
+      "source_sha256_git_bytes": "60c00b4bee4f565ab6c82d4eb67c0d12be64d695c98e399a51324808a4a1ebdd"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-08",
+      "field": "latest_verified_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.579",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/baseline/formal-08/observer/loss.json",
+      "source_sha256_git_bytes": "0abd10c600efed0329a3ab08b61ca606e3c767978668d9f6f3d60f82b7ac9c36"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-08",
+      "field": "verified_prefix_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.579",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/baseline/formal-08/observer/loss.json",
+      "source_sha256_git_bytes": "0abd10c600efed0329a3ab08b61ca606e3c767978668d9f6f3d60f82b7ac9c36"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-09",
+      "field": "latest_verified_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.639",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/baseline/formal-09/observer/loss.json",
+      "source_sha256_git_bytes": "0de54000b582a565decc27e5609216e89c1617c22a8b8f05b95fd61299e4dfe4"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-09",
+      "field": "verified_prefix_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.639",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/baseline/formal-09/observer/loss.json",
+      "source_sha256_git_bytes": "0de54000b582a565decc27e5609216e89c1617c22a8b8f05b95fd61299e4dfe4"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-10",
+      "field": "latest_verified_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.796",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/baseline/formal-10/observer/loss.json",
+      "source_sha256_git_bytes": "0bb3cdec78cbcd5774be19b898b00da4cc6f2660bfd4590f6f241f091857f039"
+    },
+    {
+      "trial_id": "baseline-worker-reboot-1m-10",
+      "field": "verified_prefix_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.796",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/baseline/formal-10/observer/loss.json",
+      "source_sha256_git_bytes": "0bb3cdec78cbcd5774be19b898b00da4cc6f2660bfd4590f6f241f091857f039"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-01",
+      "field": "latest_verified_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.7",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/gitops/formal-01/observer/loss.json",
+      "source_sha256_git_bytes": "cfc75ad2571f1512ced40823f71361427f83d59f1aa8f6c003ca4fd5845dec82"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-01",
+      "field": "verified_prefix_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.7",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/gitops/formal-01/observer/loss.json",
+      "source_sha256_git_bytes": "cfc75ad2571f1512ced40823f71361427f83d59f1aa8f6c003ca4fd5845dec82"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-02-attempt02",
+      "field": "latest_verified_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.687",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/gitops/formal-02/observer/loss.json",
+      "source_sha256_git_bytes": "ab50716e4cdde9c0104d1253c647f809dd94d8679500fa2e687d056d0a9d7e11"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-02-attempt02",
+      "field": "verified_prefix_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.687",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/gitops/formal-02/observer/loss.json",
+      "source_sha256_git_bytes": "ab50716e4cdde9c0104d1253c647f809dd94d8679500fa2e687d056d0a9d7e11"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-03",
+      "field": "latest_verified_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.925",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/gitops/formal-03/observer/loss.json",
+      "source_sha256_git_bytes": "79058b1d373f6e19543a2518bc9e11fe3cffb220e1064f94ee04ba1db0cfff01"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-03",
+      "field": "verified_prefix_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.925",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/gitops/formal-03/observer/loss.json",
+      "source_sha256_git_bytes": "79058b1d373f6e19543a2518bc9e11fe3cffb220e1064f94ee04ba1db0cfff01"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-04",
+      "field": "latest_verified_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.511",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/gitops/formal-04/observer/loss.json",
+      "source_sha256_git_bytes": "ee35f28bc3e0fc07c77f6ffdf356d22627eaea7a9fd1086dd5888597b39be117"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-04",
+      "field": "verified_prefix_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.511",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/gitops/formal-04/observer/loss.json",
+      "source_sha256_git_bytes": "ee35f28bc3e0fc07c77f6ffdf356d22627eaea7a9fd1086dd5888597b39be117"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-05",
+      "field": "latest_verified_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.739",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/gitops/formal-05/observer/loss.json",
+      "source_sha256_git_bytes": "b6eddb6f19cb46f25b366e72683c9786d29fe8cd420d29016a300dff9c6abe16"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-05",
+      "field": "verified_prefix_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.739",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/gitops/formal-05/observer/loss.json",
+      "source_sha256_git_bytes": "b6eddb6f19cb46f25b366e72683c9786d29fe8cd420d29016a300dff9c6abe16"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-06",
+      "field": "latest_verified_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.374",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/gitops/formal-06/observer/loss.json",
+      "source_sha256_git_bytes": "e489f140d611cbfb19ee83a33af2aa63fe7fb3a106cc94754a89aaede0c3417d"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-06",
+      "field": "verified_prefix_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.374",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/gitops/formal-06/observer/loss.json",
+      "source_sha256_git_bytes": "e489f140d611cbfb19ee83a33af2aa63fe7fb3a106cc94754a89aaede0c3417d"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-07",
+      "field": "latest_verified_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.519",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/gitops/formal-07/observer/loss.json",
+      "source_sha256_git_bytes": "f84a75f58a3a007d92ac27bfef9176856d2d74da486b0b35604eb23d81024377"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-07",
+      "field": "verified_prefix_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.519",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/gitops/formal-07/observer/loss.json",
+      "source_sha256_git_bytes": "f84a75f58a3a007d92ac27bfef9176856d2d74da486b0b35604eb23d81024377"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-08",
+      "field": "latest_verified_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.111",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/gitops/formal-08/observer/loss.json",
+      "source_sha256_git_bytes": "3a000dd8b7978a7f01ec5f25c3de724f8ee4c0dd24bf5c43da47d08f11cd73b5"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-08",
+      "field": "verified_prefix_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.111",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/gitops/formal-08/observer/loss.json",
+      "source_sha256_git_bytes": "3a000dd8b7978a7f01ec5f25c3de724f8ee4c0dd24bf5c43da47d08f11cd73b5"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-09",
+      "field": "latest_verified_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.48",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/gitops/formal-09/observer/loss.json",
+      "source_sha256_git_bytes": "3bc753a1367b4be810d9724db2f17a75a65d0be30de89e7601beb7d1a308955f"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-09",
+      "field": "verified_prefix_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.48",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/gitops/formal-09/observer/loss.json",
+      "source_sha256_git_bytes": "3bc753a1367b4be810d9724db2f17a75a65d0be30de89e7601beb7d1a308955f"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-10",
+      "field": "latest_verified_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.311",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/gitops/formal-10/observer/loss.json",
+      "source_sha256_git_bytes": "073c0deb311388a0d793c43e40823d1e203eeef53fcc731aca123a6024553d2a"
+    },
+    {
+      "trial_id": "gitops-worker-reboot-1m-10",
+      "field": "verified_prefix_ack_gap_seconds",
+      "old_value": "",
+      "new_value": "0.311",
+      "reason": "Populate previously unavailable summary column from verified retained loss record",
+      "source_path": "evidence/worker-reboot-scenario3/gitops/formal-10/observer/loss.json",
+      "source_sha256_git_bytes": "073c0deb311388a0d793c43e40823d1e203eeef53fcc731aca123a6024553d2a"
+    }
+  ],
+  "unchanged_measurements": [
+    "observed_recovery_seconds",
+    "missing_acknowledged",
+    "loss_outcome",
+    "configuration_matches",
+    "post_recovery_write_read"
+  ],
+  "unacknowledged_attempts_policy": "Preserve existing source blanks in 40 Service/Deployment rows; blanks are unavailable summary values, not zero."
+}
