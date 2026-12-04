@@ -22,7 +22,7 @@ resource "aws_security_group" "observer" {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["146.70.227.53/32"]
+    cidr_blocks = ["var.application_client_cidr"]
   }
 
   # Application probes, AWS APIs, Git and installation downloads.

@@ -1,102 +1,64 @@
-# Experiment monitoring
+# Experiment Monitoring
 
-Prometheus, Grafana and Blackbox Exporter run on the independent
-observer EC2 instance. Node Exporter runs once per Kubernetes node.
+Prometheus, Grafana and Blackbox Exporter execute on the independent observer EC2
+instance. The Node Exporter deployed as a DaemonSet on each Kubernetes nodes.
 
-The observers Python experiment scripts remain the source of
-acknowledgement logs, recovery verification and record-loss results.
-Monitoring provides supporting availability and host-resource evidence.
+Monitoring provides supporting availability and host-resource evidence only.
+The recovery duration, acknowledgement logs and record-loss results come from the
+observer's Python experiment scripts.
 
 ## Components
 
-- Prometheus: node metrics every 15 seconds, application probes every 10 seconds.
-- Grafana: six-panel dashboard using UTC timestamps.
-- Blackbox Exporter: HTTP 200 check of the applications /healthz endpoint.
-- Node Exporter: server and worker CPU, memory, disk and network metrics.
-- Discovery services: update targets when EC2 private addresses change.
+| Component | Role |
+| --- | --- |
+| Prometheus | Scrapes application health every 10 s and node metrics every 15 s |
+| Blackbox Exporter | HTTP check of the application's `/healthz` endpoint |
+| Node Exporter | CPU, memory, disk and network metrics for the server and worker |
+| Grafana | Dashboard "Thesis DR Monitoring" (UTC timestamps) |
+| Discovery timers | Update Prometheus targets when EC2 private addresses change |
 
-Node metrics describe the whole host, including Kubernetes and other
-processes, they are not application-container-only measurements.
+Image digests are pinned in `observer/images.env`; the Node Exporter version is
+set in `node-exporter.yaml`.
 
-## Requirements
+## Observer setup
 
-The observer requires Docker Engine with Compose, Python 3 and AWS CLI.
-Its instance role needs ec2:DescribeInstances in eu-west-1.
+Requires Docker Engine with Compose, Python 3 and the AWS CLI. The observer's
+instance role needs `ec2:DescribeInstances` in `eu-west-1`.
 
-The repository is expected at:
- /home/ubuntu/gitops-terraform-kubernetes-dr
+```
+cd ~/gitops-terraform-kubernetes-dr
+mkdir ~/thesis-monitoring
+cp -a monitoring/observer/. ~/thesis-monitoring/
+cd ~/thesis-monitoring && mkdir -p targets
+```
 
-The existing thesis-worker-discovery service must maintain:
- /home/ubuntu/recovery-control/app-url.txt
+Create a private `.env` from `images.env` and add a random
+`GRAFANA_ADMIN_PASSWORD`, then start the stack:
 
-Terraform permits port 9100 on the cluster nodes from the observer
-security group. Application access uses port 30080.
+```
+python3 update-target.py
+python3 update-node-targets.py
+sudo docker compose up -d
+sudo cp systemd/*.service systemd/*.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now thesis-monitoring-target.timer thesis-node-targets.timer
+```
 
-## Fresh observer setup
+## Node Exporter
 
-Run as ubuntu, after installing the requirements and configuring
-worker discovery. Use an unused destination directory.
+On the k3s server, and again after every full-cluster rebuild:
 
-    cd ~/gitops-terraform-kubernetes-dr
-    mkdir ~/thesis-monitoring
-    cp -a monitoring/observer/. ~/thesis-monitoring/
-    cd ~/thesis-monitoring
-    mkdir -p targets
+```
+sudo k3s kubectl apply -f monitoring/node-exporter.yaml
+sudo k3s kubectl -n monitoring rollout status daemonset/node-exporter --timeout=180s
+```
 
-Create a private .env from images.env and add a randomly generated
-GRAFANA_ADMIN_PASSWORD. The following command refuses an existing .env:
+## Access and limitations
 
-    python3 -c 'from pathlib import Path; import os,secrets; os.umask(0o077); f=Path(".env").open("x"); f.write(Path("images.env").read_text()+"GRAFANA_ADMIN_PASSWORD="+secrets.token_hex(24)+"\n"); f.close()'
+Grafana (port 3000) and Prometheus (port 9090) available on the observer's
+localhost and can be accessed through an SSH tunnel from the laptop.
 
-Prepare targets and start the containers:
-
-    python3 update-target.py
-    python3 update-node-targets.py
-    sudo docker compose config --quiet
-    sudo docker compose run --rm --no-deps --entrypoint /bin/promtool prometheus check config /etc/prometheus/prometheus.yml
-    sudo docker compose up -d
-
-Install persistent target-discovery timers:
-
-    sudo cp systemd/*.service systemd/*.timer /etc/systemd/system/
-    sudo systemctl daemon-reload
-    sudo systemctl enable --now thesis-monitoring-target.timer thesis-node-targets.timer
-
-The image digests in images.env identify the monitoring images used.
-The node-exporter manifest specifies its release version.
-
-## Kubernetes collectors
-
-Run on the k3s server:
-
-    cd ~/gitops-terraform-kubernetes-dr
-    sudo k3s kubectl apply -f monitoring/node-exporter.yaml
-    sudo k3s kubectl -n monitoring rollout status daemonset/node-exporter --timeout=180s
-
-Reapply this manifest when rebuilding the entire cluster.
-Use the same monitoring configuration for both recovery approaches.
-
-## Dashboard access
-
-Grafana and Prometheus listen on observer localhost ports 3000 and 9090.
-Use an authenticated SSH tunnel from the laptop.
-The Grafana username is admin; its initial password is stored in .env.
-A laptop IP change may require updating the restricted SSH ingress rule.
-
-The dashboard is under:
- Dashboards > Thesis > Thesis DR Monitoring
-
-## Evidence and limitations
-
-Prometheus retention is limited to seven days or the configured 2 GB
-TSDB retention size, whichever removes old samples sooner. This size
-setting is not a hard limit on total disk usage.
-
-Export each trial's relevant metric interval before retention removes it.
-Screenshots supplement the exported data and experiment logs.
-
-A successful health probe does not verify database completeness.
-An unavailable Node Exporter target does not alone prove an EC2 failure.
-Sampling and discovery intervals affect the monitoring timeline.
-
-CloudWatch EC2 evidence collection is configured separately.
+Prometheus retains the data for seven days or 2 GB, so each trial's metrics were
+exported after every trial (`experiments/export_monitoring.py`). A successful
+healthy probe does not verify database completeness, and short outages can fall
+between scrapes.

@@ -1,17 +1,17 @@
-# Scenario 4: full-cluster replacement pilots
+# Scenario 4: full-cluster replacement runbook
 
-I use this checklist for the two matched 1 million record pilots. The first
-run uses the baseline recovery path; the second uses GitOps. I will use the
-same workload, backup timing, fault request, observer settings and recovery
-steps in both. These are pilots, so their results will not be included in the
-20 formal Scenario 4 trials.
+This checklist was used for the two matched 1 million record pilots of
+full-cluster replacement: the first used the baseline recovery path and the
+second the GitOps path. Both used the same workload, backup timing, fault
+request, observer settings and recovery steps. Pilot results were not included
+in the 20 formal Scenario 4 trials. The formal trials followed the same steps
+with formal trial IDs.
 
 - Baseline pilot: `baseline-full-cluster-1m-pilot-08-attempt03`
 - GitOps pilot: `gitops-full-cluster-1m-pilot-10`
 
-The commands below show the next unused baseline attempt. For pilot 10, change the trial ID in every
-terminal. Keep a failed attempt and use a fresh ID for a retry. Never put a
-token or passphrase in Git, chat, a command argument or an evidence file.
+The commands below show the baseline pilot ID. For the GitOps pilot or a
+formal trial, change the trial ID in every terminal. Keep a failed attempt and use a fresh ID for a retry. Never put a token or passphrase in Git, chat, a command argument or an evidence file.
 
 ## Before starting
 
@@ -74,7 +74,7 @@ five seconds late fails the attempt.
 ## 4. Start recovery on the new nodes
 
 On each fresh node, install the pinned AWS CLI v2 first. The Ubuntu package
-command did not work in the last pilot.
+command did not work during the pilots.
 
 ```bash
 sudo apt-get update && sudo apt-get install -y ca-certificates curl unzip
@@ -119,6 +119,6 @@ and configuration. A stopped attempt needs a fresh ID; do not rerun its
 recovery steps. Before the next trial, make a fresh Git checkout on the
 replacement server outside the extracted archive and verify its commit.
 
-After the matched 1m pilots pass, prepare and verify the frozen 100k seed in
-both approaches without a fault. Then run five formal trials per approach
-at each size. Keep large archives outside Git.
+After the matched 1m pilots passed, the frozen 100k seed was prepared and
+verified in both approaches without a fault. Five formal trials were then run
+per approach at each dataset size. Large archives were kept outside Git.
